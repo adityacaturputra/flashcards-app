@@ -3331,7 +3331,14 @@
     "easeFactor": 2.5,
     "lapses": 0,
     "lastReviewedDate": "2026-11-27T15:07:19.993Z",
-    "dynamicFields": {}
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pedal di mobil untuk menambah kecepatan.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/əkˈseləreɪtɚ ˈpedəl/",
+      "Contoh Kalimat": "Press the accelerator pedal gently. The accelerator pedal got stuck.",
+      "Common Collocations": "press the accelerator pedal, step on the accelerator pedal, accelerator pedal stuck, release the accelerator pedal",
+      "Tips Mengingat": "Accelerate = mempercepat; sehari-hari disebut gas pedal."
+    }
   },
   {
     "_id": "6876607beb12fde01aa09204",
@@ -3714,7 +3721,14 @@
     "categories": [
       "6901a0010000000000000005"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalur di bandara untuk lepas landas dan mendarat.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈrʌnweɪ/",
+      "Contoh Kalimat": "The plane landed on the runway. The runway was closed due to fog.",
+      "Common Collocations": "airport runway, runway lights, clear the runway, fashion runway",
+      "Tips Mengingat": "Run + way: jalan untuk \"berlari\" pesawat; juga catwalk mode."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -4477,13 +4491,20 @@
   {
     "_id": "6876607ceb12fde01aa0929a",
     "question": "Speed way",
-    "answer": "jalur cepat",
+    "answer": "jalur cepat atau sirkuit balap",
     "progression": "normal",
     "nextReviewDate": "2026-11-28T16:21:15.921Z",
     "categories": [
       "6901a0010000000000000005"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan untuk kendaraan melaju cepat atau lintasan balap.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈspiːd weɪ/",
+      "Contoh Kalimat": "The cars raced around the speedway. We took the speedway to save time.",
+      "Common Collocations": "motor speedway, speedway race, speedway track, international speedway",
+      "Tips Mengingat": "Speed + way: jalan untuk kecepatan."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -4624,13 +4645,20 @@
   {
     "_id": "6876607ceb12fde01aa092b0",
     "question": "Cash register",
-    "answer": "mesin kasir pembayaran tunai",
+    "answer": "mesin kasir",
     "progression": "normal",
     "nextReviewDate": "2026-11-28T16:21:15.921Z",
     "categories": [
       "6901a0010000000000000005"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mesin untuk mencatat penjualan dan menyimpan uang tunai.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/kæʃ ˈredʒɪstɚ/",
+      "Contoh Kalimat": "The cashier opened the cash register. Money was stolen from the cash register.",
+      "Common Collocations": "open the cash register, cash register drawer, ring up on the cash register, cash register receipt",
+      "Tips Mengingat": "Cash = uang tunai, register = mencatat."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -4945,7 +4973,7 @@
   {
     "_id": "6876607ceb12fde01aa092dc",
     "question": "Truck",
-    "answer": "bagasi mobil",
+    "answer": "truk pengangkut",
     "progression": "normal",
     "nextReviewDate": "2026-09-26T16:17:08.740Z",
     "categories": [
@@ -4955,7 +4983,15 @@
     "interval": 1,
     "easeFactor": 2.5,
     "lapses": 0,
-    "lastReviewedDate": "2026-09-25T16:17:08.740Z"
+    "lastReviewedDate": "2026-09-25T16:17:08.740Z",
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kendaraan besar untuk mengangkut barang.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/trʌk/",
+      "Contoh Kalimat": "A truck delivered the furniture. The truck driver stopped for lunch.",
+      "Common Collocations": "truck driver, delivery truck, garbage truck, fire truck",
+      "Tips Mengingat": "Jangan tertukar dengan trunk (bagasi mobil)."
+    }
   },
   {
     "_id": "6876607ceb12fde01aa092da",
@@ -5115,7 +5151,14 @@
     "categories": [
       "6901a0010000000000000005"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kartu untuk membayar ongkos angkutan umum.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/fer kɑːrd/",
+      "Contoh Kalimat": "Tap your fare card at the gate. I topped up my fare card.",
+      "Common Collocations": "top up a fare card, tap a fare card, fare card balance, reloadable fare card",
+      "Tips Mengingat": "Fare = ongkos; seperti kartu KRL/e-money."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -5347,12 +5390,20 @@
   {
     "_id": "6876607ceb12fde01aa0930a",
     "question": "Fare",
-    "answer": "ongkos",
+    "answer": "ongkos perjalanan",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:42:59.710Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Biaya yang dibayar untuk naik angkutan umum.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/fer/",
+      "Contoh Kalimat": "The bus fare is five thousand rupiah. Taxi fares went up.",
+      "Common Collocations": "bus fare, taxi fare, pay the fare, fare increase",
+      "Tips Mengingat": "Fare (ongkos) beda dengan fair (adil) walau bunyinya sama."
+    }
   },
   {
     "_id": "6876607ceb12fde01aa0930c",
@@ -5674,13 +5725,20 @@
   {
     "_id": "6876607ceb12fde01aa09338",
     "question": "Chore",
-    "answer": "pekerjaan rumah",
+    "answer": "tugas rumah tangga",
     "progression": "normal",
     "nextReviewDate": "2026-11-28T15:07:19.993Z",
     "categories": [
       "6901a0010000000000000005"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pekerjaan rutin di rumah seperti menyapu atau mencuci.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/tʃɔːr/",
+      "Contoh Kalimat": "Washing dishes is my least favorite chore. The kids help with household chores.",
+      "Common Collocations": "household chores, daily chores, do the chores, a real chore",
+      "Tips Mengingat": "\"It's a chore\" juga berarti sesuatu yang membosankan untuk dilakukan."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -6152,13 +6210,20 @@
   {
     "_id": "6876607deb12fde01aa09378",
     "question": "Scarab beetle",
-    "answer": "kumbang janti",
+    "answer": "kumbang scarab (kumbang tinja)",
     "progression": "normal",
     "nextReviewDate": "2026-11-28T16:21:15.921Z",
     "categories": [
       "6901a0010000000000000003"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kumbang bercangkang keras yang dianggap suci di Mesir kuno.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈskærəb ˈbiːtəl/",
+      "Contoh Kalimat": "The scarab beetle rolled a ball of dung across the sand. Ancient Egyptians used it as a symbol of rebirth.",
+      "Common Collocations": "sacred scarab beetle, Egyptian scarab beetle, scarab amulet, dung beetle",
+      "Tips Mengingat": "Scarab mirip kata \"skarab\"; ingat jimat kumbang di film mumi Mesir."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -6302,12 +6367,20 @@
   {
     "_id": "6876607deb12fde01aa0938a",
     "question": "Airport shuttle",
-    "answer": "bus bandara",
+    "answer": "bus antar-jemput bandara",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:44:41.200Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kendaraan yang mengantar penumpang ke dan dari bandara.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈerpɔːrt ˈʃʌtəl/",
+      "Contoh Kalimat": "We took the airport shuttle to the hotel. The airport shuttle runs every 30 minutes.",
+      "Common Collocations": "free airport shuttle, take the airport shuttle, airport shuttle service, hotel airport shuttle",
+      "Tips Mengingat": "Shuttle = bolak-balik seperti kok bulu tangkis (shuttlecock)."
+    }
   },
   {
     "_id": "6876607deb12fde01aa0938f",
@@ -6404,7 +6477,7 @@
   {
     "_id": "6876607deb12fde01aa0939a",
     "question": "Armored car",
-    "answer": "mobil pembawa uang",
+    "answer": "mobil lapis baja pembawa uang",
     "progression": "normal",
     "nextReviewDate": "2026-11-28T16:21:15.921Z",
     "categories": [
@@ -6415,7 +6488,14 @@
     "easeFactor": 2.5,
     "lapses": 0,
     "lastReviewedDate": "2026-11-27T16:21:15.921Z",
-    "dynamicFields": {}
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mobil berlapis baja untuk mengangkut uang atau barang berharga.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈɑːrmɚd kɑːr/",
+      "Contoh Kalimat": "An armored car delivers cash to the bank. Guards protect the armored car.",
+      "Common Collocations": "armored car guards, armored car robbery, bulletproof armored car, armored car service",
+      "Tips Mengingat": "Armor = baju zirah; mobil \"berbaju zirah\"."
+    }
   },
   {
     "_id": "6876607deb12fde01aa0939c",
@@ -6577,13 +6657,20 @@
   {
     "_id": "6876607deb12fde01aa093b2",
     "question": "Vulture",
-    "answer": "burung nazar",
+    "answer": "burung nasar",
     "progression": "normal",
     "nextReviewDate": "2026-11-28T15:07:19.993Z",
     "categories": [
       "6901a0010000000000000003"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung pemakan bangkai berkepala botak yang terbang berputar di langit.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈvʌltʃɚ/",
+      "Contoh Kalimat": "Vultures circled above the dead animal. He acted like a vulture waiting for his rival to fail.",
+      "Common Collocations": "circling vultures, culture vulture, vulture fund, bald vulture",
+      "Tips Mengingat": "Vulture berima dengan culture; secara kiasan berarti orang oportunis."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -7203,12 +7290,20 @@
   {
     "_id": "6876607deb12fde01aa09403",
     "question": "Roundabout",
-    "answer": "jalan berputar",
+    "answer": "bundaran",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:30:57.543Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Persimpangan jalan berbentuk lingkaran.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈraʊndəbaʊt/",
+      "Contoh Kalimat": "Take the second exit at the roundabout. There is a fountain in the middle of the roundabout.",
+      "Common Collocations": "busy roundabout, take the exit at the roundabout, roundabout junction, go around the roundabout",
+      "Tips Mengingat": "Round = bulat; seperti Bundaran HI. US: traffic circle."
+    }
   },
   {
     "_id": "6876607deb12fde01aa09402",
@@ -8118,7 +8213,15 @@
     "nextReviewDate": "2025-09-20T00:47:00.975Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kumpulan air luas yang dikelilingi daratan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/leɪk/",
+      "Contoh Kalimat": "We went swimming in the lake. The lake was calm in the morning.",
+      "Common Collocations": "freshwater lake, lake shore, frozen lake, crater lake",
+      "Tips Mengingat": "Lake mirip \"laut kecil\" di daratan; Danau Toba = Lake Toba."
+    }
   },
   {
     "_id": "6876607eeb12fde01aa0947c",
@@ -8162,7 +8265,15 @@
     "nextReviewDate": "2025-09-19T11:29:04.676Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Toko kecil yang menjual berbagai kebutuhan sehari-hari.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈdʒenərəl stɔːr/",
+      "Contoh Kalimat": "The village has one general store. I bought rice at the general store.",
+      "Common Collocations": "local general store, village general store, run a general store, old general store",
+      "Tips Mengingat": "General = umum; menjual barang umum apa saja."
+    }
   },
   {
     "_id": "6876607eeb12fde01aa09480",
@@ -8177,12 +8288,20 @@
   {
     "_id": "6876607eeb12fde01aa09485",
     "question": "Boarding gate",
-    "answer": "pintu keberangkatan",
+    "answer": "gerbang keberangkatan",
     "progression": "normal",
     "nextReviewDate": "2026-04-07T11:00:12.531Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pintu di bandara tempat penumpang naik ke pesawat.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈbɔːrdɪŋ ɡeɪt/",
+      "Contoh Kalimat": "Please proceed to boarding gate 5. The boarding gate closes 20 minutes before departure.",
+      "Common Collocations": "go to the boarding gate, boarding gate closes, boarding gate number, wait at the boarding gate",
+      "Tips Mengingat": "Board = naik ke kendaraan; gate = pintu."
+    }
   },
   {
     "_id": "6876607eeb12fde01aa09488",
@@ -8487,7 +8606,15 @@
     "nextReviewDate": "2025-09-19T11:32:37.666Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Wilayah sangat kering dengan sedikit hujan dan tumbuhan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈdezɚt/",
+      "Contoh Kalimat": "The Sahara is the largest hot desert in the world. Camels can survive in the desert.",
+      "Common Collocations": "vast desert, desert island, desert heat, Sahara Desert",
+      "Tips Mengingat": "Desert (satu s, gurun) beda dengan dessert (dua s, hidangan penutup) — dessert lebih manis jadi minta s lebih."
+    }
   },
   {
     "_id": "6876607eeb12fde01aa094b0",
@@ -8528,12 +8655,20 @@
   {
     "_id": "6876607eeb12fde01aa094ba",
     "question": "Tail light",
-    "answer": "lampu belakang",
+    "answer": "lampu belakang kendaraan",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:32:02.339Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Lampu merah di bagian belakang kendaraan agar terlihat dari belakang.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈteɪl laɪt/",
+      "Contoh Kalimat": "One of my tail lights is broken. The police stopped him for a broken tail light.",
+      "Common Collocations": "broken tail light, rear tail light, LED tail light, tail light cover",
+      "Tips Mengingat": "Tail = ekor; lampu di \"ekor\" mobil."
+    }
   },
   {
     "_id": "6876607eeb12fde01aa094bc",
@@ -8781,12 +8916,20 @@
   {
     "_id": "6876607eeb12fde01aa094de",
     "question": "Seal (official stamp)",
-    "answer": "segel",
+    "answer": "segel atau cap resmi",
     "progression": "normal",
     "nextReviewDate": "2026-04-07T01:24:40.048Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Cap atau stempel resmi yang menandakan keaslian dokumen.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/siːl/",
+      "Contoh Kalimat": "The letter bore the royal seal. The document needs an official seal to be valid.",
+      "Common Collocations": "official seal, royal seal, seal of approval, wax seal",
+      "Tips Mengingat": "Seal juga berarti anjing laut; konteks dokumen = cap resmi."
+    }
   },
   {
     "_id": "6876607eeb12fde01aa094e2",
@@ -9015,7 +9158,7 @@
   {
     "_id": "6876607feb12fde01aa09501",
     "question": "Bicycle shed",
-    "answer": "gudang sepeda",
+    "answer": "tempat parkir sepeda",
     "progression": "normal",
     "nextReviewDate": "2026-11-29T06:17:36.109Z",
     "categories": [
@@ -9026,7 +9169,14 @@
     "easeFactor": 2.5,
     "lapses": 0,
     "lastReviewedDate": "2026-11-28T06:17:36.109Z",
-    "dynamicFields": {}
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bangunan kecil beratap untuk menyimpan sepeda.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈbaɪsɪkəl ʃed/",
+      "Contoh Kalimat": "I left my bike in the bicycle shed. The school has a large bicycle shed.",
+      "Common Collocations": "school bicycle shed, covered bicycle shed, lock in the bicycle shed, bicycle shed roof",
+      "Tips Mengingat": "Shed = gubuk atau gudang kecil."
+    }
   },
   {
     "_id": "6876607feb12fde01aa09502",
@@ -9284,13 +9434,20 @@
   {
     "_id": "6876607feb12fde01aa09526",
     "question": "Ladybug",
-    "answer": "kumbang kecil",
+    "answer": "kepik",
     "progression": "normal",
     "nextReviewDate": "2026-11-29T07:11:38.951Z",
     "categories": [
       "6901a0010000000000000003"
     ],
-    "dynamicFields": {},
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kumbang kecil bulat berwarna merah dengan bintik hitam.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈleɪdibʌɡ/",
+      "Contoh Kalimat": "A ladybug landed on my hand. Ladybugs eat aphids in the garden.",
+      "Common Collocations": "red ladybug, spotted ladybug, ladybug wings, garden ladybug",
+      "Tips Mengingat": "Lady + bug: \"nona serangga\" yang cantik berbintik; British: ladybird."
+    },
     "repetitions": 0,
     "interval": 0,
     "easeFactor": 2.5,
@@ -9325,7 +9482,15 @@
     "nextReviewDate": "2025-09-19T11:26:07.148Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Masuk ke dalam bus untuk bepergian.",
+      "Part of Speech": "verb phrase",
+      "Pronunciation (IPA)": "/tə bɔːrd ðə bʌs/",
+      "Contoh Kalimat": "Passengers began to board the bus. Please board the bus in order.",
+      "Common Collocations": "board the bus quickly, board the bus at the stop, board the train, board the plane",
+      "Tips Mengingat": "Board lebih formal dari \"get on\"; sering di pengumuman."
+    }
   },
   {
     "_id": "6876607feb12fde01aa09522",
@@ -9432,7 +9597,15 @@
     "nextReviewDate": "2025-10-28T11:00:36.889Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mesin untuk mengirim salinan dokumen lewat saluran telepon.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/fæks məˈʃiːn/",
+      "Contoh Kalimat": "The office still has a fax machine. Send the document by fax machine.",
+      "Common Collocations": "old fax machine, send by fax machine, fax machine number, office fax machine",
+      "Tips Mengingat": "Fax dari facsimile (salinan)."
+    }
   },
   {
     "_id": "6876607feb12fde01aa0953a",
@@ -9752,7 +9925,15 @@
     "nextReviewDate": "2025-09-20T00:43:26.601Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan yang mudah membuat tergelincir, misalnya saat hujan.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈslɪpəri roʊd/",
+      "Contoh Kalimat": "Drive slowly on the slippery road. The slippery road caused an accident.",
+      "Common Collocations": "wet slippery road, slippery road sign, drive on a slippery road, slippery road ahead",
+      "Tips Mengingat": "Slip = tergelincir; slippery = licin."
+    }
   },
   {
     "_id": "6876607feb12fde01aa0956a",
@@ -9874,12 +10055,20 @@
   {
     "_id": "6876607feb12fde01aa0957a",
     "question": "Frost",
-    "answer": "bencana embun beku",
+    "answer": "embun beku",
     "progression": "normal",
     "nextReviewDate": "2025-10-30T11:43:16.473Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Lapisan es tipis yang terbentuk di permukaan saat suhu sangat dingin.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/frɔːst/",
+      "Contoh Kalimat": "There was frost on the grass this morning. The frost damaged the crops.",
+      "Common Collocations": "morning frost, heavy frost, first frost, frost damage",
+      "Tips Mengingat": "Frozen dan frost sama-sama dingin membeku; ingat film Frozen."
+    }
   },
   {
     "_id": "6876607feb12fde01aa0957c",
@@ -10058,12 +10247,20 @@
   {
     "_id": "6876607feb12fde01aa09595",
     "question": "Tide",
-    "answer": "pasang surut",
+    "answer": "pasang surut air laut",
     "progression": "normal",
     "nextReviewDate": "2025-10-30T11:42:54.595Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Naik turunnya permukaan air laut karena gravitasi bulan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/taɪd/",
+      "Contoh Kalimat": "The tide is coming in. We collected shells at low tide.",
+      "Common Collocations": "high tide, low tide, rising tide, turn the tide",
+      "Tips Mengingat": "\"Turn the tide\" berarti membalikkan keadaan."
+    }
   },
   {
     "_id": "6876607feb12fde01aa0959d",
@@ -10078,7 +10275,15 @@
     "interval": 1,
     "easeFactor": 2.5,
     "lapses": 0,
-    "lastReviewedDate": "2026-11-23T08:31:48.733Z"
+    "lastReviewedDate": "2026-11-23T08:31:48.733Z",
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Babi liar bertaring yang hidup di hutan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/bɔːr/",
+      "Contoh Kalimat": "A wild boar ran across the road. Boars can be dangerous when they feel threatened.",
+      "Common Collocations": "wild boar, boar hunting, charging boar, boar tusks",
+      "Tips Mengingat": "Boar dibaca seperti bore (membosankan), tapi babi hutan sama sekali tidak membosankan."
+    }
   },
   {
     "_id": "6876607feb12fde01aa0959a",
@@ -10534,22 +10739,38 @@
   {
     "_id": "68766080eb12fde01aa095de",
     "question": "Steering wheel",
-    "answer": "kemudi, setir",
+    "answer": "setir atau kemudi",
     "progression": "normal",
     "nextReviewDate": "2026-05-26T01:17:38.708Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Roda di mobil untuk mengatur arah.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈstɪrɪŋ wiːl/",
+      "Contoh Kalimat": "Hold the steering wheel with both hands. The steering wheel is on the right in Indonesia.",
+      "Common Collocations": "turn the steering wheel, grip the steering wheel, behind the steering wheel, steering wheel lock",
+      "Tips Mengingat": "Steer = mengemudikan arah."
+    }
   },
   {
     "_id": "68766080eb12fde01aa095dc",
     "question": "Bird of paradise",
-    "answer": "cenderawasih",
+    "answer": "burung cenderawasih",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:25:47.381Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung dengan bulu sangat indah, khas Papua.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˌbɝːd əv ˈpærədaɪs/",
+      "Contoh Kalimat": "The bird of paradise is native to Papua. Its colorful feathers attract mates.",
+      "Common Collocations": "Papuan bird of paradise, rare bird of paradise, bird of paradise feathers, bird of paradise flower",
+      "Tips Mengingat": "Burung dari surga (paradise) karena sangat indah."
+    }
   },
   {
     "_id": "68766080eb12fde01aa095dd",
@@ -10604,12 +10825,20 @@
   {
     "_id": "68766080eb12fde01aa095ec",
     "question": "Flight attendant",
-    "answer": "pramugara",
+    "answer": "pramugari atau pramugara",
     "progression": "normal",
     "nextReviewDate": "2026-03-17T01:16:40.587Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Petugas kabin yang melayani penumpang pesawat.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/flaɪt əˈtendənt/",
+      "Contoh Kalimat": "The flight attendant served drinks. Ask the flight attendant for a blanket.",
+      "Common Collocations": "friendly flight attendant, call the flight attendant, flight attendant uniform, senior flight attendant",
+      "Tips Mengingat": "Netral gender: mencakup pramugari dan pramugara."
+    }
   },
   {
     "_id": "68766080eb12fde01aa095eb",
@@ -10619,7 +10848,15 @@
     "nextReviewDate": "2025-09-20T00:49:26.509Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung terbesar di dunia yang tidak bisa terbang tapi berlari cepat.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈɑːstrɪtʃ/",
+      "Contoh Kalimat": "An ostrich can run very fast. Ostrich eggs are the largest bird eggs.",
+      "Common Collocations": "ostrich egg, ostrich feather, ostrich farm, bury your head like an ostrich",
+      "Tips Mengingat": "Bersikap seperti ostrich = menghindari masalah (mitos sembunyi kepala di pasir)."
+    }
   },
   {
     "_id": "68766080eb12fde01aa095f0",
@@ -10657,12 +10894,20 @@
   {
     "_id": "68766080eb12fde01aa095f6",
     "question": "Weighing scale",
-    "answer": "timbangan",
+    "answer": "timbangan berat",
     "progression": "normal",
     "nextReviewDate": "2025-10-28T11:01:29.872Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Alat untuk mengukur berat badan atau benda.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈweɪɪŋ skeɪl/",
+      "Contoh Kalimat": "I stepped on the weighing scale. The shop uses a digital weighing scale.",
+      "Common Collocations": "digital weighing scale, bathroom weighing scale, kitchen weighing scale, accurate weighing scale",
+      "Tips Mengingat": "Weigh = menimbang; weighing scale = alat menimbang."
+    }
   },
   {
     "_id": "68766080eb12fde01aa095fa",
@@ -10791,7 +11036,15 @@
     "nextReviewDate": "2026-03-17T01:32:58.702Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung kecil berwarna cokelat yang umum di kota.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈsperoʊ/",
+      "Contoh Kalimat": "A sparrow was hopping on the sidewalk. Sparrows often nest under roofs.",
+      "Common Collocations": "house sparrow, little sparrow, flock of sparrows, sparrow nest",
+      "Tips Mengingat": "Ingat Captain Jack Sparrow, si \"burung kecil\" bajak laut."
+    }
   },
   {
     "_id": "68766080eb12fde01aa0960c",
@@ -10811,7 +11064,15 @@
     "nextReviewDate": "2026-03-23T01:22:53.239Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Garis khayal sejajar khatulistiwa untuk menentukan posisi utara-selatan.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈlætɪtuːd laɪn/",
+      "Contoh Kalimat": "The equator is the zero latitude line. Each latitude line runs east to west.",
+      "Common Collocations": "zero latitude line, cross a latitude line, latitude line and longitude line, northern latitude line",
+      "Tips Mengingat": "Latitude = lintang (mendatar seperti tangga/ladder); longitude = bujur (panjang vertikal)."
+    }
   },
   {
     "_id": "68766080eb12fde01aa09610",
@@ -10894,7 +11155,15 @@
     "nextReviewDate": "2026-04-06T01:56:44.116Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Alat timbang dengan dua piringan untuk membandingkan berat.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈbæləns skeɪl/",
+      "Contoh Kalimat": "The chemist used a balance scale. Justice is often shown holding a balance scale.",
+      "Common Collocations": "old balance scale, brass balance scale, scales of justice, tip the scale",
+      "Tips Mengingat": "Balance = seimbang; dua piringan harus seimbang."
+    }
   },
   {
     "_id": "68766080eb12fde01aa0961e",
@@ -10924,7 +11193,15 @@
     "nextReviewDate": "2026-04-06T01:21:11.600Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Awan berwarna merah muda keemasan saat matahari terbit atau terbenam.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈroʊzi klaʊd/",
+      "Contoh Kalimat": "Rosy clouds filled the sky at sunset. We took photos of the rosy clouds.",
+      "Common Collocations": "rosy clouds at dawn, pink rosy clouds, rosy evening clouds, rosy clouds glow",
+      "Tips Mengingat": "Rosy = seperti mawar (rose), jadi awan berwarna merah muda."
+    }
   },
   {
     "_id": "68766080eb12fde01aa09621",
@@ -11275,7 +11552,15 @@
     "nextReviewDate": "2025-09-20T00:51:43.223Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bunga hias yang indah dengan banyak jenis.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈɔːrkɪd/",
+      "Contoh Kalimat": "My mother grows orchids. The moon orchid is a national flower of Indonesia.",
+      "Common Collocations": "moon orchid, wild orchid, orchid garden, orchid species",
+      "Tips Mengingat": "Huruf ch dibaca k: OR-kid."
+    }
   },
   {
     "_id": "68766080eb12fde01aa0965a",
@@ -11773,7 +12058,15 @@
     "nextReviewDate": "2026-04-07T11:13:32.897Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menutup sesuatu dengan rapat agar tidak bisa dibuka atau bocor.",
+      "Part of Speech": "verb",
+      "Pronunciation (IPA)": "/siːl/",
+      "Contoh Kalimat": "Please seal the envelope. The police sealed off the area.",
+      "Common Collocations": "seal the envelope, seal off the area, seal a deal, tightly sealed",
+      "Tips Mengingat": "\"Seal the deal\" berarti memastikan kesepakatan terjadi."
+    }
   },
   {
     "_id": "68766081eb12fde01aa096ae",
@@ -11801,7 +12094,15 @@
     "nextReviewDate": "2026-03-23T01:56:06.251Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalur pejalan kaki di pinggir jalan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈsaɪdwɔːk/",
+      "Contoh Kalimat": "Walk on the sidewalk, not on the road. The sidewalk was crowded.",
+      "Common Collocations": "walk on the sidewalk, narrow sidewalk, sidewalk cafe, crowded sidewalk",
+      "Tips Mengingat": "Side + walk: berjalan di sisi jalan. British: pavement."
+    }
   },
   {
     "_id": "68766081eb12fde01aa096b4",
@@ -12037,12 +12338,20 @@
   {
     "_id": "68766081eb12fde01aa096d7",
     "question": "Crossing",
-    "answer": "jalur penyeberangan",
+    "answer": "penyeberangan jalan",
     "progression": "normal",
     "nextReviewDate": "2026-03-19T01:40:07.191Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Tempat khusus untuk menyeberang jalan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈkrɔːsɪŋ/",
+      "Contoh Kalimat": "Use the crossing to cross the street. The railway crossing was closed.",
+      "Common Collocations": "pedestrian crossing, zebra crossing, railway crossing, border crossing",
+      "Tips Mengingat": "Cross = menyeberang; zebra crossing = zebra cross."
+    }
   },
   {
     "_id": "68766081eb12fde01aa096d6",
@@ -12140,7 +12449,15 @@
     "nextReviewDate": "2025-09-20T00:56:09.527Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Serangga yang mengeluarkan bunyi krik-krik di malam hari.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈkrɪkɪt/",
+      "Contoh Kalimat": "Crickets chirp at night. I heard a cricket in the garden.",
+      "Common Collocations": "chirping cricket, cricket sound, field cricket, cricket song",
+      "Tips Mengingat": "Cricket juga nama olahraga; bunyi \"krik\" ada di namanya."
+    }
   },
   {
     "_id": "68766081eb12fde01aa096ee",
@@ -12150,7 +12467,15 @@
     "nextReviewDate": "2025-09-19T11:26:46.617Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bangunan tertutup untuk kegiatan olahraga.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/spɔːrts hɔːl/",
+      "Contoh Kalimat": "The match was held in the sports hall. Our school built a new sports hall.",
+      "Common Collocations": "indoor sports hall, school sports hall, sports hall facilities, large sports hall",
+      "Tips Mengingat": "Hall = ruangan besar; mirip GOR."
+    }
   },
   {
     "_id": "68766081eb12fde01aa096ea",
@@ -12239,12 +12564,20 @@
   {
     "_id": "68766081eb12fde01aa096f6",
     "question": "Highway",
-    "answer": "jalan raya besar",
+    "answer": "jalan raya besar atau jalan tol",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:25:44.935Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan utama yang lebar untuk kendaraan cepat antarkota.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈhaɪweɪ/",
+      "Contoh Kalimat": "We drove on the highway to Bandung. The highway was jammed.",
+      "Common Collocations": "busy highway, highway exit, toll highway, highway patrol",
+      "Tips Mengingat": "High + way: jalan utama yang \"tinggi\" tingkatnya."
+    }
   },
   {
     "_id": "68766081eb12fde01aa096f9",
@@ -12480,12 +12813,20 @@
   {
     "_id": "68766081eb12fde01aa0971c",
     "question": "By street",
-    "answer": "jalan simpang",
+    "answer": "jalan kecil atau gang samping",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:31:47.363Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan kecil yang bercabang dari jalan utama.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈbaɪ striːt/",
+      "Contoh Kalimat": "The shop is on a quiet by street. We took a by street to avoid traffic.",
+      "Common Collocations": "quiet by street, narrow by street, take a by street, hidden by street",
+      "Tips Mengingat": "By = di samping; jalan di samping jalan utama."
+    }
   },
   {
     "_id": "68766081eb12fde01aa0971a",
@@ -12505,7 +12846,15 @@
     "nextReviewDate": "2025-09-19T11:31:28.360Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mesin untuk mengetik huruf di atas kertas.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈtaɪpraɪtɚ/",
+      "Contoh Kalimat": "My grandfather wrote letters on a typewriter. The old typewriter still works.",
+      "Common Collocations": "old typewriter, manual typewriter, typewriter keys, electric typewriter",
+      "Tips Mengingat": "Type + writer: penulis dengan mengetik."
+    }
   },
   {
     "_id": "68766081eb12fde01aa09724",
@@ -12584,7 +12933,15 @@
     "nextReviewDate": "2025-10-30T11:43:09.354Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Hewan laut berbentuk bintang dengan lima lengan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈstɑːrfɪʃ/",
+      "Contoh Kalimat": "We found a starfish on the beach. A starfish can regrow its arms.",
+      "Common Collocations": "orange starfish, starfish arms, starfish on the beach, giant starfish",
+      "Tips Mengingat": "Star + fish: bentuk bintang di laut, walau bukan ikan."
+    }
   },
   {
     "_id": "68766081eb12fde01aa0972a",
@@ -12682,12 +13039,20 @@
   {
     "_id": "68766081eb12fde01aa0973e",
     "question": "Hills",
-    "answer": "bukit",
+    "answer": "perbukitan",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:29:06.890Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Daratan yang lebih tinggi dari sekitarnya tetapi lebih rendah dari gunung.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/hɪlz/",
+      "Contoh Kalimat": "The village is surrounded by green hills. We hiked over the hills.",
+      "Common Collocations": "rolling hills, green hills, hills and valleys, steep hills",
+      "Tips Mengingat": "\"Over the hill\" berarti sudah tua."
+    }
   },
   {
     "_id": "68766081eb12fde01aa09742",
@@ -12757,7 +13122,15 @@
     "nextReviewDate": "2025-10-28T11:04:06.156Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Tempat mengisi bahan bakar kendaraan.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ɡæs ˈsteɪʃən/",
+      "Contoh Kalimat": "Let's stop at the gas station. The gas station is open 24 hours.",
+      "Common Collocations": "nearest gas station, stop at a gas station, gas station attendant, 24-hour gas station",
+      "Tips Mengingat": "Gas di US berarti bensin (gasoline). British: petrol station."
+    }
   },
   {
     "_id": "68766081eb12fde01aa09751",
@@ -12964,12 +13337,20 @@
   {
     "_id": "68766082eb12fde01aa0976a",
     "question": "Falling rocks",
-    "answer": "jatuhan batu",
+    "answer": "awas batu jatuh",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:28:45.674Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Rambu peringatan bahwa batu bisa jatuh dari tebing.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈfɔːlɪŋ rɑːks/",
+      "Contoh Kalimat": "The sign warned of falling rocks. Drive carefully because of falling rocks.",
+      "Common Collocations": "beware of falling rocks, falling rocks sign, danger of falling rocks, falling rocks zone",
+      "Tips Mengingat": "Sering dilihat sebagai rambu di jalan pegunungan."
+    }
   },
   {
     "_id": "68766082eb12fde01aa0976c",
@@ -12999,7 +13380,15 @@
     "nextReviewDate": "2025-09-19T11:26:22.739Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Gunung yang dapat mengeluarkan lava dan abu.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/vɑːlˈkeɪnoʊ/",
+      "Contoh Kalimat": "Mount Merapi is an active volcano. The volcano erupted last year.",
+      "Common Collocations": "active volcano, dormant volcano, volcano erupts, volcanic ash",
+      "Tips Mengingat": "Dari Vulcan, dewa api Romawi."
+    }
   },
   {
     "_id": "68766082eb12fde01aa0976e",
@@ -13077,12 +13466,20 @@
   {
     "_id": "68766082eb12fde01aa0977a",
     "question": "Must turn",
-    "answer": "dilarang jalan terus",
+    "answer": "wajib belok",
     "progression": "normal",
     "nextReviewDate": "2026-04-06T11:11:28.779Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Rambu yang mewajibkan pengendara berbelok, tidak boleh lurus.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/mʌst tɝːn/",
+      "Contoh Kalimat": "The sign says must turn left. You must turn right at this junction.",
+      "Common Collocations": "must turn left, must turn right, must turn sign, must turn ahead",
+      "Tips Mengingat": "Must = wajib; jadi rambu wajib belok, tidak boleh jalan terus."
+    }
   },
   {
     "_id": "68766082eb12fde01aa09780",
@@ -13173,7 +13570,15 @@
     "nextReviewDate": "2025-10-23T11:43:49.840Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Rangkaian gunung yang berderet.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈmaʊntən reɪndʒ/",
+      "Contoh Kalimat": "The Himalayas are the highest mountain range. A mountain range runs through the island.",
+      "Common Collocations": "vast mountain range, mountain range stretches, coastal mountain range, rugged mountain range",
+      "Tips Mengingat": "Range = deretan; deretan gunung."
+    }
   },
   {
     "_id": "68766082eb12fde01aa09792",
@@ -13468,12 +13873,20 @@
   {
     "_id": "68766082eb12fde01aa097c0",
     "question": "Longicorn",
-    "answer": "kumbang tanduk",
+    "answer": "kumbang sungut panjang",
     "progression": "normal",
     "nextReviewDate": "2025-10-30T11:50:40.261Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kumbang dengan antena sangat panjang.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈlɔːŋɡɪkɔːrn/",
+      "Contoh Kalimat": "The longicorn has very long antennae. Longicorn larvae bore into wood.",
+      "Common Collocations": "longicorn beetle, longicorn antennae, longicorn larvae, Asian longicorn",
+      "Tips Mengingat": "Long + corn (tanduk): tanduk/sungutnya panjang."
+    }
   },
   {
     "_id": "68766082eb12fde01aa097c2",
@@ -13511,12 +13924,20 @@
   {
     "_id": "68766082eb12fde01aa097c4",
     "question": "Sleet",
-    "answer": "hujan es dan salju",
+    "answer": "hujan es bercampur salju",
     "progression": "normal",
     "nextReviewDate": "2025-10-28T10:59:41.893Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Hujan yang bercampur butiran es atau salju yang mencair.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/sliːt/",
+      "Contoh Kalimat": "Sleet made the roads slippery. It started to sleet in the evening.",
+      "Common Collocations": "heavy sleet, rain and sleet, sleet storm, freezing sleet",
+      "Tips Mengingat": "Sleet = snow + rain yang licin (slippery)."
+    }
   },
   {
     "_id": "68766082eb12fde01aa097c6",
@@ -13876,7 +14297,15 @@
     "nextReviewDate": "2025-09-20T00:42:50.093Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bangunan tempat persidangan hukum.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/lɔː kɔːrt/",
+      "Contoh Kalimat": "The trial took place in the law court. Journalists waited outside the law court.",
+      "Common Collocations": "high law court, enter the law court, law court building, local law court",
+      "Tips Mengingat": "Sinonim umum: courthouse."
+    }
   },
   {
     "_id": "68766082eb12fde01aa09804",
@@ -14010,12 +14439,20 @@
   {
     "_id": "68766082eb12fde01aa09814",
     "question": "Cockles",
-    "answer": "kerang",
+    "answer": "kerang darah",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:56:40.145Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kerang kecil yang dapat dimakan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈkɑːkəlz/",
+      "Contoh Kalimat": "We ate fried cockles at the night market. Cockles live in the sand.",
+      "Common Collocations": "fresh cockles, fried cockles, cockles and mussels, warm the cockles of your heart",
+      "Tips Mengingat": "\"Warm the cockles of your heart\" berarti menghangatkan hati."
+    }
   },
   {
     "_id": "68766082eb12fde01aa0981a",
@@ -14122,12 +14559,20 @@
   {
     "_id": "68766082eb12fde01aa0982a",
     "question": "Cockpit",
-    "answer": "airplane control",
+    "answer": "kokpit",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:54:49.217Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Ruang kemudi pilot di pesawat.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈkɑːkpɪt/",
+      "Contoh Kalimat": "The pilot entered the cockpit. Passengers cannot enter the cockpit.",
+      "Common Collocations": "aircraft cockpit, cockpit door, cockpit crew, in the cockpit",
+      "Tips Mengingat": "Cockpit juga dipakai untuk ruang kemudi mobil balap."
+    }
   },
   {
     "_id": "68766082eb12fde01aa0982f",
@@ -14218,7 +14663,15 @@
     "nextReviewDate": "2025-10-28T11:04:08.517Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bangunan untuk menyeberangi sungai atau jalan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/brɪdʒ/",
+      "Contoh Kalimat": "We walked across the bridge. The bridge connects two islands.",
+      "Common Collocations": "cross the bridge, suspension bridge, build a bridge, burn your bridges",
+      "Tips Mengingat": "\"Burn your bridges\" berarti memutus hubungan secara permanen."
+    }
   },
   {
     "_id": "68766083eb12fde01aa09838",
@@ -14274,7 +14727,15 @@
     "nextReviewDate": "2026-04-13T01:31:08.031Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung kecil gemuk yang telurnya sering dimakan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/kweɪl/",
+      "Contoh Kalimat": "I like quail eggs in satay. The quail hid in the grass.",
+      "Common Collocations": "quail eggs, roasted quail, quail farm, flock of quail",
+      "Tips Mengingat": "\"Quail\" sebagai kata kerja berarti gemetar takut, seperti puyuh kecil."
+    }
   },
   {
     "_id": "68766083eb12fde01aa09840",
@@ -14372,12 +14833,20 @@
   {
     "_id": "68766083eb12fde01aa0984e",
     "question": "Kingfisher",
-    "answer": "burung pekakak",
+    "answer": "burung raja udang",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T11:42:56.758Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung berwarna cerah yang pandai menangkap ikan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈkɪŋfɪʃɚ/",
+      "Contoh Kalimat": "A kingfisher dived into the river. The kingfisher has bright blue feathers.",
+      "Common Collocations": "blue kingfisher, common kingfisher, kingfisher dives, kingfisher feathers",
+      "Tips Mengingat": "King + fisher: raja penangkap ikan."
+    }
   },
   {
     "_id": "68766083eb12fde01aa09854",
@@ -14460,12 +14929,20 @@
   {
     "_id": "68766083eb12fde01aa09860",
     "question": "Dam road",
-    "answer": "tepi air",
+    "answer": "jalan di atas bendungan",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T11:44:21.354Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan yang dibangun di atas atau sepanjang bendungan.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/dæm roʊd/",
+      "Contoh Kalimat": "We drove along the dam road. The dam road offers a view of the reservoir.",
+      "Common Collocations": "narrow dam road, drive along the dam road, dam road view, closed dam road",
+      "Tips Mengingat": "Dam = bendungan; jalan di tepi air bendungan."
+    }
   },
   {
     "_id": "68766083eb12fde01aa09862",
@@ -15021,12 +15498,20 @@
   {
     "_id": "68766083eb12fde01aa098bc",
     "question": "Traffic block",
-    "answer": "halangan lalu lintas",
+    "answer": "hambatan lalu lintas",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:44:35.060Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Penghalang yang menutup atau memperlambat arus kendaraan.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈtræfɪk blɑːk/",
+      "Contoh Kalimat": "A traffic block was set up for the parade. The accident caused a traffic block.",
+      "Common Collocations": "set up a traffic block, police traffic block, traffic block ahead, remove the traffic block",
+      "Tips Mengingat": "Block = menghalangi; arus lalu lintas terhalang."
+    }
   },
   {
     "_id": "68766083eb12fde01aa098ba",
@@ -15309,7 +15794,7 @@
   {
     "_id": "68766083eb12fde01aa098e8",
     "question": "Luggage carousel",
-    "answer": "ban berjalan",
+    "answer": "ban berjalan bagasi",
     "progression": "normal",
     "nextReviewDate": "2026-10-13T05:38:24.770Z",
     "categories": [
@@ -15319,7 +15804,15 @@
     "interval": 1,
     "easeFactor": 2.5,
     "lapses": 0,
-    "lastReviewedDate": "2026-10-12T05:38:24.770Z"
+    "lastReviewedDate": "2026-10-12T05:38:24.770Z",
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Ban berjalan di bandara tempat penumpang mengambil bagasi.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈlʌɡɪdʒ ˌkerəˈsel/",
+      "Contoh Kalimat": "We waited at the luggage carousel. My bag came out on the luggage carousel.",
+      "Common Collocations": "wait at the luggage carousel, luggage carousel number, baggage claim carousel, luggage carousel area",
+      "Tips Mengingat": "Carousel = komidi putar; bagasi berputar seperti komidi putar."
+    }
   },
   {
     "_id": "68766083eb12fde01aa098ec",
@@ -15412,12 +15905,20 @@
   {
     "_id": "68766083eb12fde01aa09900",
     "question": "Cold",
-    "answer": "masuk angin",
+    "answer": "masuk angin atau pilek",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:26:17.348Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Penyakit ringan dengan gejala hidung tersumbat dan bersin.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/koʊld/",
+      "Contoh Kalimat": "I caught a cold yesterday. She has a bad cold.",
+      "Common Collocations": "catch a cold, bad cold, common cold, cold symptoms",
+      "Tips Mengingat": "Pakai \"catch a cold\", bukan \"get cold\" (merasa dingin)."
+    }
   },
   {
     "_id": "68766083eb12fde01aa098f6",
@@ -16108,7 +16609,15 @@
     "nextReviewDate": "2025-09-19T11:32:27.964Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jumlah air yang jatuh dari atmosfer seperti hujan atau salju.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/prɪˌsɪpɪˈteɪʃən/",
+      "Contoh Kalimat": "Annual precipitation is high in this region. Precipitation is expected tomorrow.",
+      "Common Collocations": "annual precipitation, heavy precipitation, chance of precipitation, low precipitation",
+      "Tips Mengingat": "Istilah ilmiah cuaca; ingat \"presipitasi\" di pelajaran geografi."
+    }
   },
   {
     "_id": "68766084eb12fde01aa09964",
@@ -16156,7 +16665,7 @@
   {
     "_id": "68766084eb12fde01aa0996c",
     "question": "To transfer",
-    "answer": "pindah pesawat",
+    "answer": "transit atau pindah pesawat",
     "progression": "normal",
     "nextReviewDate": "2026-11-24T09:22:05.663Z",
     "categories": [
@@ -16166,7 +16675,15 @@
     "interval": 1,
     "easeFactor": 2.5,
     "lapses": 0,
-    "lastReviewedDate": "2026-11-23T09:22:05.663Z"
+    "lastReviewedDate": "2026-11-23T09:22:05.663Z",
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Berganti pesawat atau kendaraan dalam perjalanan.",
+      "Part of Speech": "verb",
+      "Pronunciation (IPA)": "/trænsˈfɝː/",
+      "Contoh Kalimat": "We need to transfer in Singapore. You can transfer to another line here.",
+      "Common Collocations": "transfer flights, transfer at the station, transfer passengers, transfer money",
+      "Tips Mengingat": "Transfer juga berarti memindahkan uang."
+    }
   },
   {
     "_id": "68766084eb12fde01aa0996d",
@@ -16425,12 +16942,20 @@
   {
     "_id": "68766084eb12fde01aa09996",
     "question": "Convenience store",
-    "answer": "mini market",
+    "answer": "minimarket",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:24:30.241Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Toko kecil yang buka lama dan menjual kebutuhan sehari-hari.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/kənˈviːniəns stɔːr/",
+      "Contoh Kalimat": "I bought snacks at the convenience store. The convenience store is open 24 hours.",
+      "Common Collocations": "24-hour convenience store, local convenience store, convenience store snacks, nearest convenience store",
+      "Tips Mengingat": "Convenient = praktis; toko praktis seperti minimarket."
+    }
   },
   {
     "_id": "68766084eb12fde01aa09994",
@@ -16485,7 +17010,15 @@
     "nextReviewDate": "2026-04-23T01:32:26.673Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Struktur keras di laut yang dibentuk oleh hewan karang.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈkɔːrəl/",
+      "Contoh Kalimat": "Raja Ampat has beautiful coral. Coral reefs are dying due to warming seas.",
+      "Common Collocations": "coral reef, coral bleaching, colorful coral, coral island",
+      "Tips Mengingat": "Coral mirip \"karang\"."
+    }
   },
   {
     "_id": "68766084eb12fde01aa099a2",
@@ -16520,12 +17053,20 @@
   {
     "_id": "68766084eb12fde01aa099a5",
     "question": "Public bus",
-    "answer": "bus kota, bus umum",
+    "answer": "bus kota atau bus umum",
     "progression": "normal",
     "nextReviewDate": "2025-10-28T11:04:32.876Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bus yang melayani masyarakat umum dengan rute tetap.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈpʌblɪk bʌs/",
+      "Contoh Kalimat": "I take the public bus to work. The public bus is cheap.",
+      "Common Collocations": "take the public bus, public bus route, public bus stop, crowded public bus",
+      "Tips Mengingat": "Public = umum."
+    }
   },
   {
     "_id": "68766084eb12fde01aa099ac",
@@ -16820,7 +17361,15 @@
     "nextReviewDate": "2025-10-30T11:50:52.143Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Alat pembersih debu dari bulu ayam.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈfeðɚ ˌdʌstɚ/",
+      "Contoh Kalimat": "She cleaned the shelf with a feather duster. Grandma always keeps a feather duster.",
+      "Common Collocations": "old feather duster, use a feather duster, feather duster handle, dust with a feather duster",
+      "Tips Mengingat": "Feather = bulu, dust = debu: bulu penyapu debu."
+    }
   },
   {
     "_id": "68766085eb12fde01aa099e6",
@@ -16835,12 +17384,20 @@
   {
     "_id": "68766085eb12fde01aa099dc",
     "question": "Lavatory",
-    "answer": "kamar kecil",
+    "answer": "toilet di pesawat atau tempat umum",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:57:16.653Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kamar kecil, terutama di pesawat atau gedung.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈlævətɔːri/",
+      "Contoh Kalimat": "The lavatory is at the back of the plane. Please do not smoke in the lavatory.",
+      "Common Collocations": "airplane lavatory, lavatory occupied, public lavatory, lavatory sign",
+      "Tips Mengingat": "Istilah formal toilet, sering terlihat di pesawat."
+    }
   },
   {
     "_id": "68766085eb12fde01aa099de",
@@ -17082,7 +17639,15 @@
     "nextReviewDate": "2025-09-19T11:25:15.033Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Lapisan bumi antara kerak dan inti.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈmæntəl/",
+      "Contoh Kalimat": "The mantle lies beneath the crust. Heat in the mantle moves tectonic plates.",
+      "Common Collocations": "Earth mantle, upper mantle, lower mantle, mantle layer",
+      "Tips Mengingat": "Seperti mantel yang menyelimuti inti bumi."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a04",
@@ -17408,12 +17973,20 @@
   {
     "_id": "68766085eb12fde01aa09a36",
     "question": "Cargo hold",
-    "answer": "tempat kargo",
+    "answer": "ruang kargo",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:43:01.923Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Ruang di pesawat atau kapal untuk menyimpan barang.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈkɑːrɡoʊ hoʊld/",
+      "Contoh Kalimat": "Our suitcases were in the cargo hold. The cargo hold was full.",
+      "Common Collocations": "aircraft cargo hold, ship cargo hold, load the cargo hold, cargo hold door",
+      "Tips Mengingat": "Hold = menampung; ruang yang menampung kargo."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a39",
@@ -17463,12 +18036,20 @@
   {
     "_id": "68766085eb12fde01aa09a44",
     "question": "Rearview mirror",
-    "answer": "kaca spion dalam",
+    "answer": "kaca spion tengah",
     "progression": "normal",
     "nextReviewDate": "2026-04-07T01:29:33.324Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Cermin di dalam mobil untuk melihat ke belakang.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈrɪrvjuː ˈmɪrɚ/",
+      "Contoh Kalimat": "Check your rearview mirror before changing lanes. She adjusted the rearview mirror.",
+      "Common Collocations": "check the rearview mirror, adjust the rearview mirror, in the rearview mirror, rearview mirror camera",
+      "Tips Mengingat": "Rear + view: pandangan ke belakang."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a43",
@@ -17621,22 +18202,38 @@
   {
     "_id": "68766085eb12fde01aa09a5b",
     "question": "By pass",
-    "answer": "jalan bebas hambatan",
+    "answer": "jalan pintas atau jalan lingkar",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:28:09.964Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan alternatif yang menghindari pusat kota atau kemacetan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈbaɪpæs/",
+      "Contoh Kalimat": "Take the bypass to avoid the city center. The new bypass reduces traffic.",
+      "Common Collocations": "take the bypass, city bypass, bypass road, heart bypass",
+      "Tips Mengingat": "By + pass: melewati dari samping. Juga operasi bypass jantung."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a5e",
     "question": "Bumpy road",
-    "answer": "jalan tidak rata",
+    "answer": "jalan bergelombang",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:28:51.448Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Jalan yang tidak rata dan banyak lubang.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈbʌmpi roʊd/",
+      "Contoh Kalimat": "The bus shook on the bumpy road. Drive carefully on the bumpy road.",
+      "Common Collocations": "long bumpy road, rough bumpy road, bumpy road ahead, a bumpy ride",
+      "Tips Mengingat": "Bump = benjolan; secara kiasan \"bumpy road\" = perjalanan penuh kesulitan."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a5c",
@@ -17841,12 +18438,20 @@
   {
     "_id": "68766085eb12fde01aa09a82",
     "question": "Thorn",
-    "answer": "duri",
+    "answer": "duri tanaman",
     "progression": "normal",
     "nextReviewDate": "2025-10-28T11:00:19.416Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bagian tajam pada tumbuhan seperti mawar.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/θɔːrn/",
+      "Contoh Kalimat": "I was pricked by a thorn. Roses have sharp thorns.",
+      "Common Collocations": "sharp thorn, rose thorn, thorn in my side, thorny bush",
+      "Tips Mengingat": "\"A thorn in my side\" berarti hal yang terus mengganggu."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a86",
@@ -17899,12 +18504,20 @@
   {
     "_id": "68766085eb12fde01aa09a8c",
     "question": "Tropical cyclone",
-    "answer": "badai tropis",
+    "answer": "siklon tropis",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:49:01.316Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Badai besar berputar yang terbentuk di laut tropis.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈtrɑːpɪkəl ˈsaɪkloʊn/",
+      "Contoh Kalimat": "A tropical cyclone hit the coast. Tropical cyclones bring heavy rain.",
+      "Common Collocations": "severe tropical cyclone, tropical cyclone warning, tropical cyclone season, tropical cyclone hits",
+      "Tips Mengingat": "Cyclone = berputar seperti lingkaran (cycle)."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a8e",
@@ -17957,22 +18570,38 @@
   {
     "_id": "68766085eb12fde01aa09a90",
     "question": "Pheasant",
-    "answer": "burung begar",
+    "answer": "burung pegar",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:25:29.076Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Burung berekor panjang yang sering diburu.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈfezənt/",
+      "Contoh Kalimat": "A pheasant ran across the field. Pheasants have long tail feathers.",
+      "Common Collocations": "wild pheasant, roast pheasant, pheasant hunting, golden pheasant",
+      "Tips Mengingat": "Ph dibaca f: FEZ-ent."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a9a",
     "question": "Mudslide",
-    "answer": "banjir lumpur",
+    "answer": "tanah longsor berlumpur",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:44:17.436Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Aliran lumpur yang meluncur turun dari lereng.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈmʌdslaɪd/",
+      "Contoh Kalimat": "Heavy rain caused a mudslide. The mudslide buried several houses.",
+      "Common Collocations": "deadly mudslide, mudslide warning, triggered a mudslide, massive mudslide",
+      "Tips Mengingat": "Mud + slide: lumpur yang meluncur."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a94",
@@ -17982,7 +18611,15 @@
     "nextReviewDate": "2026-04-02T11:06:36.466Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mesin untuk menghitung lembaran uang kertas dengan cepat.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/bɪl ˈkaʊntɚ/",
+      "Contoh Kalimat": "The bank teller used a bill counter. The bill counter detects fake notes.",
+      "Common Collocations": "automatic bill counter, bill counter machine, use a bill counter, digital bill counter",
+      "Tips Mengingat": "Bill di US = uang kertas; counter = penghitung."
+    }
   },
   {
     "_id": "68766085eb12fde01aa09a95",
@@ -18140,12 +18777,20 @@
   {
     "_id": "68766086eb12fde01aa09ab6",
     "question": "Windshield wiper",
-    "answer": "penyeka kaca mobil",
+    "answer": "wiper kaca mobil",
     "progression": "normal",
     "nextReviewDate": "2025-09-19T11:31:50.442Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Alat penyapu air hujan di kaca depan mobil.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈwɪndʃiːld ˈwaɪpɚ/",
+      "Contoh Kalimat": "Turn on the windshield wiper. The windshield wiper is broken.",
+      "Common Collocations": "turn on the windshield wiper, replace the windshield wiper, windshield wiper blade, broken windshield wiper",
+      "Tips Mengingat": "Windshield = pelindung angin (kaca depan), wipe = menyeka."
+    }
   },
   {
     "_id": "68766086eb12fde01aa09aba",
@@ -18236,22 +18881,38 @@
   {
     "_id": "68766086eb12fde01aa09ac6",
     "question": "Stream",
-    "answer": "aliran sungai",
+    "answer": "anak sungai",
     "progression": "normal",
     "nextReviewDate": "2025-09-20T00:46:44.219Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Aliran air kecil yang mengalir.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/striːm/",
+      "Contoh Kalimat": "We crossed a small stream. The stream flows into the river.",
+      "Common Collocations": "mountain stream, small stream, stream of water, live stream",
+      "Tips Mengingat": "Stream juga dipakai untuk siaran langsung (live stream) yang \"mengalir\"."
+    }
   },
   {
     "_id": "68766086eb12fde01aa09ac8",
     "question": "Polar light",
-    "answer": "aurora, cahaya kutub",
+    "answer": "aurora atau cahaya kutub",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T11:44:23.817Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Cahaya berwarna di langit dekat kutub bumi.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈpoʊlɚ laɪt/",
+      "Contoh Kalimat": "We saw the polar lights in Norway. Polar lights appear in winter nights.",
+      "Common Collocations": "northern polar lights, see the polar lights, polar lights display, green polar lights",
+      "Tips Mengingat": "Polar = kutub; cahaya kutub, nama lainnya aurora."
+    }
   },
   {
     "_id": "68766086eb12fde01aa09ac9",
@@ -18274,12 +18935,20 @@
   {
     "_id": "68766086eb12fde01aa09aca",
     "question": "Curb",
-    "answer": "pinggir jalan",
+    "answer": "tepi trotoar",
     "progression": "normal",
     "nextReviewDate": "2026-04-07T01:29:26.555Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Batas tepi jalan yang lebih tinggi antara jalan dan trotoar.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/kɝːb/",
+      "Contoh Kalimat": "The car stopped at the curb. Don't park too close to the curb.",
+      "Common Collocations": "pull up to the curb, step off the curb, curb side, curb appeal",
+      "Tips Mengingat": "\"Curb\" juga kata kerja: mengekang. British: kerb."
+    }
   },
   {
     "_id": "68766086eb12fde01aa09ace",
@@ -18394,7 +19063,15 @@
     "nextReviewDate": "2026-05-26T01:16:06.092Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kamar hotel mewah yang terdiri dari beberapa ruangan.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/swiːt/",
+      "Contoh Kalimat": "They stayed in a luxury suite. The presidential suite has a view of the city.",
+      "Common Collocations": "luxury suite, presidential suite, honeymoon suite, hotel suite",
+      "Tips Mengingat": "Dibaca seperti sweet (manis), bukan \"suit\"."
+    }
   },
   {
     "_id": "68766086eb12fde01aa09ae6",
@@ -19297,12 +19974,20 @@
   {
     "_id": "688539b641f03f8fc042b2a7",
     "question": "Trachea",
-    "answer": "batang tenggorok",
+    "answer": "batang tenggorokan",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T11:44:59.928Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Saluran udara dari tenggorokan ke paru-paru.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈtreɪkiə/",
+      "Contoh Kalimat": "Air passes through the trachea. The trachea is also called the windpipe.",
+      "Common Collocations": "human trachea, trachea and bronchi, blocked trachea, trachea tube",
+      "Tips Mengingat": "Sinonim sehari-hari: windpipe (pipa angin)."
+    }
   },
   {
     "_id": "688539b641f03f8fc042b27d",
@@ -19740,7 +20425,15 @@
     "nextReviewDate": "2025-10-23T11:46:41.367Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Ulat yang menghasilkan benang sutra.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈsɪlkwɝːm/",
+      "Contoh Kalimat": "Silkworms eat mulberry leaves. Silk comes from silkworm cocoons.",
+      "Common Collocations": "silkworm cocoon, silkworm farm, raise silkworms, silkworm larvae",
+      "Tips Mengingat": "Silk + worm: ulat sutra."
+    }
   },
   {
     "_id": "688539b741f03f8fc042b2dd",
@@ -20077,12 +20770,20 @@
   {
     "_id": "688539b741f03f8fc042b303",
     "question": "Aorta",
-    "answer": "aorta, batang nadi",
+    "answer": "aorta",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T11:49:37.405Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pembuluh nadi terbesar yang membawa darah dari jantung.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/eɪˈɔːrtə/",
+      "Contoh Kalimat": "The aorta carries blood from the heart. A tear in the aorta is dangerous.",
+      "Common Collocations": "main aorta, aorta wall, abdominal aorta, aorta artery",
+      "Tips Mengingat": "Aorta = arteri utama dari jantung."
+    }
   },
   {
     "_id": "688539b741f03f8fc042b305",
@@ -20542,7 +21243,15 @@
     "nextReviewDate": "2025-10-23T11:52:05.506Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Peristiwa bulan tertutup bayangan bumi.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈluːnɚ ɪˈklɪps/",
+      "Contoh Kalimat": "We watched the lunar eclipse last night. A total lunar eclipse turns the moon red.",
+      "Common Collocations": "total lunar eclipse, partial lunar eclipse, watch a lunar eclipse, lunar eclipse occurs",
+      "Tips Mengingat": "Lunar = bulan (luna); solar eclipse = gerhana matahari."
+    }
   },
   {
     "_id": "688539b741f03f8fc042b33c",
@@ -20855,12 +21564,20 @@
   {
     "_id": "688539b741f03f8fc042b35d",
     "question": "Ward",
-    "answer": "kamar inap",
+    "answer": "bangsal atau kamar rawat inap",
     "progression": "normal",
     "nextReviewDate": "2025-10-30T11:35:29.862Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Ruangan di rumah sakit untuk merawat pasien.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/wɔːrd/",
+      "Contoh Kalimat": "He was moved to the children's ward. The ward has twenty beds.",
+      "Common Collocations": "hospital ward, maternity ward, children's ward, emergency ward",
+      "Tips Mengingat": "Ward = bangsal; perhatikan ejaan beda dengan word."
+    }
   },
   {
     "_id": "688539b741f03f8fc042b35e",
@@ -21433,12 +22150,20 @@
   {
     "_id": "688539b741f03f8fc042b39f",
     "question": "Take-out",
-    "answer": "layanan pesan antar",
+    "answer": "makanan untuk dibawa pulang",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T12:00:08.167Z",
     "categories": [
       "6901a0010000000000000005"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Makanan yang dibeli di restoran untuk dimakan di tempat lain.",
+      "Part of Speech": "noun",
+      "Pronunciation (IPA)": "/ˈteɪk aʊt/",
+      "Contoh Kalimat": "Let's order take-out tonight. We got Chinese take-out.",
+      "Common Collocations": "order take-out, Chinese take-out, take-out food, take-out menu",
+      "Tips Mengingat": "Take out = bawa keluar. Delivery = pesan antar; take-out = dibungkus/bawa pulang."
+    }
   },
   {
     "_id": "688539b741f03f8fc042b3a2",
@@ -22402,7 +23127,15 @@
     "nextReviewDate": "2025-10-25T03:30:48.798Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Lokasi atau kedudukan saat ini.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈkɝːənt pəˈzɪʃən/",
+      "Contoh Kalimat": "The map shows your current position. What is your current position in the company?",
+      "Common Collocations": "current position on the map, share your current position, my current position, current position held",
+      "Tips Mengingat": "Current = sekarang; juga dipakai untuk jabatan saat ini."
+    }
   },
   {
     "_id": "688539b841f03f8fc042b417",
@@ -24749,7 +25482,15 @@
     "nextReviewDate": "2025-10-28T00:12:03.076Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Merapikan pakaian dengan setrika panas.",
+      "Part of Speech": "verb",
+      "Pronunciation (IPA)": "/ˈaɪɚn/",
+      "Contoh Kalimat": "I need to iron my shirt. She irons clothes every Sunday.",
+      "Common Collocations": "iron a shirt, iron clothes, iron out problems, iron the creases",
+      "Tips Mengingat": "Huruf r tidak dibaca jelas: EYE-ern. \"Iron out\" = menyelesaikan masalah."
+    }
   },
   {
     "_id": "688539b941f03f8fc042b51c",
@@ -24880,12 +25621,20 @@
   {
     "_id": "688539b941f03f8fc042b528",
     "question": "To water the plant",
-    "answer": "menyiram bunga",
+    "answer": "menyiram tanaman",
     "progression": "normal",
     "nextReviewDate": "2025-10-30T11:42:12.711Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Memberi air pada tanaman agar tetap segar.",
+      "Part of Speech": "verb phrase",
+      "Pronunciation (IPA)": "/tə ˈwɔːtɚ ðə plænt/",
+      "Contoh Kalimat": "Don't forget to water the plants. I water the plants every morning.",
+      "Common Collocations": "water the plants daily, water the garden, water the flowers, water regularly",
+      "Tips Mengingat": "Water bisa menjadi kata kerja: menyiram."
+    }
   },
   {
     "_id": "688539b941f03f8fc042b52b",
@@ -25365,7 +26114,15 @@
     "nextReviewDate": "2025-10-28T00:16:22.482Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menumbuhkan bunga di kebun atau pot.",
+      "Part of Speech": "verb phrase",
+      "Pronunciation (IPA)": "/tə ɡroʊ ˈflaʊɚz/",
+      "Contoh Kalimat": "My mom loves to grow flowers. We grow flowers in pots.",
+      "Common Collocations": "grow flowers in pots, grow flowers from seeds, grow roses, grow vegetables",
+      "Tips Mengingat": "Grow = menumbuhkan; plant = aksi menanam bibit."
+    }
   },
   {
     "_id": "688539ba41f03f8fc042b563",
@@ -26071,7 +26828,15 @@
     "nextReviewDate": "2025-10-28T00:19:30.926Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Medali untuk juara pertama.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ɡoʊld ˈmedəl/",
+      "Contoh Kalimat": "She won a gold medal at the Olympics. Indonesia won gold in badminton.",
+      "Common Collocations": "win a gold medal, Olympic gold medal, gold medal winner, gold medalist",
+      "Tips Mengingat": "Gold = emas = juara satu."
+    }
   },
   {
     "_id": "688539ba41f03f8fc042b5b5",
@@ -26112,12 +26877,20 @@
   {
     "_id": "688539ba41f03f8fc042b5bb",
     "question": "Silver medal",
-    "answer": "medal perak",
+    "answer": "medali perak",
     "progression": "normal",
     "nextReviewDate": "2025-10-23T11:41:06.366Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Medali untuk juara kedua.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈsɪlvɚ ˈmedəl/",
+      "Contoh Kalimat": "He won a silver medal in swimming. The silver medal went to Japan.",
+      "Common Collocations": "win a silver medal, Olympic silver medal, silver medal winner, silver medalist",
+      "Tips Mengingat": "Silver = perak = juara dua."
+    }
   },
   {
     "_id": "688539ba41f03f8fc042b5bd",
@@ -26541,7 +27314,15 @@
     "nextReviewDate": "2025-10-28T00:37:34.613Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Gaya renang dengan kedua lengan diayun bersamaan seperti sayap kupu-kupu.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/ˈbʌtɚflaɪ stroʊk/",
+      "Contoh Kalimat": "The butterfly stroke is very tiring. She won the 100m butterfly stroke.",
+      "Common Collocations": "swim the butterfly stroke, butterfly stroke race, butterfly stroke technique, 100m butterfly stroke",
+      "Tips Mengingat": "Stroke = kayuhan renang; lengan bergerak seperti sayap kupu-kupu."
+    }
   },
   {
     "_id": "688539ba41f03f8fc042b5ed",
@@ -27222,12 +28003,20 @@
   {
     "_id": "688539bb41f03f8fc042b63b",
     "question": "Police dog",
-    "answer": "anjing pelacak",
+    "answer": "anjing polisi atau pelacak",
     "progression": "normal",
     "nextReviewDate": "2025-10-28T10:58:19.810Z",
     "categories": [
       "6901a0010000000000000003"
-    ]
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Anjing terlatih yang membantu polisi melacak narkoba atau penjahat.",
+      "Part of Speech": "noun phrase",
+      "Pronunciation (IPA)": "/pəˈliːs dɔːɡ/",
+      "Contoh Kalimat": "The police dog found the drugs. Police dogs are trained to track scents.",
+      "Common Collocations": "trained police dog, police dog unit, sniffer police dog, police dog handler",
+      "Tips Mengingat": "Sering disebut juga K-9 atau sniffer dog."
+    }
   },
   {
     "_id": "688539bb41f03f8fc042b635",
