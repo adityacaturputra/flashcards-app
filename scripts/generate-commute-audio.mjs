@@ -25,7 +25,9 @@ const FLASHCARDS_PATH = path.join(ROOT_DIR, 'src/data/flashcards/flashcards.json
 const OUTPUT_ROOT = path.join(ROOT_DIR, 'public/audio/commute');
 const MANIFEST_PATH = path.join(OUTPUT_ROOT, 'manifest.json');
 const CHECKPOINT_EVERY = 50;
-const MAX_RETRIES = 2;
+const MAX_RETRIES = 5;
+const TRANSIENT_NETWORK_RE =
+  /ENOTFOUND|EAI_AGAIN|ECONNRESET|ETIMEDOUT|ECONNREFUSED|timed out|socket hang up|WebSocket/i;
 
 // Tuned Tri-Voice Duet parameters (PLAN-05 + other-english-materials/AUDIOBOOK_RULES.md)
 const EN_VOICES = {
@@ -352,7 +354,11 @@ async function synthesizeToBuffer(sanitizedText, voice, prosody) {
     } catch (err) {
       lastErr = err;
       if (attempt < MAX_RETRIES) {
-        await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+        const msg = String(err?.message ?? err ?? '');
+        const isNet = TRANSIENT_NETWORK_RE.test(msg);
+        const baseMs = isNet ? 1500 : 500;
+        const delayMs = Math.min(15000, baseMs * Math.pow(2, attempt)) + Math.floor(Math.random() * 400);
+        await new Promise((r) => setTimeout(r, delayMs));
       }
     } finally {
       try {
@@ -571,56 +577,89 @@ async function main() {
     return;
   }
 
-  let cursor = 0;
   let generated = 0;
   let failed = 0;
+  let stopping = false;
 
-  const worker = async () => {
-    while (cursor < tasks.length) {
-      const idx = cursor++;
-      const task = tasks[idx];
-      try {
-        if (task.chunks?.length) {
-          await synthesizeChunkedToFile(
-            task.chunks,
-            task.voice,
-            task.prosody,
-            task.pauseMs,
-            useMaster,
-            task.outPath
-          );
-        } else {
-          await synthesizeToFile(task.sanitizedText, task.voice, task.prosody, useMaster, task.outPath);
-        }
-        if (!manifestCards[task.cardId]) {
-          manifestCards[task.cardId] = {};
-        }
-        manifestCards[task.cardId][task.field] = task.checksum;
-        generated += 1;
-
-        if (generated % CHECKPOINT_EVERY === 0) {
-          await writeManifest(manifestCards, args.accent);
-          console.log(
-            `  Checkpoint: ${generated}/${tasks.length} generated, ${failed} failed (up-to-date=${upToDate})`
-          );
-        }
-      } catch (err) {
-        failed += 1;
-        console.error(`  Failed ${task.cardId}/${task.field}:`, err?.message ?? err);
-      }
+  const flushAndExit = async (signal) => {
+    if (stopping) return;
+    stopping = true;
+    console.log(`\n[commute:generate] Received ${signal}, saving checkpoint to manifest.json...`);
+    try {
+      await writeManifest(manifestCards, args.accent);
+    } catch {
+      // ignore
     }
+    process.exit(130);
+  };
+  process.on('SIGINT', () => void flushAndExit('SIGINT'));
+  process.on('SIGTERM', () => void flushAndExit('SIGTERM'));
+
+  const runPass = async (passTasks, passLabel) => {
+    let cursor = 0;
+    const failedTasks = [];
+    const worker = async () => {
+      while (cursor < passTasks.length && !stopping) {
+        const idx = cursor++;
+        const task = passTasks[idx];
+        try {
+          if (task.chunks?.length) {
+            await synthesizeChunkedToFile(
+              task.chunks,
+              task.voice,
+              task.prosody,
+              task.pauseMs,
+              useMaster,
+              task.outPath
+            );
+          } else {
+            await synthesizeToFile(task.sanitizedText, task.voice, task.prosody, useMaster, task.outPath);
+          }
+          if (!manifestCards[task.cardId]) {
+            manifestCards[task.cardId] = {};
+          }
+          manifestCards[task.cardId][task.field] = task.checksum;
+          generated += 1;
+
+          if (generated % CHECKPOINT_EVERY === 0) {
+            await writeManifest(manifestCards, args.accent);
+            console.log(
+              `  Checkpoint (${passLabel}): ${generated}/${tasks.length} generated, ${failedTasks.length} failed (up-to-date=${upToDate})`
+            );
+          }
+        } catch (err) {
+          failedTasks.push(task);
+          console.error(`  Failed ${task.cardId}/${task.field}:`, err?.message ?? err);
+        }
+      }
+    };
+
+    if (passTasks.length > 0) {
+      await Promise.all(
+        Array.from({ length: Math.min(args.concurrency, passTasks.length) }, () => worker())
+      );
+    }
+    await writeManifest(manifestCards, args.accent);
+    return failedTasks;
   };
 
-  if (tasks.length > 0) {
-    await Promise.all(
-      Array.from({ length: Math.min(args.concurrency, tasks.length) }, () => worker())
+  let remainingFailed = await runPass(tasks, 'pass-1');
+  for (let retryPass = 1; retryPass <= 2 && remainingFailed.length > 0 && !stopping; retryPass++) {
+    console.log(
+      `\n[commute:generate] Retrying ${remainingFailed.length} failed clip(s) (recovery pass ${retryPass}/2)...`
     );
+    await new Promise((r) => setTimeout(r, 3000 * retryPass));
+    remainingFailed = await runPass(remainingFailed, `retry-${retryPass}`);
   }
+  failed = remainingFailed.length;
 
   await writeManifest(manifestCards, args.accent);
   console.log(
     `[commute:generate] Done! Generated=${generated}, UpToDate=${upToDate}, Failed=${failed}. Total cards in manifest: ${Object.keys(manifestCards).length}`
   );
+  if (failed > 0) {
+    process.exitCode = 1;
+  }
 }
 
 main().catch((err) => {

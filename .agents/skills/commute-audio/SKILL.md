@@ -56,5 +56,6 @@ npm run commute:generate -- --ids=<cardId1> --no-master
 ```
 
 ## 4. Verification & Hygiene
+- **TLS & Network Resilience**: `package.json` runs `node --use-system-ca scripts/generate-commute-audio.mjs` (prevents `UNABLE_TO_VERIFY_LEAF_SIGNATURE` on macOS/Node 24+), with 5x exponential retry backoff on transient `ENOTFOUND`/WebSocket drops, graceful `SIGINT`/`SIGTERM` manifest checkpointing, and up to 2 automatic recovery passes for failed clips.
 - Always verify `Failed=0`, `Mastering=ON` (when `ffmpeg` installed), exact frame alignment (`bytes % 144 === 0`), and folder size (`du -sh public/audio/commute`, target ~180–220 MB total).
 - Never auto-commit application code (`src/` or `scripts/`); generated audio assets & `manifest.json` may be committed when requested.
