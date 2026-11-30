@@ -33,7 +33,9 @@ export const COMMUTE_AUDIO_FIELD = {
 export type CommuteAudioField =
   (typeof COMMUTE_AUDIO_FIELD)[keyof typeof COMMUTE_AUDIO_FIELD];
 
-export const COMMUTE_AUDIO_BASE_PATH = '/audio/commute';
+export const COMMUTE_AUDIO_BASE_PATH =
+  process.env.NEXT_PUBLIC_COMMUTE_AUDIO_BASE_URL?.replace(/\/+$/, '') ||
+  '/audio/commute';
 export const COMMUTE_AUDIO_MANIFEST_URL = `${COMMUTE_AUDIO_BASE_PATH}/manifest.json`;
 
 export const COMMUTE_SEGMENT_PHASE = {

@@ -54,6 +54,9 @@ qodana-results/
 # Temporary scratch scripts, experimental data, and session handovers
 /.tmp/
 
+# Pre-generated neural commute audio MP3s (~850 MB; host externally via CDN/R2 in production)
+/public/audio/commute/
+
 
 
 
