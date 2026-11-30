@@ -34,7 +34,7 @@ export interface LocalSearchTemplate {
   updatedAt: string;
 }
 
-export const FLASHCARDS_DATA: LocalFlashcard[] = flashcardsJson as LocalFlashcard[];
+export const FLASHCARDS_DATA: LocalFlashcard[] = flashcardsJson as unknown as LocalFlashcard[];
 export const FLASHCARD_CATEGORIES: LocalFlashcardCategory[] = categoriesJson as LocalFlashcardCategory[];
 export const SEARCH_TEMPLATES: LocalSearchTemplate[] = searchTemplatesJson as LocalSearchTemplate[];
 
