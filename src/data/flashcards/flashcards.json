@@ -1,5 +1,1202 @@
 [
   {
+    "_id": "6b10a0010000000000000001",
+    "question": "Loneliness",
+    "answer": "**Kesepian** — perasaan sedih atau hampa karena sendirian atau tidak memiliki teman untuk berbagi cerita.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kesepian; keadaan emosional berupa rasa sedih atau terasing karena berada sendirian atau kurangnya koneksi bermakna dengan orang lain.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/ˈloʊn.li.nəs/ (US), /ˈləʊn.li.nəs/ (UK)",
+      "Contoh Kalimat": "After six years of living without anyone to talk to, the pilot felt a deep sense of loneliness in the vast desert.",
+      "Common Collocations": "deep loneliness, sense of loneliness, overcome loneliness, chronic loneliness",
+      "Tips Mengingat": "Terbentuk dari kata sifat lonely ditambah akhiran ness untuk menyatakan kondisi atau perasaan. Bayangkan kata lone yang berarti tunggal tanpa teman."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000002",
+    "question": "Alone",
+    "answer": "**Sendirian** — berada tanpa kehadiran orang lain atau melakukan sesuatu tanpa bantuan siapa pun.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sendirian atau seorang diri; menyatakan kondisi fisik tanpa orang lain di sekitar, tidak selalu bermakna sedih seperti kesepian.",
+      "Part of Speech": "Adjective & Adverb",
+      "Pronunciation (IPA)": "/əˈloʊn/ (US), /əˈləʊn/ (UK)",
+      "Contoh Kalimat": "The pilot lived his life alone until his plane broke down in the Sahara Desert.",
+      "Common Collocations": "live alone, leave someone alone, stand alone, travel alone",
+      "Tips Mengingat": "Berasal dari frasa Inggris kuno all one yang menyatu menjadi alone. Berbeda dengan lonely yang menekankan rasa sedih, alone bersifat netral."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000003",
+    "question": "Despite",
+    "answer": "**Meskipun / Walaupun** — kata depan untuk menunjukkan pertentangan antara dua keadaan tanpa memengaruhi hasil.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000012",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Meskipun atau terlepas dari; preposisi yang langsung diikuti kata benda atau gerund untuk menyatakan kontras.",
+      "Part of Speech": "Preposition",
+      "Pronunciation (IPA)": "/dɪˈspaɪt/",
+      "Contoh Kalimat": "Despite the warning from grown-ups, the boy kept thinking about his drawing of the boa constrictor.",
+      "Common Collocations": "despite the fact that, despite all odds, despite his efforts, despite the difficulties",
+      "Tips Mengingat": "Ingat aturan emas tata bahasa: despite tidak pernah memakai kata of sesudahnya, berbeda dengan in spite of yang maknanya sama persis."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000004",
+    "question": "Trailing",
+    "answer": "**Membuntuti / Menjuntai / Tertinggal di belakang** — mengikuti jejak dari belakang atau membiarkan sesuatu terseret di tanah.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mengikuti di belakang, tertinggal dalam perjalanan atau skor, maupun menjuntai menyentuh permukaan secara perlahan.",
+      "Part of Speech": "Verb (-ing / Present Participle) & Adjective",
+      "Pronunciation (IPA)": "/ˈtreɪ.lɪŋ/",
+      "Contoh Kalimat": "Golden light was trailing across the sand dunes as the sun began to set over the quiet planet.",
+      "Common Collocations": "trailing behind, trailing off, trailing plants, trailing clouds",
+      "Tips Mengingat": "Kata dasarnya trail berarti jejak atau jalan setapak. Jadi trailing berarti bergerak sepanjang jejak di belakang atau memanjang seperti ekor."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000005",
+    "question": "Numerous",
+    "answer": "**Banyak sekali / Berjumlah banyak** — terdiri atas jumlah yang besar dan beragam.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Berjumlah sangat banyak; padanan kata yang lebih formal dan elegan untuk many dalam tulisan sastra maupun akademis.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈnuː.mə.rəs/ (US), /ˈnjuː.mə.rəs/ (UK)",
+      "Contoh Kalimat": "During his travels, the narrator had numerous encounters with practical adults who lacked imagination.",
+      "Common Collocations": "numerous occasions, numerous attempts, numerous studies, numerous reasons",
+      "Tips Mengingat": "Mirip dengan kata number. Jika suatu hal punya number yang sangat besar, hal itu disebut numerous."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000006",
+    "question": "Sombre",
+    "answer": "**Muram / Suram / Kelam** — berwarna gelap redup atau menggambarkan suasana hati yang serius, sedih, dan murung.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Suram, gelap, atau sangat serius dan murung; digunakan untuk mendeskripsikan warna pakaian, langit, nada bicara, maupun suasana batin.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈsɒm.bər/ (UK), /ˈsɑːm.bɚ/ (US)",
+      "Contoh Kalimat": "The adults wore sombre grey suits and never paused to admire the beauty of a sunset.",
+      "Common Collocations": "sombre mood, sombre expression, sombre tone, sombre colours",
+      "Tips Mengingat": "Berakar dari kata Latin sub umbra yang berarti di bawah bayangan. Suasana di bawah bayangan selalu terasa teduh, gelap, dan muram."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000007",
+    "question": "Flock",
+    "answer": "**Kawanan / Berbondong-bondong** — sekumpulan burung atau domba yang bergerak bersama, atau tindakan berkumpul ramai-ramai.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003",
+      "6901a0010000000000000007"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kawanan burung atau ternak seperti domba, serta kata kerja yang berarti berkerumun atau berdatangan bersama dalam jumlah besar.",
+      "Part of Speech": "Noun & Verb",
+      "Pronunciation (IPA)": "/flɑːk/ (US), /flɒk/ (UK)",
+      "Contoh Kalimat": "The little prince may have used the migration of a flock of wild birds to leave his tiny planet.",
+      "Common Collocations": "flock of birds, flock of sheep, flock together, tourists flock to",
+      "Tips Mengingat": "Ingat peribahasa Birds of a feather flock together yang berarti burung berbulu sama terbang bersama, merujuk pada orang dengan minat serupa."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000008",
+    "question": "Realism",
+    "answer": "**Realisme / Sikap realistis** — cara memandang atau menggambarkan dunia apa adanya sesuai fakta praktis tanpa khayalan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pandangan yang menerima situasi secara praktis dan objektif, atau aliran seni dan sastra yang menggambarkan kehidupan secara nyata.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/ˈriː.ə.lɪ.zəm/",
+      "Contoh Kalimat": "Cold realism often prevents adults from seeing the hidden elephant inside a simple drawing of a hat.",
+      "Common Collocations": "sense of realism, stark realism, political realism, magical realism",
+      "Tips Mengingat": "Berasal dari kata real ditambah akhiran ism yang berarti paham atau pendekatan yang berpegang erat pada kenyataan."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000009",
+    "question": "Léon Werth",
+    "answer": "**Léon Werth** — nama sahabat dekat Antoine de Saint-Exupéry, penulis dan kritikus Prancis yang menjadi penerima dedikasi buku The Little Prince.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Tokoh nyata asal Prancis dan sahabat karib penulis The Little Prince; buku ini didedikasikan kepadanya ketika ia pernah menjadi anak kecil.",
+      "Part of Speech": "Proper Noun",
+      "Pronunciation (IPA)": "/leɪˈɒn vɛʁt/ (French), /ˈliː.ɒn wɜːrθ/ (English)",
+      "Contoh Kalimat": "At the start of the book, the author asks children to forgive him for dedicating his story to Léon Werth, who is a grown-up.",
+      "Common Collocations": "dedicate the book to Léon Werth, French writer Léon Werth, remember Léon Werth, forgive Léon Werth",
+      "Tips Mengingat": "Nama ini muncul tepat pada halaman dedikasi pembuka The Little Prince dengan pesan menyentuh bahwa semua orang dewasa dulunya adalah anak-anak."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000000a",
+    "question": "Grown-up",
+    "answer": "**Orang dewasa** — seseorang yang sudah mencapai usia dewasa secara fisik, sering dipakai dari sudut pandang anak-anak.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Orang dewasa (kata benda) atau bersifat dewasa (kata sifat); dalam The Little Prince sering menyiratkan orang yang terlalu sibuk dengan angka dan urusan serius.",
+      "Part of Speech": "Noun & Adjective",
+      "Pronunciation (IPA)": "/ˈɡroʊn.ʌp/ (US), /ˈɡrəʊn.ʌp/ (UK)",
+      "Contoh Kalimat": "Grown-ups never understand anything by themselves, so children always have to explain things to them.",
+      "Common Collocations": "act like a grown-up, grown-up world, grown-up conversation, behave like a grown-up",
+      "Tips Mengingat": "Berasal dari frasa grow up yang berarti tumbuh besar. Bentuk grown-up memakai tanda hubung saat menjadi kata benda atau kata sifat sebelum nomina."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000000b",
+    "question": "Consolation",
+    "answer": "**Penghiburan / Pelipur lara** — sesuatu yang meringankan rasa sedih atau kecewa setelah kehilangan atau kegagalan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Hiburan batin atau rasa lega yang diberikan kepada seseorang yang sedang berduka, kecewa, atau merasa kesepian.",
+      "Part of Speech": "Noun",
+      "Pronunciation (IPA)": "/ˌkɑːn.səˈleɪ.ʃən/ (US), /ˌkɒn.səˈleɪ.ʃən/ (UK)",
+      "Contoh Kalimat": "The sound of the stars laughing in the night sky became a quiet consolation for the grieving pilot.",
+      "Common Collocations": "small consolation, offer consolation, consolation prize, words of consolation",
+      "Tips Mengingat": "Berhubungan dengan kata kerja console yang berarti menghibur. Sama seperti hadiah hiburan dalam lomba yang disebut consolation prize."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000000c",
+    "question": "Primeval forest",
+    "answer": "**Hutan purba / Hutan rimba belantara** — hutan tua alami yang telah ada sejak zaman dahulu kala dan belum tersentuh manusia.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003",
+      "6901a0010000000000000005"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Hutan belantara purba atau hutan primer berusia sangat tua yang kondisinya masih asli seperti pada awal sejarah bumi.",
+      "Part of Speech": "Noun Phrase",
+      "Pronunciation (IPA)": "/praɪˈmiː.vəl ˈfɔːr.ɪst/ (US), /praɪˈmiː.vəl ˈfɒr.ɪst/ (UK)",
+      "Contoh Kalimat": "When he was six years old, the narrator saw a magnificent picture in a book about the primeval forest.",
+      "Common Collocations": "dense primeval forest, explore a primeval forest, ancient primeval forest, deep in the primeval forest",
+      "Tips Mengingat": "Kata primeval terdiri atas prime (pertama/awal) dan aevum (zaman). Jadi primeval forest adalah hutan dari zaman pertama bumi."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000000d",
+    "question": "Boa constrictor",
+    "answer": "**Ular boa pembelit** — jenis ular besar tidak berbisa yang melumpuhkan mangsanya dengan cara membelit tubuh mangsa erat-erat.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Ular besar dari keluarga Boidae yang membunuh mangsa dengan lilitan kuat lalu menelannya utuh-utuh tanpa mengunyah.",
+      "Part of Speech": "Noun Phrase",
+      "Pronunciation (IPA)": "/ˈboʊ.ə kənˈstrɪk.tər/ (US), /ˈbəʊ.ə kənˈstrɪk.tər/ (UK)",
+      "Contoh Kalimat": "His very first drawing showed a boa constrictor swallowing a huge elephant whole.",
+      "Common Collocations": "giant boa constrictor, open boa constrictor, closed boa constrictor, drawing of a boa constrictor",
+      "Tips Mengingat": "Kata constrictor berasal dari constrict yang berarti menyempitkan atau meremas. Ular ini menjadi simbol imajinasi masa kecil di bab awal The Little Prince."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000000e",
+    "question": "Non-venomous",
+    "answer": "**Tidak berbisa** — tidak menghasilkan racun atau bisa yang berbahaya bagi mangsa maupun manusia.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Tidak memiliki bisa atau racun yang disuntikkan melalui gigitan atau sengatan, umumnya dipakai untuk ular, laba-laba, atau hewan lain.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˌnɑːnˈven.ə.məs/ (US), /ˌnɒnˈven.ə.məs/ (UK)",
+      "Contoh Kalimat": "Unlike cobras or vipers, a boa constrictor is a non-venomous snake that relies on muscle strength.",
+      "Common Collocations": "non-venomous snake, non-venomous species, non-venomous bite, largely non-venomous",
+      "Tips Mengingat": "Gabungan awalan non (tidak) dan venom (bisa hewan). Bedakan venom (bisa dari gigitan atau sengatan) dengan poison (racun yang tertelan atau tersentuh)."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000000f",
+    "question": "Prey",
+    "answer": "**Mangsa / Memangsa** — hewan yang diburu dan dimakan oleh hewan lain, atau korban yang menjadi sasaran.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003",
+      "6901a0010000000000000007"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Hewan buruan yang dimangsa predator; sebagai kata kerja berarti berburu mangsa atau mengeksploitasi pihak yang lemah.",
+      "Part of Speech": "Noun & Verb",
+      "Pronunciation (IPA)": "/preɪ/",
+      "Contoh Kalimat": "Boa constrictors swallow their prey whole without chewing it at all.",
+      "Common Collocations": "easy prey, fall prey to, swallow prey whole, bird of prey",
+      "Tips Mengingat": "Pelafalannya persis sama dengan kata pray (berdoa). Bedakan ejaannya: huruf e pada prey seperti mata hewan yang sedang mengintai mangsa."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000010",
+    "question": "Digest",
+    "answer": "**Mencerna / Meresapi** — mengolah makanan di dalam perut atau memahami informasi dan pengalaman secara perlahan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000002",
+      "6901a0010000000000000007"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menguraikan makanan di saluran pencernaan menjadi sari makanan, atau merenungkan dan memahami gagasan yang baru diterima.",
+      "Part of Speech": "Verb (juga Noun untuk ringkasan)",
+      "Pronunciation (IPA)": "/daɪˈdʒest/ (Verb), /ˈdaɪ.dʒest/ (Noun)",
+      "Contoh Kalimat": "After swallowing an elephant, the snake cannot move and sleeps for six months to digest its meal.",
+      "Common Collocations": "digest food, easy to digest, digest the news, take time to digest",
+      "Tips Mengingat": "Ingat kata digestive system (sistem pencernaan). Untuk kata kerja, tekanan suara ada di suku kata kedua: di-JEST."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000011",
+    "question": "Ponder",
+    "answer": "**Merenungkan / Memikirkan dalam-dalam** — berpikir dengan tenang, cermat, dan cukup lama sebelum mengambil kesimpulan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mempertimbangkan atau merenungkan sesuatu dengan penuh perhatian, terutama pertanyaan atau misteri kehidupan.",
+      "Part of Speech": "Verb",
+      "Pronunciation (IPA)": "/ˈpɑːn.dɚ/ (US), /ˈpɒn.dər/ (UK)",
+      "Contoh Kalimat": "As a child, the narrator liked to ponder deeply over the adventures of the jungle.",
+      "Common Collocations": "ponder over, ponder the question, ponder deeply, pause to ponder",
+      "Tips Mengingat": "Berakar dari kata Latin pondus yang berarti berat. Saat Anda ponder suatu hal, Anda menimbang bobot pikiran tersebut di kepala."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000012",
+    "question": "Frightened",
+    "answer": "**Ketakutan / Merasa takut** — mengalami rasa cemas, ngeri, atau terkejut menghadapi sesuatu yang dianggap mengancam.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Merasa takut atau gentar; sering diikuti preposisi of untuk objek ketakutan atau by untuk penyebab langsung.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈfraɪ.tənd/",
+      "Contoh Kalimat": "When the narrator asked the adults if his drawing frightened them, they replied that nobody is frightened by a hat.",
+      "Common Collocations": "frightened of, frightened by, deeply frightened, frightened to death",
+      "Tips Mengingat": "Berasal dari kata benda fright (rasa takut). Ingat pasangan: frightening berarti menakutkan (penyebab), sedangkan frightened berarti merasa takut (yang merasakan)."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000013",
+    "question": "Lay aside",
+    "answer": "**Menyingkirkan / Mengesampingkan / Menyisihkan** — berhenti melakukan atau memikirkan sesuatu untuk sementara waktu atau selamanya.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "68fdd9f899ff8264aaa016ad"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Meletakkan ke samping agar tidak lagi dipakai, meninggalkan suatu kebiasaan atau hobi, atau menyisihkan uang dan waktu.",
+      "Part of Speech": "Phrasal Verb (Irregular: lay - laid - laid)",
+      "Pronunciation (IPA)": "/leɪ əˈsaɪd/",
+      "Contoh Kalimat": "The grown-ups advised the boy to lay aside his drawings of boa constrictors and focus on geography instead.",
+      "Common Collocations": "lay aside differences, lay aside doubts, lay aside a habit, lay aside money",
+      "Tips Mengingat": "Bayangkan menaruh pensil gambar ke sisi meja (aside) karena disuruh berhenti menggambar. Bentuk lampaunya adalah laid aside."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000014",
+    "question": "Devote",
+    "answer": "**Mencurahkan / Mengabdikan** — memberikan sebagian besar waktu, tenaga, atau perhatian sepenuhnya pada suatu hal atau seseorang.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menggunakan seluruh waktu, usaha, atau sumber daya secara penuh untuk tujuan tertentu; selalu berpasangan dengan preposisi to.",
+      "Part of Speech": "Verb",
+      "Pronunciation (IPA)": "/dɪˈvoʊt/ (US), /dɪˈvəʊt/ (UK)",
+      "Contoh Kalimat": "The adults wanted the young narrator to devote himself to geography, history, arithmetic, and grammar.",
+      "Common Collocations": "devote time to, devote oneself to, devote energy to, devote attention to",
+      "Tips Mengingat": "Ingat pola wajibnya: devote sesuatu TO sesuatu atau V-ing, misalnya devote time to studying. Jangan pernah memakai for setelah devote."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000015",
+    "question": "Dishearten",
+    "answer": "**Membuat patah semangat / Mengecilkan hati** — membuat seseorang kehilangan harapan, antusiasme, atau rasa percaya diri.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menghilangkan semangat atau keberanian seseorang sehingga merasa berkecil hati untuk melanjutkan usaha.",
+      "Part of Speech": "Verb",
+      "Pronunciation (IPA)": "/dɪsˈhɑːr.tən/ (US), /dɪsˈhɑː.tən/ (UK)",
+      "Contoh Kalimat": "The pilot was disheartened by the failure of both his first and second drawings at the age of six.",
+      "Common Collocations": "deeply disheartened, dishearten the team, feel disheartened, do not be disheartened",
+      "Tips Mengingat": "Terdiri atas dis (menghilangkan) dan heart (hati atau semangat). Jadi dishearten secara harfiah berarti mengambil semangat dari hati."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000016",
+    "question": "Pleat",
+    "answer": "**Lipatan / Lipit kain** — lipatan kain yang disetrika atau dijahit rapi pada rok, celana, atau tirai.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000001"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Lipatan ganda atau lipit pada bahan kain yang dibuat agar pakaian tampak rapi atau mengembang; juga berarti melipat kain dengan teknik tersebut.",
+      "Part of Speech": "Noun & Verb",
+      "Pronunciation (IPA)": "/pliːt/",
+      "Contoh Kalimat": "She carefully smoothed every sharp pleat of her skirt before walking onto the stage.",
+      "Common Collocations": "sharp pleat, pleated skirt, knife pleat, iron a pleat",
+      "Tips Mengingat": "Bunyi kata pleat berima dengan kata neat (rapi). Lipatan kain yang dibuat rapi disebut pleat."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000017",
+    "question": "Tiresome",
+    "answer": "**Melelahkan / Membosankan / Menjengkelkan** — membuat lelah pikiran atau tidak sabar karena berulang-ulang dan menjemukan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menimbulkan rasa bosan, jenuh, atau kesal karena memakan waktu lama atau menuntut penjelasan berulang kali.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈtaɪər.səm/ (US), /ˈtaɪə.səm/ (UK)",
+      "Contoh Kalimat": "It is tiresome for children to be always and forever explaining simple things to grown-ups.",
+      "Common Collocations": "tiresome task, tiresome habit, become tiresome, find something tiresome",
+      "Tips Mengingat": "Gabungan tire (lelah) dan akhiran some (cenderung menimbulkan). Bedakan dengan tired (merasa lelah), sedangkan tiresome berarti sifat sesuatu yang melelahkan pikiran."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000018",
+    "question": "At a glance",
+    "answer": "**Sekilas / Dalam sekali pandang** — langsung terlihat atau dipahami seketika hanya dengan satu pandangan singkat.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "68fdd9f899ff8264aaa016ad",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Dengan satu pandangan singkat dan cepat, tanpa perlu mengamati atau membaca secara mendetail.",
+      "Part of Speech": "Idiom / Prepositional Phrase",
+      "Pronunciation (IPA)": "/æt ə ɡlæns/ (US), /æt ə ɡlɑːns/ (UK)",
+      "Contoh Kalimat": "With his knowledge of geography, the pilot could distinguish China from Arizona at a glance.",
+      "Common Collocations": "tell at a glance, recognize at a glance, see at a glance, know at a glance",
+      "Tips Mengingat": "Glance berarti melirik atau memandang singkat. Jadi at a glance berarti dalam satu lirikan saja sudah langsung paham."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000019",
+    "question": "Distinguish",
+    "answer": "**Membedakan / Mengenali perbedaan** — melihat atau memahami hal yang memisahkan satu benda atau konsep dari yang lain.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mengenali perbedaan antara dua hal atau lebih, atau membuat seseorang menjadi menonjol dan terhormat.",
+      "Part of Speech": "Verb",
+      "Pronunciation (IPA)": "/dɪˈstɪŋ.ɡwɪʃ/",
+      "Contoh Kalimat": "Only someone with true understanding could distinguish a boa constrictor from an ordinary hat.",
+      "Common Collocations": "distinguish between, distinguish A from B, clearly distinguish, distinguish oneself",
+      "Tips Mengingat": "Gunakan pola distinguish A from B atau distinguish between A and B. Kata sifat turunannya adalah distinct (berbeda jelas) dan distinguished (terpandang)."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000001a",
+    "question": "Encounter",
+    "answer": "**Pertemuan / Menghadapi** — perjumpaan tak terduga dengan seseorang, atau situasi saat berhadapan dengan tantangan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mengalami atau bertemu secara tidak terduga dengan seseorang maupun masalah (kata kerja), atau peristiwa perjumpaan tersebut (kata benda).",
+      "Part of Speech": "Verb & Noun",
+      "Pronunciation (IPA)": "/ɪnˈkaʊn.tər/",
+      "Contoh Kalimat": "The pilot had a great many encounters with people of consequence over the course of his life.",
+      "Common Collocations": "first encounter, close encounter, encounter difficulties, encounter resistance",
+      "Tips Mengingat": "Kata ini mengandung kata counter (berhadapan). Jadi encounter berarti berhadapan langsung dengan seseorang atau suatu masalah."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000001b",
+    "question": "Sensible",
+    "answer": "**Masuk akal / Bijaksana / Praktis** — menunjukkan penilaian yang sehat, logis, dan tidak berlebihan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Memiliki pertimbangan yang logis, masuk akal, dan praktis dalam bertindak maupun berbicara; bukan berarti mudah tersinggung.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈsen.sə.bəl/",
+      "Contoh Kalimat": "Whenever the pilot met a grown-up who seemed clear-sighted, he spoke to them like a sensible man about politics and neckties.",
+      "Common Collocations": "sensible decision, sensible advice, sensible approach, be sensible about",
+      "Tips Mengingat": "Jangan tertukar dengan sensitive! Sensible artinya berpikiran sehat dan logis (common sense), sedangkan sensitive artinya peka atau mudah tersentuh."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000001c",
+    "question": "Necktie",
+    "answer": "**Dasi** — pita kain panjang yang diikatkan melingkari kerah kemeja dalam pakaian formal.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000001"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Aksesori pakaian berupa kain memanjang yang dipakai di bawah kerah kemeja dan diikat di bagian leher.",
+      "Part of Speech": "Noun (Countable)",
+      "Pronunciation (IPA)": "/ˈnek.taɪ/",
+      "Contoh Kalimat": "The narrator brought himself down to the adult level and talked about bridge, golf, politics, and neckties.",
+      "Common Collocations": "wear a necktie, silk necktie, straighten a necktie, knot a necktie",
+      "Tips Mengingat": "Gabungan kata neck (leher) dan tie (ikat). Secara harfiah berarti pengikat leher atau dasi."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000001d",
+    "question": "Scarcely",
+    "answer": "**Hampir tidak / Nyaris tidak / Baru saja** — menunjukkan sesuatu yang terjadi sangat sedikit atau hampir mustahil terjadi.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008",
+      "6901a0010000000000000012"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Hampir tidak sama sekali atau nyaris tidak; berfungsi seperti hardly dan sudah mengandung makna negatif.",
+      "Part of Speech": "Adverb",
+      "Pronunciation (IPA)": "/ˈskers.li/ (US), /ˈskeəs.li/ (UK)",
+      "Contoh Kalimat": "Because the engine broke down in the middle of the desert, the pilot had scarcely enough drinking water for eight days.",
+      "Common Collocations": "scarcely believable, scarcely enough, scarcely ever, scarcely able to",
+      "Tips Mengingat": "Berasal dari kata scarce (langka). Karena sudah bermakna negatif seperti hardly, jangan menggabungkannya dengan kata not dalam satu klausa."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000001e",
+    "question": "Neither mechanic nor",
+    "answer": "**Bukan montir maupun penumpang** — struktur korelatif untuk menyangkal dua hal sekaligus, misalnya tidak ada montir maupun pihak lain yang bisa membantu.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000012",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pola konjungsi berpasangan untuk menyatakan penyangkalan ganda bahwa kedua unsur yang disebutkan sama-sama tidak ada atau tidak berlaku.",
+      "Part of Speech": "Correlative Conjunction Phrase",
+      "Pronunciation (IPA)": "/ˈniː.ðər məˈkæn.ɪk nɔːr/ (US), /ˈnaɪ.ðər məˈkæn.ɪk nɔːr/ (UK)",
+      "Contoh Kalimat": "Stranded in the desert, the pilot had neither a mechanic nor any passengers to help him repair the engine.",
+      "Common Collocations": "neither mechanic nor passenger, neither one nor the other, neither right nor wrong, neither time nor money",
+      "Tips Mengingat": "Selalu pasangkan neither dengan nor, jangan dengan or. Bentuk ini sangat berguna untuk membuat kalimat sangkalan yang rapi dan tegas."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000001f",
+    "question": "All alone",
+    "answer": "**Benar-benar sendirian** — berada seorang diri sepenuhnya tanpa seorang pun yang menemani di sekitar.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sepenuhnya sendirian tanpa ditemani siapa pun; kata all berfungsi memperkuat makna kesendirian agar terasa lebih sunyi atau terisolasi.",
+      "Part of Speech": "Adjective / Adverbial Phrase",
+      "Pronunciation (IPA)": "/ɔːl əˈloʊn/ (US), /ɔːl əˈləʊn/ (UK)",
+      "Contoh Kalimat": "On the first night, he went to sleep on the sand a thousand miles from any human habitation, all alone.",
+      "Common Collocations": "left all alone, sit all alone, live all alone, feel all alone",
+      "Tips Mengingat": "Tambahan kata all di depan alone memberi penekanan kuat bahwa benar-benar tidak ada siapa-siapa lagi di tempat itu."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000020",
+    "question": "Shipwrecked",
+    "answer": "**Terdampar karena kapal karam** — kondisi seseorang atau pelaut yang selamat setelah kapalnya tenggelam atau hancur di laut.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000005",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mengalami kecelakaan kapal karam di laut hingga terdampar di pulau atau bertahan di atas rakit.",
+      "Part of Speech": "Adjective (juga Past Participle dari shipwreck)",
+      "Pronunciation (IPA)": "/ˈʃɪp.rekt/",
+      "Contoh Kalimat": "The pilot felt more isolated than a shipwrecked sailor drifting on a raft in the middle of the ocean.",
+      "Common Collocations": "shipwrecked sailor, shipwrecked crew, become shipwrecked, rescue shipwrecked survivors",
+      "Tips Mengingat": "Gabungan ship (kapal) dan wreck (reruntuhan atau hancur). Jadi shipwrecked berarti kapalnya hancur dan penumpangnya terdampar."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000021",
+    "question": "Raft",
+    "answer": "**Rakit** — perahu datar sederhana yang terbuat dari susunan kayu, bambu, atau bahan apung lainnya.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000005"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Struktur datar yang mengapung di atas air dan digunakan sebagai kendaraan darurat atau penyeberangan sungai dan laut.",
+      "Part of Speech": "Noun (Countable)",
+      "Pronunciation (IPA)": "/ræft/ (US), /rɑːft/ (UK)",
+      "Contoh Kalimat": "Drifting on a small wooden raft in the open sea is the narrator's image of extreme isolation.",
+      "Common Collocations": "wooden raft, inflatable raft, life raft, build a raft",
+      "Tips Mengingat": "Ingat kata life raft (rakit penyelamat di kapal atau pesawat) dan white-water rafting (olahraga arung jeram dengan perahu karet)."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000022",
+    "question": "Thus",
+    "answer": "**Dengan demikian / Oleh karena itu / Begini** — kata penghubung formal untuk menunjukkan akibat, kesimpulan, atau cara melakukan sesuatu.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000012"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sebagai akibat dari hal yang baru saja disebutkan, atau dengan cara seperti ini; sering dipakai dalam penulisan formal dan sastra.",
+      "Part of Speech": "Adverb",
+      "Pronunciation (IPA)": "/ðʌs/",
+      "Contoh Kalimat": "Thus it was that I made the acquaintance of the little prince at sunrise in the Sahara Desert.",
+      "Common Collocations": "thus far, thus ensuring, thus it was, and thus",
+      "Tips Mengingat": "Anggap thus sebagai versi singkat, klasik, dan elegan dari therefore atau in this way. Sangat bagus untuk variasi esai formal."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000023",
+    "question": "Amazement",
+    "answer": "**Ketakjuban / Rasa heran yang luar biasa** — perasaan terkejut bercampur kagum saat melihat atau mendengar hal yang tak terduga.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Perasaan terpesona, takjub, atau terkejut hebat karena sesuatu yang di luar dugaan dan mengagumkan.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/əˈmeɪz.mənt/",
+      "Contoh Kalimat": "You can imagine my amazement at sunrise when an odd little voice politely asked me to draw a sheep.",
+      "Common Collocations": "in amazement, stare in amazement, to my amazement, utter amazement",
+      "Tips Mengingat": "Berasal dari kata kerja amaze ditambah akhiran ment. Ingat preposisi pasangannya: stare in amazement (menatap dengan penuh takjub)."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000024",
+    "question": "Thunderstruck",
+    "answer": "**Terpaku kaget / Tercengang bagai disambar petir** — sangat terkejut hingga tidak mampu bergerak atau berkata-kata sesaat.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "68fdd9f899ff8264aaa016ad",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sangat tercengang atau terperanjat hebat sampai terdiam kaku karena mendengar atau melihat sesuatu yang luar biasa mengejutkan.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈθʌn.dɚ.strʌk/ (US), /ˈθʌn.də.strʌk/ (UK)",
+      "Contoh Kalimat": "I jumped to my feet, completely thunderstruck, and blinked my eyes hard to make sure I was awake.",
+      "Common Collocations": "completely thunderstruck, stand thunderstruck, look thunderstruck, remain thunderstruck",
+      "Tips Mengingat": "Gabungan thunder (guntur/petir) dan struck (disambar). Rasanya seperti terpaku di tempat seketika saat mendengar suara petir menggelegar."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000025",
+    "question": "Extraordinary",
+    "answer": "**Luar biasa / Sangat tidak biasa** — jauh melampaui keadaan normal, sangat menakjubkan, atau mencengangkan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sangat istimewa, luar biasa, atau jauh berbeda dari kebiasaan normal yang sering dijumpai.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ɪkˈstrɔːr.dɪn.er.i/ (US), /ɪkˈstrɔː.dɪn.ər.i/ (UK)",
+      "Contoh Kalimat": "Standing before me in the middle of the desert was a most extraordinary little person.",
+      "Common Collocations": "extraordinary person, extraordinary ability, extraordinary event, nothing extraordinary",
+      "Tips Mengingat": "Bukan berarti sangat biasa, melainkan extra (di luar batas) dari ordinary (hal biasa). Jadi artinya di luar kebiasaan alias luar biasa."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000026",
+    "question": "Examining",
+    "answer": "**Memeriksa dengan saksama / Mengamati** — meneliti atau memperhatikan sesuatu dengan teliti untuk mengetahui detailnya.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sedang mengamati, memeriksa, atau menelaah seseorang atau suatu benda secara cermat dari dekat.",
+      "Part of Speech": "Verb (-ing / Present Participle)",
+      "Pronunciation (IPA)": "/ɪɡˈzæm.ɪ.nɪŋ/",
+      "Contoh Kalimat": "The tiny stranger was standing there, examining me with great seriousness and calm.",
+      "Common Collocations": "examining closely, examining the evidence, examining the details, examining a patient",
+      "Tips Mengingat": "Kata dasarnya examine, yang juga melahirkan kata exam (ujian). Saat dokter atau detektif melakukan examine, mereka mengecek setiap detail."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000027",
+    "question": "Portrait",
+    "answer": "**Potret / Lukisan wajah** — gambar, lukisan, foto, atau deskripsi tertulis yang menggambarkan wajah atau sosok seseorang.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000001",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Karya seni rupa berupa lukisan, sketsa, atau foto yang menampilkan rupa dan ekspresi seseorang, umumnya dari dada hingga kepala.",
+      "Part of Speech": "Noun (Countable)",
+      "Pronunciation (IPA)": "/ˈpɔːr.trət/ (US), /ˈpɔː.trət/ (UK)",
+      "Contoh Kalimat": "Later on, the narrator managed to make the very best portrait of the little prince that he could.",
+      "Common Collocations": "paint a portrait, family portrait, self-portrait, portrait mode",
+      "Tips Mengingat": "Sudah akrab lewat istilah portrait mode di kamera ponsel yang berfokus pada wajah seseorang dengan posisi tegak."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000028",
+    "question": "Charming",
+    "answer": "**Menawan / Memikat / Menyenangkan** — memiliki daya tarik lembut dan sopan yang membuat orang langsung menyukainya.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sangat menyenangkan, manis, dan memikat hati melalui sikap, penampilan, atau suasana yang hangat.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈtʃɑːr.mɪŋ/ (US), /ˈtʃɑː.mɪŋ/ (UK)",
+      "Contoh Kalimat": "Even though his drawing was less charming than his model, the pilot still tried to capture the boy's gentle spirit.",
+      "Common Collocations": "charming smile, charming personality, charming little village, absolutely charming",
+      "Tips Mengingat": "Kata dasarnya charm berarti pesona. Seseorang atau tempat yang penuh pesona hangat disebut charming."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000029",
+    "question": "Apparition",
+    "answer": "**Penampakan / Sosok yang muncul tiba-tiba** — kemunculan seseorang atau bayangan secara misterius dan mengejutkan seolah dari ketiadaan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sosok nyata maupun bayangan mirip hantu yang muncul secara tidak terduga di tempat yang seharusnya kosong.",
+      "Part of Speech": "Noun (Countable)",
+      "Pronunciation (IPA)": "/ˌæp.əˈrɪʃ.ən/",
+      "Contoh Kalimat": "The pilot stared in disbelief at this sudden apparition standing calmly in the middle of the empty desert.",
+      "Common Collocations": "sudden apparition, ghostly apparition, strange apparition, vanish like an apparition",
+      "Tips Mengingat": "Berhubungan erat dengan kata appear (muncul). Apparition adalah sesuatu yang tiba-tiba appear secara misterius di hadapan mata."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000002a",
+    "question": "Astonishment",
+    "answer": "**Keheranan besar / Ketakjuban** — rasa terkejut yang sangat mendalam karena sesuatu terasa hampir tidak masuk akal.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Rasa heran dan terkejut luar biasa ketika menghadapi kejadian yang sama sekali tidak disangka.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/əˈstɑː.nɪʃ.mənt/ (US), /əˈstɒn.ɪʃ.mənt/ (UK)",
+      "Contoh Kalimat": "My eyes nearly popped out of my head with astonishment when I saw a little boy in the middle of the Sahara.",
+      "Common Collocations": "look in astonishment, to my astonishment, gasp in astonishment, utter astonishment",
+      "Tips Mengingat": "Sinonim kuat dari amazement. Akar katanya berasal dari bahasa Latin yang berarti seperti tersambar guntur atau dibuat terpana."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000002b",
+    "question": "Cumbersome",
+    "answer": "**Merepotkan / Berat dan canggung dibawa** — berukuran besar, berat, atau rumit sehingga sulit dibawa, dipakai, atau dikelola.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Tidak praktis karena terlalu besar, berat, lambat, atau berbelit-belit untuk dibawa maupun digunakan.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈkʌm.bɚ.səm/ (US), /ˈkʌm.bə.səm/ (UK)",
+      "Contoh Kalimat": "A real elephant is much too dangerous and far too cumbersome for a tiny asteroid planet.",
+      "Common Collocations": "cumbersome process, cumbersome equipment, bulky and cumbersome, too cumbersome to carry",
+      "Tips Mengingat": "Berkerabat dengan kata encumber (membebani). Sesuatu yang menjadi beban dan menyulitkan gerak disebut cumbersome."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000002c",
+    "question": "Sickly",
+    "answer": "**Sakit-sakitan / Pucat lesu** — tampak lemah, rapuh, atau sering sakit dan kurang sehat.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000002",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sering mengalami sakit, tampak lemah dan pucat, atau memiliki warna dan bau yang terlalu pucat atau manis memualkan.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈsɪk.li/",
+      "Contoh Kalimat": "Looking closely at the first sketch of the sheep, the little prince said that it already looked very sickly.",
+      "Common Collocations": "sickly child, look sickly, sickly pale, sickly sweet",
+      "Tips Mengingat": "Hati-hati dengan akhiran ly di sini: sickly bukan adverb, melainkan adjective yang berarti tampak lemah atau mudah sakit."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000002d",
+    "question": "Indulgently",
+    "answer": "**Dengan penuh pemakluman / Dengan sabar dan lembut** — bersikap lunak, sabar, dan tidak menghakimi meski melihat kesalahan kecil.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Dengan sikap memanjakan, sabar, dan penuh pengertian terhadap permintaan atau kekeliruan orang lain.",
+      "Part of Speech": "Adverb",
+      "Pronunciation (IPA)": "/ɪnˈdʌl.dʒənt.li/",
+      "Contoh Kalimat": "My friend smiled gently and indulgently as he pointed out that my drawing was a ram with horns, not a sheep.",
+      "Common Collocations": "smile indulgently, listen indulgently, treat indulgently, nod indulgently",
+      "Tips Mengingat": "Dari kata kerja indulge (memanjakan atau menuruti). Saat seseorang tersenyum indulgently, ia memaklumi kesalahan kita dengan senyum sabar."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000002e",
+    "question": "Ram",
+    "answer": "**Domba jantan bertanduk / Menabrak keras** — domba jantan dewasa yang memiliki tanduk melengkung, atau menubruk dengan kuat.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Domba jantan dewasa bertanduk besar (kata benda); sebagai kata kerja berarti menghantam atau menabrakkan sesuatu dengan keras.",
+      "Part of Speech": "Noun & Verb",
+      "Pronunciation (IPA)": "/ræm/",
+      "Contoh Kalimat": "That is not a little sheep at all; it is a ram, because it clearly has big curved horns.",
+      "Common Collocations": "horned ram, young ram, battering ram, ram into",
+      "Tips Mengingat": "Domba jantan suka menyeruduk dengan kepalanya, itulah sebabnya kata ram juga menjadi kata kerja yang berarti menubruk keras."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000002f",
+    "question": "Vulnerable",
+    "answer": "**Rentan / Mudah terluka** — berada dalam kondisi lemah dan mudah tersakiti, baik secara fisik maupun perasaan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000002",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Mudah diserang, dirusak, atau dilukai secara fisik, emosional, maupun sistem pertahanan; selalu berpasangan dengan preposisi to.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ˈvʌl.nɚ.ə.bəl/ (US), /ˈvʌl.nər.ə.bəl/ (UK)",
+      "Contoh Kalimat": "His beloved flower had only four small thorns to protect herself, making her vulnerable to the harsh world.",
+      "Common Collocations": "vulnerable to, feel vulnerable, vulnerable group, emotionally vulnerable",
+      "Tips Mengingat": "Berakar dari kata Latin vulnus yang berarti luka. Jadi vulnerable berarti mudah terkena luka."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000030",
+    "question": "Light break",
+    "answer": "**Fajar menyingsing / Mulai terang** — kemunculan cahaya pagi pertama di ufuk saat malam berakhir, atau munculnya pemahaman baru.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000003",
+      "68fdd9f899ff8264aaa016ad"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Momen ketika sinar matahari fajar mulai menembus kegelapan malam, atau secara kiasan saat suatu rahasia atau kesadaran mulai terungkap.",
+      "Part of Speech": "Noun / Verb Collocation",
+      "Pronunciation (IPA)": "/laɪt breɪk/",
+      "Contoh Kalimat": "They waited silently in the cool desert air until light broke over the distant horizon.",
+      "Common Collocations": "before light breaks, wait for light to break, as light broke, light breaks over",
+      "Tips Mengingat": "Dalam bahasa Inggris, cahaya pagi disebut memecah (break) kegelapan malam. Konsep yang sama muncul pada kata daybreak (waktu subuh)."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000031",
+    "question": "A great deal of",
+    "answer": "**Sangat banyak / Sejumlah besar** — pengukur jumlah yang besar untuk kata benda yang tidak dapat dihitung atau usaha dan waktu.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Frasa penunjuk kuantitas dalam jumlah besar yang diikuti kata benda uncountable seperti waktu, kesabaran, usaha, atau uang.",
+      "Part of Speech": "Quantifier Phrase",
+      "Pronunciation (IPA)": "/ə ɡreɪt diːl əv/",
+      "Contoh Kalimat": "It took a great deal of patience to understand where the little prince had really come from.",
+      "Common Collocations": "a great deal of time, a great deal of effort, a great deal of trouble, a great deal of attention",
+      "Tips Mengingat": "Gunakan a great deal of untuk benda yang tidak bisa dihitung (misal water, patience, time), sedangkan a great many untuk benda yang bisa dihitung."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000032",
+    "question": "Acquaintance",
+    "answer": "**Kenalan / Perkenalan** — orang yang kita kenal sekadarnya namun belum menjadi sahabat dekat, atau proses saling mengenal.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Seseorang yang kita kenal namun tidak sedekat teman karib, atau pengetahuan awal dan perkenalan terhadap seseorang maupun topik.",
+      "Part of Speech": "Noun (Countable & Uncountable)",
+      "Pronunciation (IPA)": "/əˈkweɪn.təns/",
+      "Contoh Kalimat": "It was in the quiet desert that the narrator first made the acquaintance of the little prince.",
+      "Common Collocations": "make the acquaintance of, casual acquaintance, old acquaintance, nodding acquaintance",
+      "Tips Mengingat": "Perhatikan frasa sastra make the acquaintance of seseorang yang berarti berkenalan dengan seseorang."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000033",
+    "question": "For instance",
+    "answer": "**Sebagai contoh / Misalnya** — penanda wacana untuk memperkenalkan satu contoh nyata guna memperjelas pernyataan sebelumnya.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000012"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Sebagai contoh; frasa penghubung yang berfungsi persis seperti for example dalam percakapan maupun tulisan akademis.",
+      "Part of Speech": "Adverbial / Discourse Marker",
+      "Pronunciation (IPA)": "/fɔːr ˈɪn.stəns/",
+      "Contoh Kalimat": "Grown-ups love figures; for instance, they always ask how much money your father makes instead of what games you like.",
+      "Common Collocations": "take for instance, for instance when, consider for instance, such as for instance",
+      "Tips Mengingat": "Gunakan for instance untuk menggantikan for example agar variasi tulisan IELTS Anda tidak terasa monoton."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000034",
+    "question": "Peal",
+    "answer": "**Bunyi dering nyaring / Dentang beruntun** — suara keras dan bergema yang terdengar berulang seperti lonceng, guntur, atau tawa riang.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Rangkaian bunyi nyaring yang berdering atau bergema berturut-turut, biasanya dari lonceng gereja, petir, atau ledakan tawa.",
+      "Part of Speech": "Noun & Verb",
+      "Pronunciation (IPA)": "/piːl/",
+      "Contoh Kalimat": "From across the quiet dunes came a sudden peal like tiny silver bells ringing in the morning air.",
+      "Common Collocations": "peal of thunder, peal of bells, peal of laughter, bells peal out",
+      "Tips Mengingat": "Jangan tertukar ejaannya dengan peel (mengupas kulit buah). Peal dengan huruf a merujuk pada suara berdering nyaring seperti lonceng."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000035",
+    "question": "Peal of laughter",
+    "answer": "**Ledakan tawa yang nyaring dan riang** — suara tawa lepas yang terdengar jernih, ramai, dan berulang seperti dering lonceng.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "68fdd9f899ff8264aaa016ad",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Gelak tawa yang pecah dengan nyaring, ceria, dan menular, sering digambarkan berbunyi merdu seperti alunan lonceng kecil.",
+      "Part of Speech": "Noun Phrase / Collocation",
+      "Pronunciation (IPA)": "/piːl əv ˈlæf.tɚ/ (US), /piːl əv ˈlɑːf.tər/ (UK)",
+      "Contoh Kalimat": "The little prince burst into a lovely peal of laughter that made the lonely pilot smile right away.",
+      "Common Collocations": "burst into a peal of laughter, a sudden peal of laughter, a merry peal of laughter, ring with peals of laughter",
+      "Tips Mengingat": "Di dalam The Little Prince, suara tawa pangeran kecil terasa seperti lima ratus juta lonceng kecil yang berdering bersamaan."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000036",
+    "question": "Laughter",
+    "answer": "**Tawa / Suara tertawa** — bunyi maupun tindakan tertawa sebagai ekspresi kegembiraan atau kelucuan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Bunyi atau ekspresi tertawa; merupakan kata benda tak terhitung sehingga tidak pernah memakai akhiran s menjadi laughters.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/ˈlæf.tɚ/ (US), /ˈlɑːf.tər/ (UK)",
+      "Contoh Kalimat": "Whenever you look up at the night sky, it will seem as if all the stars are filled with his gentle laughter.",
+      "Common Collocations": "burst into laughter, roar with laughter, fit of laughter, tears of laughter",
+      "Tips Mengingat": "Ingat cara melafalkannya: huruf gh dibaca seperti f (LAF-ter), sama seperti pada kata kerja laugh."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000037",
+    "question": "Misfortunes",
+    "answer": "**Kemalangan / Musibah / Nasib buruk** — serangkaian kejadian tidak beruntung atau penderitaan yang menimpa seseorang.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Peristiwa sial, musibah, atau nasib buruk yang terjadi berulang kali maupun sekaligus.",
+      "Part of Speech": "Noun (Plural of Misfortune)",
+      "Pronunciation (IPA)": "/ˌmɪsˈfɔːr.tʃənz/ (US), /ˌmɪsˈfɔː.tʃənz/ (UK)",
+      "Contoh Kalimat": "Even in the midst of his misfortunes, the narrator did not like it when someone laughed at his hardship.",
+      "Common Collocations": "suffer misfortunes, series of misfortunes, bear misfortunes, laugh at misfortunes",
+      "Tips Mengingat": "Terbentuk dari awalan mis (buruk atau salah) ditambah fortune (keberuntungan). Jadi misfortune berarti hilangnya keberuntungan atau kemalangan."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000038",
+    "question": "Gleam of light",
+    "answer": "**Secercah cahaya / Kilauan harapan** — berkas cahaya redup yang muncul singkat, atau pertanda kecil datangnya harapan dan pencerahan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "68fdd9f899ff8264aaa016ad",
+      "6901a0010000000000000003"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Pancaran cahaya tipis atau singkat di tengah kegelapan, serta kiasan untuk petunjuk awal atau secercah pemahaman.",
+      "Part of Speech": "Noun Phrase",
+      "Pronunciation (IPA)": "/ɡliːm əv laɪt/",
+      "Contoh Kalimat": "A faint gleam of light suddenly flashed through the narrator's mind about the mystery of the boy's arrival.",
+      "Common Collocations": "faint gleam of light, sudden gleam of light, catch a gleam of light, gleam of hope",
+      "Tips Mengingat": "Gleam berarti kilau atau binar cahaya lembut. Jika muncul di dalam pikiran, artinya ada secercah pencerahan yang baru saja tertangkap."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000039",
+    "question": "Impenetrable",
+    "answer": "**Tidak dapat ditembus / Sulit dipahami** — terlalu padat, gelap, atau misterius sehingga tidak bisa dimasuki atau dimengerti.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Tidak bisa ditembus secara fisik seperti hutan lebat atau benteng, maupun tidak bisa diselami maknanya seperti misteri yang sangat rumit.",
+      "Part of Speech": "Adjective",
+      "Pronunciation (IPA)": "/ɪmˈpen.ə.trə.bəl/",
+      "Contoh Kalimat": "The mystery of where the little prince's home planet lay seemed completely impenetrable at first.",
+      "Common Collocations": "impenetrable mystery, impenetrable forest, impenetrable barrier, impenetrable darkness",
+      "Tips Mengingat": "Terdiri atas im (tidak), penetrate (menembus), dan able (bisa). Jadi artinya secara harfiah tidak bisa ditembus."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000003a",
+    "question": "Presence",
+    "answer": "**Kehadiran / Keberadaan** — keadaan berada di suatu tempat tertentu atau aura wibawa seseorang saat hadir.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Fakta bahwa seseorang atau sesuatu ada di suatu tempat pada waktu tertentu, serta kualitas diri yang terasa kuat oleh orang sekitar.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/ˈprez.əns/",
+      "Contoh Kalimat": "The pilot began to understand the mystery of the boy's sudden presence in the vast Sahara.",
+      "Common Collocations": "in the presence of, presence of mind, commanding presence, feel someone's presence",
+      "Tips Mengingat": "Pelafalannya sama persis dengan presents (hadiah-hadiah dalam bentuk jamak), tetapi ejaan ce selalu berarti kehadiran sebagai lawan kata absence."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000003b",
+    "question": "Abruptly",
+    "answer": "**Secara tiba-tiba / Dengan ketus** — terjadi secara cepat tanpa peringatan sebelumnya, atau berbicara singkat dan terputus.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Dengan gerakan atau perubahan yang terjadi secara tiba-tiba tanpa aba-aba, maupun cara bicara yang terkesan pendek dan kaku.",
+      "Part of Speech": "Adverb",
+      "Pronunciation (IPA)": "/əˈbrʌpt.li/",
+      "Contoh Kalimat": "The little prince abruptly asked whether sheep eat little bushes, catching the pilot completely off guard.",
+      "Common Collocations": "stop abruptly, end abruptly, leave abruptly, turn abruptly",
+      "Tips Mengingat": "Berakar dari kata Latin abruptus yang berarti terputus tiba-tiba. Bayangkan lagu yang berhenti tepat di tengah nada tanpa aba-aba."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000003c",
+    "question": "Tossed his head",
+    "answer": "**Mendongakkan kepala / Mengibaskan kepalanya** — gerakan cepat mengangkat atau mengayunkan kepala sebagai tanda bangga, kesal, atau tidak peduli.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000002"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Menggerakkan kepala ke belakang atau ke samping dengan cepat, biasanya menunjukkan rasa bangga, ketidaksabaran, atau penolakan ringan.",
+      "Part of Speech": "Verb Phrase (Past Tense)",
+      "Pronunciation (IPA)": "/tɔːst hɪz hed/ (US), /tɒst hɪz hed/ (UK)",
+      "Contoh Kalimat": "The little prince tossed his head and smiled when the pilot suggested that his planet was tiny.",
+      "Common Collocations": "tossed his head back, tossed his head proudly, tossed his head in defiance, tossed his head and laughed",
+      "Tips Mengingat": "Kata toss berarti melempar ringan atau mengayun cepat. Jadi tossed his head menggambarkan gerakan mengayun kepala dengan penuh ekspresi."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000003d",
+    "question": "Reverie",
+    "answer": "**Lamunan / Renungan indah** — keadaan terhanyut dalam pikiran atau khayalan yang tenang dan menyenangkan seolah lupa keadaan sekitar.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kondisi melamun dengan tenang atau tenggelam dalam khayalan mendalam mengenai kenangan atau hal yang puitis.",
+      "Part of Speech": "Noun (Countable & Uncountable)",
+      "Pronunciation (IPA)": "/ˈrev.ər.i/",
+      "Contoh Kalimat": "The boy sank into a long reverie while gazing down at the picture of his little sheep.",
+      "Common Collocations": "deep reverie, break a reverie, lost in reverie, sink into a reverie",
+      "Tips Mengingat": "Berasal dari kata Prancis rêver yang berarti bermimpi. Kata ini sering dipakai dalam sastra untuk menyebut lamunan yang lembut."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000003e",
+    "question": "Buried himself",
+    "answer": "**Menenggelamkan diri / Larut sepenuhnya** — memusatkan seluruh perhatian secara mendalam pada pikiran, pekerjaan, atau buku.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "68fdd9f899ff8264aaa016ad"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Membuat diri sendiri tenggelam atau fokus total dalam suatu aktivitas, bacaan, maupun pikiran hingga tidak menyadari hal di sekitar.",
+      "Part of Speech": "Reflexive Verb Phrase (Past Tense)",
+      "Pronunciation (IPA)": "/ˈber.id hɪmˈself/",
+      "Contoh Kalimat": "After pulling his favorite drawing out of his pocket, the little prince buried himself in quiet contemplation of his treasure.",
+      "Common Collocations": "buried himself in work, buried himself in books, buried himself in thought, buried himself in contemplation",
+      "Tips Mengingat": "Perhatikan pelafalan kata buried: dibaca BER-id, sama persis seperti kata berry, bukan byu-rid."
+    }
+  },
+  {
+    "_id": "6b10a001000000000000003f",
+    "question": "Contemplation",
+    "answer": "**Perenungan / Pengamatan khusyuk** — tindakan memikirkan atau memandangi sesuatu secara mendalam, tenang, dan penuh penghayatan.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Proses berpikir tenang dan mendalam dalam jangka waktu lama, atau sikap memandangi sesuatu dengan takjub dan penuh makna.",
+      "Part of Speech": "Noun (Uncountable)",
+      "Pronunciation (IPA)": "/ˌkɑːn.təmˈpleɪ.ʃən/ (US), /ˌkɒn.təmˈpleɪ.ʃən/ (UK)",
+      "Contoh Kalimat": "He sat silently on the sand in deep contemplation of the stars and his distant rose.",
+      "Common Collocations": "deep contemplation, quiet contemplation, lost in contemplation, worthy of contemplation",
+      "Tips Mengingat": "Kata kerjanya adalah contemplate (merenung). Bayangkan seseorang duduk tenang di bawah langit berbintang sambil merenungi makna hidup."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000040",
+    "question": "Treasure",
+    "answer": "**Harta karun / Benda yang amat berharga** — kumpulan barang berharga seperti emas, atau sesuatu yang sangat disayangi dan dijaga sepenuh hati.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000001",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Kekayaan bernilai tinggi atau benda sederhana yang amat berarti bagi pemiliknya; juga kata kerja untuk sangat menghargai sesuatu.",
+      "Part of Speech": "Noun & Verb",
+      "Pronunciation (IPA)": "/ˈtreʒ.ɚ/ (US), /ˈtreʒ.ər/ (UK)",
+      "Contoh Kalimat": "To the little prince, the simple drawing of a sheep inside a box was a precious treasure.",
+      "Common Collocations": "hidden treasure, national treasure, treasure a memory, buried treasure",
+      "Tips Mengingat": "Dalam The Little Prince, harta berharga tidak selalu emas permata; sketsa domba kecil pun menjadi treasure bagi sang pangeran."
+    }
+  },
+  {
+    "_id": "6b10a0010000000000000041",
+    "question": "Aroused",
+    "answer": "**Membangkitkan / Menggugah / Terjaga** — memicu munculnya perasaan, rasa ingin tahu, atau membangunkan seseorang dari keadaan tenang.",
+    "progression": "new",
+    "nextReviewDate": "2026-11-30T08:00:00.000Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Arti Utama / Definisi": "Memicu atau membangkitkan emosi, kecurigaan, maupun rasa ingin tahu seseorang; juga berarti terjaga dari tidur atau lamunan.",
+      "Part of Speech": "Verb (Past / Past Participle) & Adjective",
+      "Pronunciation (IPA)": "/əˈraʊzd/",
+      "Contoh Kalimat": "That single remark about his home planet immediately aroused the narrator's curiosity.",
+      "Common Collocations": "aroused curiosity, aroused suspicion, aroused interest, aroused from sleep",
+      "Tips Mengingat": "Kata dasarnya arouse mengandung kata rouse (membangunkan). Jadi aroused berarti rasa ingin tahu atau perhatian seseorang baru saja dibangunkan."
+    }
+  },
+  {
     "_id": "6905a0010000000000000001",
     "question": "Pursue",
     "answer": "**Mengejar / menekuni / melanjutkan** (tujuan, karier, pendidikan, atau impian).\n\n- *Example*: I moved abroad to **pursue** my master's degree.\n- *Note*: Kata kerja formal (AWL) yang sangat sering dipakai di IELTS Speaking & Writing.",
@@ -65121,6 +66318,7 @@
       "Contoh Kalimat": "I try not to interfere in my friends' personal arguments. Loud construction noise can interfere with our concentration during the exam.",
       "Common Collocations": "interfere in someone's affairs, interfere with daily work, directly interfere with, refuse to interfere",
       "Tips Mengingat": "Bayangkan kata inter (masuk ke tengah) dan fere (membawa masalah); masuk ke tengah urusan orang lain berarti ikut campur. Ingat pasangan preposisinya: interfere in untuk urusan, interfere with untuk mengganggu proses."
-    }
+    },
+    "categories": []
   }
 ]
