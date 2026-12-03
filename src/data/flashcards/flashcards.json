@@ -1,5 +1,29 @@
 [
   {
+    "_id": "6b10a0010000000000000002",
+    "question": "Omit",
+    "answer": "### Definisi & Makna\n**Menghilangkan, melewatkan, atau tidak menyertakan** sesuatu (baik secara sengaja maupun tidak sengaja), atau gagal melakukan sesuatu yang seharusnya dilakukan.\n\n> *\"To leave out or exclude (someone or something), either intentionally or forgetfully.\"*",
+    "progression": "new",
+    "nextReviewDate": "2026-12-03T12:42:29.000Z",
+    "categories": [
+      "6886ee8e75b4418c47a47d9b",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Part of Speech": "Transitive Regular Verb",
+      "Pronunciation (IPA)": "/oʊˈmɪt/ (US) | /əʊˈmɪt/ (UK) — Tekanan pada suku kata kedua \"mit\"!",
+      "Verbs (Kata Kerja)": "omit (V1/Base), omits (3rd person), omitted (V2/Past), omitted (V3/Participle), omitting (-ing/Gerund)",
+      "Nouns (Kata Benda)": "omission (singular: penghilangan/kelalaian), omissions (plural)",
+      "Adjectives (Kata Sifat)": "omitted, omissible",
+      "Adverbs (Kata Keterangan)": "—",
+      "Pergeseran Penekanan Nada (Stress Shift)": "o-MIT (/əʊˈmɪt/) ➔ o-MIS-sion (/əˈmɪʃ.ən/)",
+      "Kolokasi Emas IELTS": "• omit crucial details / information\n• deliberately / inadvertently omit\n• omit to mention / do something\n• an act of omission",
+      "Contoh Kalimat": "1. Please do not omit any relevant details from your final report.\n2. He was omitted from the starting lineup due to a minor injury.",
+      "Transformasi Kalimat: Bahasa Sehari-hari vs IELTS Band 8+": "❌ **Bahasa Sehari-hari (Band 5.0–6.0)**:\nThe report left out some important facts about the budget.\n\n✅ **Academic IELTS Writing Task 2 (Band 8.0+)**:\nThe preliminary report inadvertently omitted several critical budgetary figures, thereby distorting the overall fiscal assessment.",
+      "Tips Mengingat": "Bayangkan \"O-MIT\" = \"Oh, missed it!\" (terlewat/dihilangkan). Perhatikan ejaan: huruf \"t\" digandakan menjadi double \"t\" pada omitted & omitting, sedangkan noun-nya menjadi omission (double \"s\")."
+    }
+  },
+  {
     "_id": "6b10a0010000000000000001",
     "question": "Loneliness",
     "answer": "**Kesepian** — perasaan sedih atau hampa karena sendirian atau tidak memiliki teman untuk berbagi cerita.",
