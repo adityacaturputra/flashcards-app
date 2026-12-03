@@ -12,14 +12,16 @@ interface UseDataSourceReturn {
   toggleDataSource: () => void;
   isLocal: boolean;
   isMongo: boolean;
+  isHydrated: boolean;
 }
 
 export const useDataSource = (
   onSourceChange?: (newSource: DataSource) => void,
 ): UseDataSourceReturn => {
   const [dataSource, setDataSourceState] = useState<DataSource>(DEFAULT_DATA_SOURCE);
+  const [isHydrated, setIsHydrated] = useState(false);
 
-  // Read saved source on initial mount
+  // Read saved source on initial mount before data fetches run
   useEffect(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY_DATA_SOURCE) as DataSource;
@@ -28,6 +30,8 @@ export const useDataSource = (
       }
     } catch (e) {
       console.warn('Unable to read data source from localStorage', e);
+    } finally {
+      setIsHydrated(true);
     }
   }, []);
 
@@ -58,6 +62,7 @@ export const useDataSource = (
     toggleDataSource,
     isLocal: dataSource === DataSource.Local,
     isMongo: dataSource === DataSource.MongoDB,
+    isHydrated,
   };
 };
 

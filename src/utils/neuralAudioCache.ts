@@ -19,11 +19,27 @@ import { resolveCommuteVoiceProfile } from '@/utils/commuteVoices';
 import { stripMarkdownForTTS } from '@/utils/speechSynthesis';
 
 const MAX_DYNAMIC_BLOB_CACHE = 40;
+const MANIFEST_DIRECT_RETRIES = 2;
 
+let cachedManifest: CommuteAudioManifest | null = null;
 let manifestPromise: Promise<CommuteAudioManifest | null> | null = null;
 let activeAudio: HTMLAudioElement | null = null;
 let activeAbortController: AbortController | null = null;
 let playbackToken = 0;
+
+function isExternalCommuteAudioBase(): boolean {
+  return (
+    COMMUTE_AUDIO_BASE_PATH.startsWith('https://') ||
+    COMMUTE_AUDIO_BASE_PATH.startsWith('http://')
+  );
+}
+
+async function fetchManifestJson(url: string): Promise<CommuteAudioManifest | null> {
+  const res = await fetch(url);
+  if (!res.ok) return null;
+  const data = (await res.json()) as CommuteAudioManifest;
+  return data?.cards ? data : null;
+}
 
 // In-memory cache for dynamic /api/commute/tts Blob URLs so repeated clicks are instant
 const dynamicBlobCache = new Map<string, string>();
@@ -41,14 +57,49 @@ export interface DynamicNeuralTtsParams extends NeuralPlayCallbacks {
 }
 
 /**
- * Lazy-load /audio/commute/manifest.json once per browser session.
+ * Lazy-load manifest.json once per browser session with direct CDN retries
+ * and automatic same-origin proxy fallback (never permanently caches a failed null load).
  */
 export function loadCommuteManifest(): Promise<CommuteAudioManifest | null> {
   if (typeof window === 'undefined') return Promise.resolve(null);
+  if (cachedManifest) return Promise.resolve(cachedManifest);
+
   if (!manifestPromise) {
-    manifestPromise = fetch(COMMUTE_AUDIO_MANIFEST_URL)
-      .then((res) => (res.ok ? (res.json() as Promise<CommuteAudioManifest>) : null))
-      .catch(() => null);
+    manifestPromise = (async () => {
+      for (let attempt = 0; attempt < MANIFEST_DIRECT_RETRIES; attempt++) {
+        try {
+          const data = await fetchManifestJson(COMMUTE_AUDIO_MANIFEST_URL);
+          if (data) {
+            cachedManifest = data;
+            return data;
+          }
+        } catch {
+          // Retry direct CDN fetch on transient network/TLS hiccup
+        }
+        if (attempt < MANIFEST_DIRECT_RETRIES - 1) {
+          await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+        }
+      }
+
+      // Same-origin proxy fallback when external R2 CDN fails from client browser
+      if (isExternalCommuteAudioBase()) {
+        try {
+          const proxied = await fetchManifestJson(API_ENDPOINTS.COMMUTE_MANIFEST());
+          if (proxied) {
+            cachedManifest = proxied;
+            return proxied;
+          }
+        } catch {
+          // Allow future retries by clearing manifestPromise below
+        }
+      }
+
+      return null;
+    })().finally(() => {
+      if (!cachedManifest) {
+        manifestPromise = null;
+      }
+    });
   }
   return manifestPromise;
 }
@@ -334,6 +385,13 @@ export async function tryPlayNeuralSpeech({
       const staticUrl = getStaticNeuralClipUrl(cardId, commuteField);
       const started = await playAudioUrl(staticUrl, token, { onStart, onEnd, onError });
       if (started || token !== playbackToken) return true;
+
+      // 1b. Same-origin proxy fallback if direct R2 CDN playback failed (e.g. ISP TLS error)
+      if (isExternalCommuteAudioBase()) {
+        const proxyUrl = API_ENDPOINTS.COMMUTE_CLIP(cardId, commuteField);
+        const proxyStarted = await playAudioUrl(proxyUrl, token, { onStart, onEnd, onError });
+        if (proxyStarted || token !== playbackToken) return true;
+      }
     }
   }
 

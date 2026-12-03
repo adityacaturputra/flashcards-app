@@ -176,6 +176,23 @@ export function isCardNew(card: Flashcard): boolean {
 }
 
 /**
+ * Returns all flashcards currently due for Anki review, sorted most-overdue first.
+ * Single Source of Truth shared by Home (/) Anki Review and /commute "Due Today (Anki)".
+ */
+export function getSortedAnkiDueCards(
+  flashcards: Flashcard[],
+  referenceDate: Date = new Date(),
+): Flashcard[] {
+  return flashcards
+    .filter((card) => isCardDue(card, referenceDate))
+    .sort((a, b) => {
+      const timeA = a.nextReviewDate ? new Date(a.nextReviewDate).getTime() : 0;
+      const timeB = b.nextReviewDate ? new Date(b.nextReviewDate).getTime() : 0;
+      return timeA - timeB;
+    });
+}
+
+/**
  * Checks whether a card was already reviewed today (calendar day match).
  */
 export function isCardReviewedToday(card: Flashcard, referenceDate: Date = new Date()): boolean {
@@ -232,12 +249,8 @@ export function getAnkiDailyQueue(
     (a, b) => new Date(b.lastReviewedDate).getTime() - new Date(a.lastReviewedDate).getTime(),
   );
 
-  // Sort due cards: most overdue first
-  allDue.sort((a, b) => {
-    const timeA = a.nextReviewDate ? new Date(a.nextReviewDate).getTime() : 0;
-    const timeB = b.nextReviewDate ? new Date(b.nextReviewDate).getTime() : 0;
-    return timeA - timeB;
-  });
+  // Sort due cards: most overdue first (reusing canonical Anki due ordering)
+  const sortedDue = getSortedAnkiDueCards(allDue, referenceDate);
 
   const todayReviewedCount = todayReviewedCards.length;
   const isGoalCompletedToday = todayReviewedCount >= dailyTarget;
@@ -246,10 +259,10 @@ export function getAnkiDailyQueue(
   const remainingQuota = Math.max(0, dailyTarget - todayReviewedCount);
 
   // Take due cards first, then fill remainder with new cards
-  const dueSlots = Math.min(allDue.length, remainingQuota);
+  const dueSlots = Math.min(sortedDue.length, remainingQuota);
   const newSlots = Math.min(allNew.length, remainingQuota - dueSlots);
 
-  const dueCards = allDue.slice(0, dueSlots);
+  const dueCards = sortedDue.slice(0, dueSlots);
   const newCards = allNew.slice(0, newSlots);
   const queue = [...dueCards, ...newCards];
 
@@ -261,7 +274,7 @@ export function getAnkiDailyQueue(
     todayReviewedCards,
     todayReviewedCount,
     isGoalCompletedToday,
-    totalDueBacklog: allDue.length,
+    totalDueBacklog: sortedDue.length,
     totalNewPool: allNew.length,
   };
 }

@@ -80,6 +80,13 @@ export interface CommuteChapterMarker {
   endTimeSec: number;
 }
 
+export interface CommuteAudioSourceSummary {
+  staticDirect: number;
+  staticProxy: number;
+  edgeTts: number;
+  googleFallback: number;
+}
+
 export interface CommuteEpisode {
   id: string;
   title: string;
@@ -91,6 +98,7 @@ export interface CommuteEpisode {
   cardIds: string[];
   cardCount: number;
   createdAt: string;
+  audioSources?: CommuteAudioSourceSummary;
 }
 
 export interface CommuteSessionRecord {

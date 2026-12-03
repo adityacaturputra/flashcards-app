@@ -11,16 +11,23 @@ const useFlashcards = (
   updateFlashcards: UpdateFlashcards,
   setLoading: React.Dispatch<React.SetStateAction<boolean>>,
 ) => {
-  const loadFlashcards = async (source: DataSource = DEFAULT_DATA_SOURCE) => {
+  const loadFlashcards = async (
+    source: DataSource = DEFAULT_DATA_SOURCE,
+    signal?: AbortSignal,
+  ) => {
     try {
-      const response = await fetch(API_ENDPOINTS.FLASHCARDS(source));
+      const response = await fetch(API_ENDPOINTS.FLASHCARDS(source), { signal });
       if (!response.ok) {
         throw new Error('Failed to fetch flashcards');
       }
       const flashcards: Flashcard[] = await response.json();
+      if (signal?.aborted) return undefined;
       updateFlashcards(flashcards);
       return flashcards;
     } catch (error) {
+      if ((error as Error)?.name === 'AbortError' || signal?.aborted) {
+        return undefined;
+      }
       console.error(error);
       return [];
     }

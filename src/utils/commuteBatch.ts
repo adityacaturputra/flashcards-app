@@ -3,6 +3,7 @@
  */
 import { COMMUTE_CARD_LIMITS } from '@/constants/commute';
 import { Flashcard, Progression } from '@/types/flashcard';
+import { isCardDue, isCardNew } from '@/utils/ankiAlgorithm';
 
 export interface CommuteCardStatusBadge {
   label: string;
@@ -10,7 +11,7 @@ export interface CommuteCardStatusBadge {
 }
 
 export function getCommuteCardStatusBadge(card: Flashcard): CommuteCardStatusBadge {
-  if (card.progression === Progression.New) {
+  if (isCardNew(card)) {
     return { label: 'New', className: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' };
   }
   if (card.progression === Progression.Retry) {
@@ -19,8 +20,7 @@ export function getCommuteCardStatusBadge(card: Flashcard): CommuteCardStatusBad
   if (card.progression === Progression.Hard) {
     return { label: 'Hard', className: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' };
   }
-  const isDue = card.nextReviewDate ? new Date(card.nextReviewDate).getTime() <= Date.now() : false;
-  if (isDue) {
+  if (isCardDue(card)) {
     return { label: 'Due', className: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' };
   }
   const label = card.progression.charAt(0).toUpperCase() + card.progression.slice(1);

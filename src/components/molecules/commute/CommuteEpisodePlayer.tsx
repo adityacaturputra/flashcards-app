@@ -138,6 +138,13 @@ export const CommuteEpisodePlayer: React.FC<CommuteEpisodePlayerProps> = ({
         </button>
       </div>
 
+      {/* Transparent notice if any ungenerated clips fell back to Google TTS */}
+      {episode.audioSources && episode.audioSources.googleFallback > 0 && (
+        <div className='rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] font-medium text-amber-700 dark:text-amber-300'>
+          {episode.audioSources.googleFallback} klip memakai fallback Google TTS (belum memiliki audio Neural pre-generated). Kontrol &amp; durasi tetap tersinkron otomatis.
+        </div>
+      )}
+
       {/* 1-Tap Motor-Friendly Resume Prompt */}
       {showResumePrompt && savedProgress && onResume && onRestart && (
         <CommuteResumeBanner

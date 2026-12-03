@@ -5,14 +5,15 @@ import { AccentPreference } from '@/types/phonemic';
 import {
   COMMUTE_AUDIO_BASE_PATH,
   COMMUTE_AUDIO_FIELD,
-  COMMUTE_AUDIO_MANIFEST_URL,
   COMMUTE_MODE_META,
   CommuteAudioField,
   CommuteAudioManifest,
+  CommuteAudioSourceSummary,
   CommuteConfig,
   CommuteEpisode,
 } from '@/types/commute';
 import { API_ENDPOINTS } from '@/constants/endpoints';
+import { TTS_PROVIDER } from '@/services/tts/types';
 import {
   buildCommuteScript,
   splitCollocationPhrases,
@@ -26,8 +27,18 @@ import {
   stitchEpisodeMp3,
   stripId3Tags,
 } from '@/utils/mp3Stitcher';
+import { loadCommuteManifest } from '@/utils/neuralAudioCache';
 
 const CONCURRENCY_LIMIT = 4;
+const STATIC_DIRECT_MAX_ATTEMPTS = 3;
+const STATIC_PROXY_MAX_ATTEMPTS = 2;
+
+type ClipSourceKind = keyof CommuteAudioSourceSummary;
+
+interface CachedClipEntry {
+  bytes: Uint8Array;
+  source: ClipSourceKind;
+}
 
 interface GenerationProgress {
   completed: number;
@@ -35,12 +46,119 @@ interface GenerationProgress {
 }
 
 interface ClipFetchTask {
+  cardId: string;
   field: CommuteAudioField;
+  staticVersion: string | null;
   staticUrl: string | null;
+  fallbackCacheKey: string;
   voice: string;
   rate: string;
   pitch: string;
   text: string;
+}
+
+function isExternalAudioBase(): boolean {
+  return (
+    COMMUTE_AUDIO_BASE_PATH.startsWith('https://') ||
+    COMMUTE_AUDIO_BASE_PATH.startsWith('http://')
+  );
+}
+
+function waitAbortable(ms: number, signal: AbortSignal): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (signal.aborted) {
+      reject(new DOMException('Aborted', 'AbortError'));
+      return;
+    }
+    const timer = setTimeout(() => {
+      signal.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new DOMException('Aborted', 'AbortError'));
+    };
+    signal.addEventListener('abort', onAbort, { once: true });
+  });
+}
+
+function resolveStaticVersionFromManifest(
+  manifestData: CommuteAudioManifest | null,
+  cardId: string,
+  field: CommuteAudioField
+): string | null {
+  const entry = manifestData?.cards?.[cardId];
+  if (!entry) return null;
+  if (Array.isArray(entry)) {
+    return entry.includes(field) ? '1' : null;
+  }
+  return entry[field] ?? null;
+}
+
+async function fetchUrlBytesWithRetry(
+  url: string,
+  maxAttempts: number,
+  signal: AbortSignal
+): Promise<Uint8Array | null> {
+  for (let attempt = 0; attempt < maxAttempts; attempt++) {
+    if (signal.aborted) {
+      throw new DOMException('Aborted', 'AbortError');
+    }
+    try {
+      const response = await fetch(url, { signal });
+      if (response.ok) {
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        if (bytes.byteLength > 0) return bytes;
+      } else if (response.status === 404) {
+        return null;
+      }
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError' || signal.aborted) {
+        throw err;
+      }
+      // Transient TLS/CORS/network error (e.g. ISP hiccup on *.r2.dev) -> retry
+    }
+    if (attempt < maxAttempts - 1) {
+      await waitAbortable(220 * (attempt + 1), signal);
+    }
+  }
+  return null;
+}
+
+async function fetchStaticClipResilient(
+  task: ClipFetchTask,
+  signal: AbortSignal
+): Promise<CachedClipEntry | null> {
+  if (!task.staticUrl) return null;
+
+  // 1. Direct CDN fetch with exponential retry
+  const directBytes = await fetchUrlBytesWithRetry(
+    task.staticUrl,
+    STATIC_DIRECT_MAX_ATTEMPTS,
+    signal
+  );
+  if (directBytes) {
+    return { bytes: directBytes, source: 'staticDirect' };
+  }
+
+  // 2. Same-origin Next.js proxy fallback when direct R2 CDN fails from browser
+  if (isExternalAudioBase()) {
+    const proxyUrl = API_ENDPOINTS.COMMUTE_CLIP(
+      task.cardId,
+      task.field,
+      task.staticVersion ?? undefined
+    );
+    const proxyBytes = await fetchUrlBytesWithRetry(
+      proxyUrl,
+      STATIC_PROXY_MAX_ATTEMPTS,
+      signal
+    );
+    if (proxyBytes) {
+      return { bytes: proxyBytes, source: 'staticProxy' };
+    }
+  }
+
+  return null;
 }
 
 async function fetchDynamicTtsClip(
@@ -49,7 +167,7 @@ async function fetchDynamicTtsClip(
   pitch: string,
   text: string,
   signal: AbortSignal
-): Promise<Uint8Array> {
+): Promise<CachedClipEntry> {
   const response = await fetch(API_ENDPOINTS.COMMUTE_TTS, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -60,13 +178,19 @@ async function fetchDynamicTtsClip(
   if (!response.ok) {
     throw new Error(`TTS gagal (${response.status}). Coba lagi.`);
   }
-  return new Uint8Array(await response.arrayBuffer());
+  const providerHeader = response.headers.get('X-TTS-Provider');
+  const source: ClipSourceKind =
+    providerHeader === TTS_PROVIDER.GOOGLE_FREE ? 'googleFallback' : 'edgeTts';
+  return {
+    bytes: new Uint8Array(await response.arrayBuffer()),
+    source,
+  };
 }
 
 async function fetchDynamicCollocationsClip(
   task: ClipFetchTask,
   signal: AbortSignal
-): Promise<Uint8Array> {
+): Promise<CachedClipEntry> {
   const phrases = splitCollocationPhrases(task.text);
   if (phrases.length <= 1) {
     return fetchDynamicTtsClip(
@@ -81,16 +205,20 @@ async function fetchDynamicCollocationsClip(
   const silence = createSilentMp3Bytes(COLLOCATION_PAUSE_MS);
   const parts: Uint8Array[] = [];
   let totalBytes = 0;
+  let usedGoogle = false;
 
   for (let i = 0; i < phrases.length; i++) {
-    const rawClip = await fetchDynamicTtsClip(
+    const fetched = await fetchDynamicTtsClip(
       task.voice,
       task.rate,
       task.pitch,
       phrases[i],
       signal
     );
-    const cleanClip = stripId3Tags(rawClip);
+    if (fetched.source === 'googleFallback') {
+      usedGoogle = true;
+    }
+    const cleanClip = stripId3Tags(fetched.bytes);
     parts.push(cleanClip);
     totalBytes += cleanClip.length;
 
@@ -106,7 +234,10 @@ async function fetchDynamicCollocationsClip(
     merged.set(part, offset);
     offset += part.length;
   }
-  return merged;
+  return {
+    bytes: merged,
+    source: usedGoogle ? 'googleFallback' : 'edgeTts',
+  };
 }
 
 export function useCommuteEpisodeGenerator() {
@@ -120,22 +251,17 @@ export function useCommuteEpisodeGenerator() {
   const [manifest, setManifest] = useState<CommuteAudioManifest | null>(null);
 
   const abortControllerRef = useRef<AbortController | null>(null);
-  const clipCacheRef = useRef<Map<string, Uint8Array>>(new Map());
+  const clipCacheRef = useRef<Map<string, CachedClipEntry>>(new Map());
   const activeBlobUrlRef = useRef<string | null>(null);
 
-  // Load pre-generated static Neural audio manifest once
+  // Pre-load static Neural audio manifest via shared resilient loader (retries + proxy fallback)
   useEffect(() => {
     let active = true;
-    fetch(COMMUTE_AUDIO_MANIFEST_URL)
-      .then((res) => (res.ok ? (res.json() as Promise<CommuteAudioManifest>) : null))
-      .then((data) => {
-        if (active && data?.cards) {
-          setManifest(data);
-        }
-      })
-      .catch(() => {
-        // Manifest optional when no static clips have been generated yet
-      });
+    loadCommuteManifest().then((data) => {
+      if (active && data?.cards) {
+        setManifest(data);
+      }
+    });
     return () => {
       active = false;
     };
@@ -161,18 +287,6 @@ export function useCommuteEpisodeGenerator() {
     setIsGenerating(false);
   }, []);
 
-  const getStaticClipVersion = useCallback(
-    (cardId: string, field: CommuteAudioField): string | null => {
-      const entry = manifest?.cards?.[cardId];
-      if (!entry) return null;
-      if (Array.isArray(entry)) {
-        return entry.includes(field) ? '1' : null;
-      }
-      return entry[field] ?? null;
-    },
-    [manifest]
-  );
-
   const generateEpisode = useCallback(
     async (
       cards: Flashcard[],
@@ -193,6 +307,15 @@ export function useCommuteEpisodeGenerator() {
       setError(null);
 
       try {
+        // Always await manifest before resolving clips so fast clicks never bypass pre-generated R2 audio
+        const activeManifest = manifest ?? (await loadCommuteManifest());
+        if (activeManifest && !manifest) {
+          setManifest(activeManifest);
+        }
+        if (controller.signal.aborted) {
+          return null;
+        }
+
         const segments = buildCommuteScript(cards, config);
         if (segments.length === 0) {
           throw new Error('Gagal menyusun naskah audio dari kartu terpilih.');
@@ -200,19 +323,28 @@ export function useCommuteEpisodeGenerator() {
 
         // Deduplicate clip fetches; prefer pre-generated static Neural MP3 by cardId/field + checksum cache-bust
         const uniqueTasks = new Map<string, ClipFetchTask>();
+
         for (const seg of segments) {
           const profile = resolveCommuteVoiceProfile(seg.lang, accent, seg.field);
-          const staticVersion = getStaticClipVersion(seg.cardId, seg.field);
+          const staticVersion = resolveStaticVersionFromManifest(
+            activeManifest,
+            seg.cardId,
+            seg.field
+          );
+          const fallbackCacheKey = `tts::${profile.voice}::${profile.rate}::${seg.text}`;
           const cacheKey = staticVersion
             ? `static::${seg.cardId}/${seg.field}@${staticVersion}`
-            : `tts::${profile.voice}::${profile.rate}::${seg.text}`;
+            : fallbackCacheKey;
 
           if (!uniqueTasks.has(cacheKey) && !clipCacheRef.current.has(cacheKey)) {
             uniqueTasks.set(cacheKey, {
+              cardId: seg.cardId,
               field: seg.field,
+              staticVersion,
               staticUrl: staticVersion
                 ? `${COMMUTE_AUDIO_BASE_PATH}/${seg.cardId}/${seg.field}.mp3?v=${staticVersion}`
                 : null,
+              fallbackCacheKey,
               voice: profile.voice,
               rate: profile.rate,
               pitch: profile.pitch,
@@ -233,21 +365,12 @@ export function useCommuteEpisodeGenerator() {
             const currentIdx = cursor++;
             const [cacheKey, task] = queue[currentIdx];
 
-            let bytes: Uint8Array | null = null;
+            // 1. Try static pre-generated Neural MP3 first (direct R2 + retry + same-origin proxy)
+            let entry = await fetchStaticClipResilient(task, controller.signal);
 
-            // 1. Try static pre-generated Neural MP3 first (instant from CDN, zero 403)
-            if (task.staticUrl) {
-              const staticRes = await fetch(task.staticUrl, {
-                signal: controller.signal,
-              });
-              if (staticRes.ok) {
-                bytes = new Uint8Array(await staticRes.arrayBuffer());
-              }
-            }
-
-            // 2. Fallback to dynamic /api/commute/tts for cards not yet pre-generated
-            if (!bytes) {
-              bytes =
+            // 2. Fallback to dynamic /api/commute/tts ONLY when card has no static MP3
+            if (!entry) {
+              entry =
                 task.field === COMMUTE_AUDIO_FIELD.COLLOCATIONS
                   ? await fetchDynamicCollocationsClip(task, controller.signal)
                   : await fetchDynamicTtsClip(
@@ -257,9 +380,12 @@ export function useCommuteEpisodeGenerator() {
                       task.text,
                       controller.signal
                     );
+              // Store dynamic fallback under its tts:: key so static:: cache is never poisoned
+              clipCacheRef.current.set(task.fallbackCacheKey, entry);
+            } else {
+              clipCacheRef.current.set(cacheKey, entry);
             }
 
-            clipCacheRef.current.set(cacheKey, bytes);
             completed += 1;
             setProgress({ completed, total: Math.max(total, 1) });
           }
@@ -277,16 +403,37 @@ export function useCommuteEpisodeGenerator() {
           return null;
         }
 
+        const audioSources: CommuteAudioSourceSummary = {
+          staticDirect: 0,
+          staticProxy: 0,
+          edgeTts: 0,
+          googleFallback: 0,
+        };
+        const countedKeys = new Set<string>();
+
         const stitched = stitchEpisodeMp3(segments, (seg) => {
           const profile = resolveCommuteVoiceProfile(seg.lang, accent, seg.field);
-          const staticVersion = getStaticClipVersion(seg.cardId, seg.field);
+          const staticVersion = resolveStaticVersionFromManifest(
+            activeManifest,
+            seg.cardId,
+            seg.field
+          );
           const staticKey = staticVersion
             ? `static::${seg.cardId}/${seg.field}@${staticVersion}`
             : '';
-          return (
-            (staticKey ? clipCacheRef.current.get(staticKey) : undefined) ??
-            clipCacheRef.current.get(`tts::${profile.voice}::${profile.rate}::${seg.text}`)
-          );
+          const fallbackKey = `tts::${profile.voice}::${profile.rate}::${seg.text}`;
+
+          const resolvedKey =
+            staticKey && clipCacheRef.current.has(staticKey)
+              ? staticKey
+              : fallbackKey;
+          const entry = clipCacheRef.current.get(resolvedKey);
+
+          if (entry && !countedKeys.has(resolvedKey)) {
+            countedKeys.add(resolvedKey);
+            audioSources[entry.source] += 1;
+          }
+          return entry?.bytes;
         });
 
         if (activeBlobUrlRef.current) {
@@ -307,6 +454,7 @@ export function useCommuteEpisodeGenerator() {
           cardIds: cards.map((c) => c._id ?? c.question),
           cardCount: cards.length,
           createdAt: nowIso,
+          audioSources,
         };
 
         setEpisode(newEpisode);
@@ -325,7 +473,7 @@ export function useCommuteEpisodeGenerator() {
         setIsGenerating(false);
       }
     },
-    [getStaticClipVersion]
+    [manifest]
   );
 
   return {

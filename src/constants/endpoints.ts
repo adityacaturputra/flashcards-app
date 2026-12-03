@@ -66,6 +66,9 @@ export const API_ENDPOINTS = {
     buildUrl(API_PATHS.FLASHCARD_CATEGORIES, { id, [SOURCE_QUERY_PARAM]: source }),
   GENERATE_FLASHCARDS: API_PATHS.GENERATE_FLASHCARDS,
   COMMUTE_TTS: API_PATHS.COMMUTE_TTS,
+  COMMUTE_CLIP: (cardId: string, field: string, v?: string) =>
+    buildUrl(API_PATHS.COMMUTE_CLIP, { cardId, field, v }),
+  COMMUTE_MANIFEST: () => buildUrl(API_PATHS.COMMUTE_CLIP, { manifest: '1' }),
   SEARCH_TEMPLATES: (params?: SearchTemplateQueryParams | string) => {
     if (!params) return API_PATHS.SEARCH_TEMPLATES;
     const userId = typeof params === 'string' ? params : params.userId;

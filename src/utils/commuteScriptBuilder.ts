@@ -18,6 +18,7 @@ import {
 } from '@/types/commute';
 import { stripMarkdownForTTS } from '@/utils/speechSynthesis';
 import { COLLOCATION_PAUSE_MS } from '@/utils/commuteVoices';
+import { getSortedAnkiDueCards, isCardNew } from '@/utils/ankiAlgorithm';
 
 export interface CardNarrationFields {
   cardId: string;
@@ -148,7 +149,6 @@ export function filterCommuteCards(
   filter: CommuteCardFilter,
   categoryId: string
 ): Flashcard[] {
-  const now = Date.now();
   const byCategory =
     categoryId === 'all'
       ? flashcards
@@ -163,12 +163,11 @@ export function filterCommuteCards(
         );
       });
     case COMMUTE_CARD_FILTER.DUE_TODAY:
-      return byCategory.filter((c) => {
-        if (!c.nextReviewDate) return true;
-        return new Date(c.nextReviewDate).getTime() <= now;
-      });
+      // Single Source of Truth with Home (/) Anki Review: excludes New cards,
+      // includes Retry & end-of-today due cards, sorted most-overdue first.
+      return getSortedAnkiDueCards(byCategory);
     case COMMUTE_CARD_FILTER.NEW_ONLY:
-      return byCategory.filter((c) => c.progression === Progression.New);
+      return byCategory.filter((c) => isCardNew(c));
     case COMMUTE_CARD_FILTER.HARD_AND_RETRY:
       return byCategory.filter(
         (c) =>

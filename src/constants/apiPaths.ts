@@ -16,6 +16,7 @@ export const API_PATHS = {
   SEARCH_TEMPLATES: `${API_BASE}/searchTemplates`,
   QUIZ: `${API_BASE}/quiz`,
   COMMUTE_TTS: `${API_BASE}/commute/tts`,
+  COMMUTE_CLIP: `${API_BASE}/commute/clip`,
 } as const;
 
 export type ApiPath = (typeof API_PATHS)[keyof typeof API_PATHS];

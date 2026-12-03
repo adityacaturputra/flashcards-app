@@ -10,7 +10,7 @@ type UseFlashcardCategoriesReturnType = {
   categories: FlashcardCategory[];
   loading: boolean;
   loadingAction: boolean;
-  loadCategories: (source?: DataSource) => Promise<void>;
+  loadCategories: (source?: DataSource, signal?: AbortSignal) => Promise<void>;
   addCategory: (
     category: FlashcardCategory,
     source?: DataSource,
@@ -37,22 +37,33 @@ export const useFlashcardCategories = (): UseFlashcardCategoriesReturnType => {
     }
   }, [categories]);
 
-  const loadCategories = async (source: DataSource = DEFAULT_DATA_SOURCE) => {
+  const loadCategories = async (
+    source: DataSource = DEFAULT_DATA_SOURCE,
+    signal?: AbortSignal,
+  ) => {
     try {
       setLoading(true);
-      const response = await fetch(API_ENDPOINTS.FLASHCARD_CATEGORIES(source));
+      const response = await fetch(API_ENDPOINTS.FLASHCARD_CATEGORIES(source), {
+        signal,
+      });
       if (!response.ok) {
         throw new Error('Failed to fetch categories');
       }
       const categoriesData: FlashcardCategory[] = await response.json();
+      if (signal?.aborted) return;
       setCategories(categoriesData);
 
       // store latest in localStorage
       localStorage.setItem(STORAGE_KEY, JSON.stringify(categoriesData));
     } catch (error) {
+      if ((error as Error)?.name === 'AbortError' || signal?.aborted) {
+        return;
+      }
       console.error(error);
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) {
+        setLoading(false);
+      }
     }
   };
 

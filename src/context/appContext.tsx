@@ -74,19 +74,15 @@ export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
     loadCategoriesRef.current = loadCategories;
   }, [loadFlashcards, loadCategories]);
 
-  // Callback when data source changes
-  const handleSourceChange = useCallback(async (newSource: DataSource) => {
-    setLoading(true);
-    await Promise.all([
-      loadFlashcardsRef.current(newSource),
-      loadCategoriesRef.current(newSource),
-    ]);
-    setLoading(false);
-  }, []);
-
-  // Dedicated useDataSource hook
-  const { dataSource, setDataSource, toggleDataSource, isLocal, isMongo } =
-    useDataSource(handleSourceChange);
+  // Dedicated useDataSource hook (wait for localStorage hydration to avoid Local -> MongoDB race)
+  const {
+    dataSource,
+    setDataSource,
+    toggleDataSource,
+    isLocal,
+    isMongo,
+    isHydrated,
+  } = useDataSource();
 
   // Offline queue setup - wrapper function for API updates
   const performUpdate = useCallback(async (id: string, flashcard: Partial<Flashcard>) => {
@@ -102,19 +98,27 @@ export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
     processQueue,
   } = useOfflineUpdateQueue(performUpdate);
 
-  // Initial data load on mount
+  // Single authoritative data load on hydrated mount & whenever dataSource changes (abort-safe)
   useEffect(() => {
+    if (!isHydrated) return;
+    const controller = new AbortController();
+
     const initData = async () => {
       setLoading(true);
       await Promise.all([
-        loadFlashcardsRef.current(dataSource),
-        loadCategoriesRef.current(dataSource),
+        loadFlashcardsRef.current(dataSource, controller.signal),
+        loadCategoriesRef.current(dataSource, controller.signal),
       ]);
-      setLoading(false);
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
     };
 
     initData();
-  }, [dataSource]);
+    return () => {
+      controller.abort();
+    };
+  }, [dataSource, isHydrated]);
 
   const handleRefetchFlashCards = async () => {
     setLoading(true);

@@ -53,7 +53,7 @@ export default function CommutePage() {
               </div>
             </div>
 
-            <div className='shrink-0 hidden sm:block'>
+            <div className='shrink-0'>
               <DataSourceToggle compact />
             </div>
           </div>

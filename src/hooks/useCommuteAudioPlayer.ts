@@ -13,6 +13,24 @@ interface NavigatorWithAudioSession extends Navigator {
   };
 }
 
+interface HTMLAudioElementWithPitch extends HTMLAudioElement {
+  mozPreservesPitch?: boolean;
+  webkitPreservesPitch?: boolean;
+}
+
+function applyAudioPlaybackSettings(
+  audio: HTMLAudioElement,
+  speed: CommutePlaybackSpeed,
+  loop: boolean
+): void {
+  const extended = audio as HTMLAudioElementWithPitch;
+  if ('preservesPitch' in extended) extended.preservesPitch = true;
+  if ('webkitPreservesPitch' in extended) extended.webkitPreservesPitch = true;
+  if ('mozPreservesPitch' in extended) extended.mozPreservesPitch = true;
+  audio.loop = loop;
+  audio.playbackRate = speed;
+}
+
 export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const applyPendingAutoResumeRef = useRef<() => boolean>(() => false);
@@ -22,6 +40,11 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
   const [playbackSpeed, setPlaybackSpeedState] =
     useState<CommutePlaybackSpeed>(1.0);
   const [isLooping, setIsLooping] = useState(false);
+
+  const playbackSpeedRef = useRef<CommutePlaybackSpeed>(playbackSpeed);
+  const isLoopingRef = useRef<boolean>(isLooping);
+  playbackSpeedRef.current = playbackSpeed;
+  isLoopingRef.current = isLooping;
 
   // Sync audio session for iOS Safari 17+ so audio plays even when hardware ringer switch is muted
   const ensureIosAudioSession = useCallback(() => {
@@ -50,45 +73,101 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     }
   }, [episode]);
 
-  // Keep loop & speed synced without interrupting active playback
+  // Keep loop, speed & pitch-preservation synced without interrupting active playback
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
-    audio.loop = isLooping;
-    audio.playbackRate = playbackSpeed;
+    applyAudioPlaybackSettings(audio, playbackSpeed, isLooping);
   }, [isLooping, playbackSpeed]);
 
-  // Audio element event listeners — MUST re-run when `episode` changes because <audio> mounts lazily
+  // Audio element event listeners — decoupled from speed/loop so toggling them never rebinds listeners
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio || !episode) return;
 
-    const handleTimeUpdate = () => setCurrentTime(audio.currentTime);
-    const handleLoadedMetadata = () => {
+    const syncDuration = () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
-        setDuration(audio.duration);
+        // Protect UI against malformed tiny metadata (<50% of frame-parsed duration)
+        const expected = episode.totalDurationSec;
+        if (expected > 5 && audio.duration < expected * 0.5) {
+          setDuration(expected);
+        } else {
+          setDuration(audio.duration);
+        }
       }
-      audio.playbackRate = playbackSpeed;
-      audio.loop = isLooping;
     };
-    const handlePlay = () => setIsPlaying(true);
+
+    const handleTimeUpdate = () => {
+      if (Number.isFinite(audio.currentTime)) {
+        setCurrentTime(audio.currentTime);
+      }
+    };
+    const handleLoadedMetadata = () => {
+      syncDuration();
+      applyAudioPlaybackSettings(
+        audio,
+        playbackSpeedRef.current,
+        isLoopingRef.current
+      );
+    };
+    const handleDurationChange = () => {
+      syncDuration();
+    };
+    const handlePlay = () => {
+      setIsPlaying(true);
+      applyAudioPlaybackSettings(
+        audio,
+        playbackSpeedRef.current,
+        isLoopingRef.current
+      );
+    };
     const handlePause = () => setIsPlaying(false);
     const handleEnded = () => setIsPlaying(false);
 
+    // Resync UI state when returning to tab from Google Maps / background (iOS Safari)
+    const handleForegroundResync = () => {
+      if (document.visibilityState === 'hidden') return;
+      if (Number.isFinite(audio.currentTime)) {
+        setCurrentTime(audio.currentTime);
+      }
+      syncDuration();
+      setIsPlaying(!audio.paused && !audio.ended);
+      applyAudioPlaybackSettings(
+        audio,
+        playbackSpeedRef.current,
+        isLoopingRef.current
+      );
+    };
+
     audio.addEventListener('timeupdate', handleTimeUpdate);
+    audio.addEventListener('seeked', handleTimeUpdate);
     audio.addEventListener('loadedmetadata', handleLoadedMetadata);
+    audio.addEventListener('durationchange', handleDurationChange);
     audio.addEventListener('play', handlePlay);
+    audio.addEventListener('playing', handlePlay);
     audio.addEventListener('pause', handlePause);
     audio.addEventListener('ended', handleEnded);
+    document.addEventListener('visibilitychange', handleForegroundResync);
+    window.addEventListener('pageshow', handleForegroundResync);
+
+    // If metadata was already loaded before this effect attached, sync immediately
+    if (audio.readyState >= 1) {
+      handleLoadedMetadata();
+    }
 
     return () => {
       audio.removeEventListener('timeupdate', handleTimeUpdate);
+      audio.removeEventListener('seeked', handleTimeUpdate);
       audio.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      audio.removeEventListener('durationchange', handleDurationChange);
       audio.removeEventListener('play', handlePlay);
+      audio.removeEventListener('playing', handlePlay);
       audio.removeEventListener('pause', handlePause);
       audio.removeEventListener('ended', handleEnded);
+      document.removeEventListener('visibilitychange', handleForegroundResync);
+      window.removeEventListener('pageshow', handleForegroundResync);
     };
-  }, [episode, playbackSpeed, isLooping]);
+  }, [episode]);
 
   const activeChapterIndex = useMemo(() => {
     if (!episode || episode.chapters.length === 0) return -1;
@@ -110,6 +189,11 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     if (!audio || !episode) return;
     ensureIosAudioSession();
     applyPendingAutoResumeRef.current();
+    applyAudioPlaybackSettings(
+      audio,
+      playbackSpeedRef.current,
+      isLoopingRef.current
+    );
     audio
       .play()
       .then(() => setIsPlaying(true))
@@ -133,10 +217,15 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     (timeSec: number) => {
       const audio = audioRef.current;
       if (!audio) return;
-      const liveDuration =
+      const audioDuration =
         Number.isFinite(audio.duration) && audio.duration > 0
           ? audio.duration
-          : duration || episode?.totalDurationSec || 0;
+          : 0;
+      const expectedDuration = episode?.totalDurationSec ?? 0;
+      const liveDuration =
+        audioDuration > 0 && !(expectedDuration > 5 && audioDuration < expectedDuration * 0.5)
+          ? audioDuration
+          : Math.max(duration, expectedDuration, audioDuration);
       const clamped = Math.max(0, Math.min(timeSec, liveDuration));
       audio.currentTime = clamped;
       setCurrentTime(clamped);
@@ -148,9 +237,12 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     (deltaSec: number) => {
       const audio = audioRef.current;
       if (!audio) return;
-      seek(audio.currentTime + deltaSec);
+      const baseTime = Number.isFinite(audio.currentTime)
+        ? audio.currentTime
+        : currentTime;
+      seek(baseTime + deltaSec);
     },
-    [seek]
+    [seek, currentTime]
   );
 
   const jumpToChapter = useCallback(
@@ -160,6 +252,11 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
       seek(episode.chapters[index].startTimeSec);
       if (audio && audio.paused) {
         ensureIosAudioSession();
+        applyAudioPlaybackSettings(
+          audio,
+          playbackSpeedRef.current,
+          isLoopingRef.current
+        );
         audio
           .play()
           .then(() => setIsPlaying(true))
@@ -172,7 +269,7 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
   const setPlaybackSpeed = useCallback((speed: CommutePlaybackSpeed) => {
     setPlaybackSpeedState(speed);
     if (audioRef.current) {
-      audioRef.current.playbackRate = speed;
+      applyAudioPlaybackSettings(audioRef.current, speed, isLoopingRef.current);
     }
   }, []);
 
@@ -180,7 +277,11 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     setIsLooping((prev) => {
       const next = !prev;
       if (audioRef.current) {
-        audioRef.current.loop = next;
+        applyAudioPlaybackSettings(
+          audioRef.current,
+          playbackSpeedRef.current,
+          next
+        );
       }
       return next;
     });
@@ -235,6 +336,28 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
       safeSetHandler('nexttrack', null);
     };
   }, [episode, activeChapter, activeChapterIndex, play, skip, jumpToChapter]);
+
+  // Keep Media Session Lock Screen scrubber synced
+  useEffect(() => {
+    if (
+      typeof navigator === 'undefined' ||
+      !('mediaSession' in navigator) ||
+      typeof navigator.mediaSession.setPositionState !== 'function' ||
+      !episode ||
+      duration <= 0
+    ) {
+      return;
+    }
+    try {
+      navigator.mediaSession.setPositionState({
+        duration,
+        playbackRate: playbackSpeed,
+        position: Math.max(0, Math.min(currentTime, duration)),
+      });
+    } catch {
+      // Ignore browsers with strict position state checks
+    }
+  }, [episode, duration, currentTime, playbackSpeed]);
 
   const downloadEpisodeMp3 = useCallback(() => {
     if (!episode) return;
