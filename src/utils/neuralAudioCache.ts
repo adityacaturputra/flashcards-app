@@ -203,7 +203,10 @@ export function resolveCommuteFieldFromUiField(
   if (normalized === FLASHCARD_FIELD.QUESTION || normalized === COMMUTE_AUDIO_FIELD.WORD) {
     return COMMUTE_AUDIO_FIELD.WORD;
   }
-  if (normalized === FLASHCARD_FIELD.ANSWER || normalized === COMMUTE_AUDIO_FIELD.MEANING) {
+  if (normalized === FLASHCARD_FIELD.ANSWER || normalized === COMMUTE_AUDIO_FIELD.ANSWER) {
+    return COMMUTE_AUDIO_FIELD.ANSWER;
+  }
+  if (normalized === COMMUTE_AUDIO_FIELD.MEANING) {
     return COMMUTE_AUDIO_FIELD.MEANING;
   }
   if (normalized === COMMUTE_AUDIO_FIELD.EXAMPLE) {
@@ -364,6 +367,7 @@ export async function playDynamicNeuralTts(
   if (!cleanedText) return false;
 
   const isIndonesian =
+    params.commuteField === COMMUTE_AUDIO_FIELD.ANSWER ||
     params.commuteField === COMMUTE_AUDIO_FIELD.MEANING ||
     params.commuteField === COMMUTE_AUDIO_FIELD.TIPS;
   const lang = isIndonesian ? COMMUTE_VOICE_LANG.ID : COMMUTE_VOICE_LANG.EN;

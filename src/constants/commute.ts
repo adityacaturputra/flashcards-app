@@ -24,6 +24,7 @@ export type CommuteCardFilter =
 
 export const COMMUTE_AUDIO_FIELD = {
   WORD: 'word',
+  ANSWER: 'answer',
   MEANING: 'meaning',
   EXAMPLE: 'example',
   COLLOCATIONS: 'collocations',

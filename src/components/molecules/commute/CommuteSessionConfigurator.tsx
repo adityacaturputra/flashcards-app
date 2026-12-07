@@ -7,11 +7,13 @@ import {
   COMMUTE_FILTER_LABELS,
   CommuteCardFilter,
   CommuteConfig,
+  CommuteFieldAvailability,
 } from '@/types/commute';
 import { CommuteBatchWindow } from '@/utils/commuteBatch';
 import CommuteModeSelector from '@/components/molecules/commute/CommuteModeSelector';
 import CommuteCardRangeSelector from '@/components/molecules/commute/CommuteCardRangeSelector';
 import CommuteCardQueuePreview from '@/components/molecules/commute/CommuteCardQueuePreview';
+import CommuteContentChecklist from '@/components/molecules/commute/CommuteContentChecklist';
 
 interface CommuteSessionConfiguratorProps {
   config: CommuteConfig;
@@ -21,8 +23,7 @@ interface CommuteSessionConfiguratorProps {
   selectedCards: Flashcard[];
   reserveCount: number;
   excludedCount: number;
-  collocationsAvailable: number;
-  tipsAvailable: number;
+  fieldAvailability: CommuteFieldAvailability;
   estimatedMinutes: number;
   isGenerating: boolean;
   progress: { completed: number; total: number };
@@ -44,8 +45,7 @@ export const CommuteSessionConfigurator: React.FC<
   selectedCards,
   reserveCount,
   excludedCount,
-  collocationsAvailable,
-  tipsAvailable,
+  fieldAvailability,
   estimatedMinutes,
   isGenerating,
   progress,
@@ -156,58 +156,13 @@ export const CommuteSessionConfigurator: React.FC<
         onResetExcluded={onResetExcluded}
       />
 
-      {/* 4. Contextual Optional Fields */}
-      <div className='flex flex-wrap items-center gap-4 pt-1'>
-        <label
-          className={`inline-flex items-center gap-2 text-sm select-none min-h-[44px] ${
-            collocationsAvailable === 0
-              ? 'opacity-45 cursor-not-allowed text-muted-foreground'
-              : 'cursor-pointer text-foreground'
-          }`}
-        >
-          <input
-            type='checkbox'
-            disabled={collocationsAvailable === 0}
-            checked={collocationsAvailable > 0 && config.includeCollocations}
-            onChange={(e) =>
-              onChangeConfig({ includeCollocations: e.target.checked })
-            }
-            className='rounded'
-          />
-          <span>
-            Bacakan Collocations ({collocationsAvailable}/{selectedBatchSize} kartu)
-          </span>
-        </label>
-
-        <label
-          className={`inline-flex items-center gap-2 text-sm select-none min-h-[44px] ${
-            tipsAvailable === 0
-              ? 'opacity-45 cursor-not-allowed text-muted-foreground'
-              : 'cursor-pointer text-foreground'
-          }`}
-        >
-          <input
-            type='checkbox'
-            disabled={tipsAvailable === 0}
-            checked={tipsAvailable > 0 && config.includeTips}
-            onChange={(e) => onChangeConfig({ includeTips: e.target.checked })}
-            className='rounded'
-          />
-          <span>
-            Bacakan Tips Mengingat ({tipsAvailable}/{selectedBatchSize} kartu)
-          </span>
-        </label>
-
-        <label className='inline-flex items-center gap-2 text-sm select-none min-h-[44px] cursor-pointer text-foreground'>
-          <input
-            type='checkbox'
-            checked={config.syncToAnki}
-            onChange={(e) => onChangeConfig({ syncToAnki: e.target.checked })}
-            className='rounded'
-          />
-          <span>Catat Soft Progress ke Anki</span>
-        </label>
-      </div>
+      {/* 4. Audio Content Checklist & Anki Soft Sync */}
+      <CommuteContentChecklist
+        config={config}
+        availability={fieldAvailability}
+        selectedBatchSize={selectedBatchSize}
+        onChangeConfig={onChangeConfig}
+      />
 
       {error && (
         <div className='rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2.5 text-xs font-medium text-rose-600 dark:text-rose-400'>

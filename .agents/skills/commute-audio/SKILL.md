@@ -14,7 +14,9 @@ Follow the full operational guide in [COMMUTE_AUDIO_WORKFLOW.md](references/COMM
 ## 1. Natural Tri-Voice Duet & Pacing Contract (`natural-v3`)
 - **EN Vocab (`word.mp3`)**: `en-US-BrianNeural` (`rate: -14%`, `pitch: +0Hz`)
 - **EN Collocations (`collocations.mp3`)**: `en-US-BrianNeural` (`rate: -16%`, `pitch: +0Hz`), **split per frasa** + akhiran titik `.` (intonasi turun tenang) + **jeda `950ms` antar-frasa**.
-- **ID Meaning & Tips (`meaning.mp3`, `tips.mp3`)**: `id-ID-ArdiNeural` (`rate: -12%`, `pitch: +0Hz`), **clause chunking** + **jeda napas `550ms`**.
+- **ID Direct Meaning, Description & Tips (`answer.mp3`, `meaning.mp3`, `tips.mp3`)**: `id-ID-ArdiNeural` (`rate: -12%`, `pitch: +0Hz`), **clause chunking** + **jeda napas `550ms`**.
+  - **`answer.mp3` (Arti Langsung)** mengekstrak terjemahan singkat langsung dari `card.answer` (atau `card.question` untuk kartu V1/V2/V3 terbalik) — diputar pertama di Intro/Podcast & dipakai untuk verifikasi cepat di fase Active Recall / Spiral Review.
+  - **`meaning.mp3` (Deskripsi / Definisi)** menyimpan `dynamicFields["Arti Utama / Definisi"]` (non-breaking terhadap klip R2 yang sudah ada).
 - **EN Example (`example.mp3`)**: `en-US-AvaMultilingualNeural` (`rate: -14%`, `pitch: +0Hz`), **clause chunking** + **jeda napas `550ms`**.
 - **Silences**: `550ms` inter-clause breathing pause, `900ms` inter-speaker turn, `950ms` inter-collocation phrase pause, `1200ms` shadowing pause, `3500–4000ms` Active Recall pause.
 - **Broadcast Mastering (FFmpeg Auto-Detect)**:

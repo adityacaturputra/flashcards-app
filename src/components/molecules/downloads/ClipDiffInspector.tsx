@@ -103,7 +103,7 @@ export const ClipDiffInspector: React.FC<ClipDiffInspectorProps> = ({
             Inspeksi Detail per Kartu ({filtered.length.toLocaleString('id-ID')})
           </h2>
           <p className='text-xs text-muted-foreground mt-0.5'>
-            Lihat status setiap klip (word, meaning, example, collocations, tips).
+            Lihat status setiap klip (word, answer, meaning, example, collocations, tips).
           </p>
         </div>
 

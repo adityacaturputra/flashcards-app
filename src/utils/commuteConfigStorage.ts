@@ -55,6 +55,18 @@ export function loadCommuteConfig(): CommuteConfig {
         parsed.startIndex >= COMMUTE_CARD_LIMITS.MIN_START_INDEX
           ? Math.floor(parsed.startIndex)
           : DEFAULT_COMMUTE_CONFIG.startIndex,
+      includeDirectMeaning:
+        typeof parsed.includeDirectMeaning === 'boolean'
+          ? parsed.includeDirectMeaning
+          : DEFAULT_COMMUTE_CONFIG.includeDirectMeaning,
+      includeDescription:
+        typeof parsed.includeDescription === 'boolean'
+          ? parsed.includeDescription
+          : DEFAULT_COMMUTE_CONFIG.includeDescription,
+      includeExample:
+        typeof parsed.includeExample === 'boolean'
+          ? parsed.includeExample
+          : DEFAULT_COMMUTE_CONFIG.includeExample,
       includeCollocations:
         typeof parsed.includeCollocations === 'boolean'
           ? parsed.includeCollocations

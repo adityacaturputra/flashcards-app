@@ -25,12 +25,23 @@ export interface CommuteAudioManifest {
   cards: Record<string, CommuteCardManifestEntry>;
 }
 
+export interface CommuteFieldAvailability {
+  directMeaning: number;
+  description: number;
+  example: number;
+  collocations: number;
+  tips: number;
+}
+
 export interface CommuteConfig {
   mode: CommuteMode;
   filter: CommuteCardFilter;
   categoryId: string; // 'all' or specific category _id
   cardCount: number;
   startIndex: number; // 1-based batch offset
+  includeDirectMeaning: boolean;
+  includeDescription: boolean;
+  includeExample: boolean;
   includeCollocations: boolean;
   includeTips: boolean;
   recallPauseSec: number;
@@ -43,6 +54,9 @@ export const DEFAULT_COMMUTE_CONFIG: CommuteConfig = {
   categoryId: 'all',
   cardCount: 20,
   startIndex: 1,
+  includeDirectMeaning: true,
+  includeDescription: true,
+  includeExample: true,
   includeCollocations: false,
   includeTips: false,
   recallPauseSec: 3.5,
@@ -109,6 +123,9 @@ export interface CommuteSessionRecord {
   cardIds: string[];
   cardCount: number;
   createdAt: string;
+  includeDirectMeaning?: boolean;
+  includeDescription?: boolean;
+  includeExample?: boolean;
   includeCollocations?: boolean;
   includeTips?: boolean;
   recallPauseSec?: number;

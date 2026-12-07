@@ -23,7 +23,8 @@ import { getSortedAnkiDueCards, isCardNew } from '@/utils/ankiAlgorithm';
 export interface CardNarrationFields {
   cardId: string;
   word: string;
-  meaningId: string;
+  directMeaningId: string;
+  descriptionId: string;
   exampleEn: string;
   collocationsEn: string;
   tipsId: string;
@@ -87,9 +88,42 @@ function resolveExampleField(df: Record<string, string>): string {
   return '';
 }
 
+function resolveDescriptionField(df: Record<string, string>): string {
+  return (
+    df['Arti Utama / Definisi'] ||
+    df['Arti Utama'] ||
+    df['Arti'] ||
+    df['Penjelasan Lengkap'] ||
+    ''
+  );
+}
+
+/**
+ * Extract the concise direct Indonesian translation from `card.answer`.
+ * Skips markdown headings (`### ...`), trims inline `— explanation` tails
+ * when a separate description exists, and turns ` / ` synonym slashes into commas
+ * so Indonesian Neural TTS never reads "garis miring".
+ */
+export function extractDirectAnswerRaw(rawAnswer: string): string {
+  const firstContentLine =
+    rawAnswer
+      .split('\n')
+      .map((line) => line.trim())
+      .find((line) => line.length > 0 && !line.startsWith('#')) ?? rawAnswer;
+
+  const emDashIdx = firstContentLine.indexOf('—');
+  const concise =
+    emDashIdx >= 2
+      ? firstContentLine.slice(0, emDashIdx).trim()
+      : firstContentLine;
+
+  return concise.replace(/\s+\/\s+/g, ', ').trim();
+}
+
 /**
  * Extract clean, TTS-friendly bilingual fields from a Flashcard.
- * Automatically swaps reversed V1/V2/V3 verb cards (ID question -> EN V1/V2/V3 answer)
+ * Automatically swaps reversed V1/V2/V3 verb cards (ID question -> EN V1/V2/V3 answer),
+ * separates Direct Meaning (`answer.mp3`) from Long Description (`meaning.mp3`),
  * and resolves alternate dynamicFields key names.
  */
 export function extractFlashcardNarrationFields(
@@ -98,6 +132,7 @@ export function extractFlashcardNarrationFields(
   const df = card.dynamicFields ?? {};
   const rawAnswer = String(card.answer || '');
   const verbMatch = rawAnswer.match(VERB_TRIPLE_PATTERN);
+  const rawDescription = resolveDescriptionField(df);
 
   // Reversed-language V1/V2/V3 verb cards: question is Indonesian, answer has EN V1 | V2 | V3
   if (verbMatch) {
@@ -108,7 +143,8 @@ export function extractFlashcardNarrationFields(
     return {
       cardId: card._id ?? card.question,
       word: forms.join('. ') + '.',
-      meaningId: sanitizeIndonesianForTTS(stripMarkdownForTTS(card.question)),
+      directMeaningId: sanitizeIndonesianForTTS(stripMarkdownForTTS(card.question)),
+      descriptionId: sanitizeIndonesianForTTS(stripMarkdownForTTS(rawDescription)),
       exampleEn: stripMarkdownForTTS(resolveExampleField(df)),
       collocationsEn: splitCollocationPhrases(
         df['Common Collocations'] || df['Kolokasi Emas IELTS'] || ''
@@ -117,22 +153,13 @@ export function extractFlashcardNarrationFields(
     };
   }
 
-  const firstContentLine =
-    rawAnswer
-      .split('\n')
-      .map((line) => line.trim())
-      .find((line) => line.length > 0 && !line.startsWith('#')) ?? rawAnswer;
-  const rawMeaning =
-    df['Arti Utama / Definisi'] ||
-    df['Arti Utama'] ||
-    df['Arti'] ||
-    df['Penjelasan Lengkap'] ||
-    firstContentLine;
+  const rawDirectAnswer = extractDirectAnswerRaw(rawAnswer);
 
   return {
     cardId: card._id ?? card.question,
     word: stripMarkdownForTTS(card.question),
-    meaningId: sanitizeIndonesianForTTS(stripMarkdownForTTS(rawMeaning)),
+    directMeaningId: sanitizeIndonesianForTTS(stripMarkdownForTTS(rawDirectAnswer)),
+    descriptionId: sanitizeIndonesianForTTS(stripMarkdownForTTS(rawDescription)),
     exampleEn: stripMarkdownForTTS(resolveExampleField(df)),
     collocationsEn: splitCollocationPhrases(
       df['Common Collocations'] || df['Kolokasi Emas IELTS'] || ''
@@ -225,13 +252,31 @@ function createIntroSegments(
   push(COMMUTE_AUDIO_FIELD.WORD, COMMUTE_VOICE_LANG.EN, fields.word, 650, true);
   push(COMMUTE_AUDIO_FIELD.WORD, COMMUTE_VOICE_LANG.EN, fields.word, 900);
 
-  // Indonesian meaning (Host ID) -> 0.9s inter-speaker silence
-  if (fields.meaningId) {
-    push(COMMUTE_AUDIO_FIELD.MEANING, COMMUTE_VOICE_LANG.ID, fields.meaningId, 900);
+  const willSpeakDescription =
+    config.includeDescription && Boolean(fields.descriptionId);
+
+  // Direct Indonesian translation (Host ID) -> short 550ms breath if Description follows, else 900ms
+  if (config.includeDirectMeaning && fields.directMeaningId) {
+    push(
+      COMMUTE_AUDIO_FIELD.ANSWER,
+      COMMUTE_VOICE_LANG.ID,
+      fields.directMeaningId,
+      willSpeakDescription ? 550 : 900
+    );
+  }
+
+  // Extended Indonesian description/definition (Host ID) -> 0.9s inter-speaker silence
+  if (willSpeakDescription) {
+    push(
+      COMMUTE_AUDIO_FIELD.MEANING,
+      COMMUTE_VOICE_LANG.ID,
+      fields.descriptionId,
+      900
+    );
   }
 
   // English example sentence (Co-Host EN) -> 1.2s shadowing pause
-  if (fields.exampleEn) {
+  if (config.includeExample && fields.exampleEn) {
     push(COMMUTE_AUDIO_FIELD.EXAMPLE, COMMUTE_VOICE_LANG.EN, fields.exampleEn, 1200);
   }
 
@@ -253,6 +298,7 @@ function createIntroSegments(
 
 function createRecallSegments(
   fields: CardNarrationFields,
+  config: CommuteConfig,
   pauseMs: number,
   includeExample: boolean,
   phase: CommuteSegmentPhase,
@@ -261,7 +307,7 @@ function createRecallSegments(
   const segments: CommuteAudioSegment[] = [];
   let seq = seqStart;
 
-  // Prompt (EN) -> Silence for Active Recall -> Verification (ID)
+  // Prompt (EN) -> Silence for Active Recall -> Crisp Verification (ID Direct Meaning)
   segments.push({
     id: `seg-${seq++}`,
     cardId: fields.cardId,
@@ -274,7 +320,22 @@ function createRecallSegments(
     isChapterStart: true,
   });
 
-  if (fields.meaningId) {
+  const canSpeakExample = includeExample && Boolean(fields.exampleEn);
+
+  // Active Recall verification stays fast & sharp: Direct Meaning first,
+  // falling back to Description only if Direct Meaning is unchecked/missing.
+  if (config.includeDirectMeaning && fields.directMeaningId) {
+    segments.push({
+      id: `seg-${seq++}`,
+      cardId: fields.cardId,
+      cardQuestion: fields.word,
+      field: COMMUTE_AUDIO_FIELD.ANSWER,
+      phase,
+      lang: COMMUTE_VOICE_LANG.ID,
+      text: fields.directMeaningId,
+      pauseAfterMs: canSpeakExample ? 500 : 1000,
+    });
+  } else if (config.includeDescription && fields.descriptionId) {
     segments.push({
       id: `seg-${seq++}`,
       cardId: fields.cardId,
@@ -282,12 +343,23 @@ function createRecallSegments(
       field: COMMUTE_AUDIO_FIELD.MEANING,
       phase,
       lang: COMMUTE_VOICE_LANG.ID,
-      text: fields.meaningId,
-      pauseAfterMs: includeExample && fields.exampleEn ? 500 : 1000,
+      text: fields.descriptionId,
+      pauseAfterMs: canSpeakExample ? 500 : 1000,
+    });
+  } else if (fields.directMeaningId) {
+    segments.push({
+      id: `seg-${seq++}`,
+      cardId: fields.cardId,
+      cardQuestion: fields.word,
+      field: COMMUTE_AUDIO_FIELD.ANSWER,
+      phase,
+      lang: COMMUTE_VOICE_LANG.ID,
+      text: fields.directMeaningId,
+      pauseAfterMs: canSpeakExample ? 500 : 1000,
     });
   }
 
-  if (includeExample && fields.exampleEn) {
+  if (canSpeakExample) {
     segments.push({
       id: `seg-${seq++}`,
       cardId: fields.cardId,
@@ -335,8 +407,9 @@ export function buildCommuteScript(
       segments.push(
         ...createRecallSegments(
           fields,
+          config,
           quizPauseMs,
-          true,
+          config.includeExample,
           COMMUTE_SEGMENT_PHASE.ACTIVE_RECALL,
           segments.length
         )
@@ -370,6 +443,7 @@ export function buildCommuteScript(
       segments.push(
         ...createRecallSegments(
           fields,
+          config,
           recallPauseMs,
           false,
           COMMUTE_SEGMENT_PHASE.ACTIVE_RECALL,
@@ -393,6 +467,7 @@ export function buildCommuteScript(
         segments.push(
           ...createRecallSegments(
             fields,
+            config,
             recallPauseMs,
             false,
             COMMUTE_SEGMENT_PHASE.SPIRAL_REVIEW,
@@ -410,6 +485,7 @@ export function buildCommuteScript(
       segments.push(
         ...createRecallSegments(
           fields,
+          config,
           recallPauseMs,
           false,
           COMMUTE_SEGMENT_PHASE.FINAL_SWEEP,

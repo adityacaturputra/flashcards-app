@@ -81,7 +81,8 @@ export const CommuteCardQueuePreview: React.FC<CommuteCardQueuePreviewProps> = (
             <ul className='max-h-[300px] overflow-y-auto divide-y' style={{ borderColor: 'var(--border)' }}>
               {cards.map((card, idx) => {
                 const cardId = card._id ?? card.question;
-                const { meaningId } = extractFlashcardNarrationFields(card);
+                const { directMeaningId, descriptionId } =
+                  extractFlashcardNarrationFields(card);
                 const badge = getCommuteCardStatusBadge(card);
                 return (
                   <li
@@ -102,7 +103,7 @@ export const CommuteCardQueuePreview: React.FC<CommuteCardQueuePreviewProps> = (
                         </span>
                       </div>
                       <p className='text-[11px] text-muted-foreground truncate mt-0.5'>
-                        {meaningId || card.answer}
+                        {directMeaningId || descriptionId || card.answer}
                       </p>
                     </div>
                     <button

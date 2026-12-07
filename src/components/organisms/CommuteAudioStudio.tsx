@@ -7,6 +7,7 @@ import {
   COMMUTE_MODE,
   COMMUTE_MODE_META,
   CommuteConfig,
+  CommuteFieldAvailability,
   CommuteSessionRecord,
   DEFAULT_COMMUTE_CONFIG,
   shouldDefaultSoftSync,
@@ -105,15 +106,23 @@ export const CommuteAudioStudio: React.FC = () => {
     batchWindow.availableFromStart - selectedCards.length
   );
 
-  const { collocationsAvailable, tipsAvailable } = useMemo(() => {
-    let collocations = 0;
-    let tips = 0;
+  const fieldAvailability: CommuteFieldAvailability = useMemo(() => {
+    const counts: CommuteFieldAvailability = {
+      directMeaning: 0,
+      description: 0,
+      example: 0,
+      collocations: 0,
+      tips: 0,
+    };
     for (const card of selectedCards) {
       const fields = extractFlashcardNarrationFields(card);
-      if (fields.collocationsEn) collocations += 1;
-      if (fields.tipsId) tips += 1;
+      if (fields.directMeaningId) counts.directMeaning += 1;
+      if (fields.descriptionId) counts.description += 1;
+      if (fields.exampleEn) counts.example += 1;
+      if (fields.collocationsEn) counts.collocations += 1;
+      if (fields.tipsId) counts.tips += 1;
     }
-    return { collocationsAvailable: collocations, tipsAvailable: tips };
+    return counts;
   }, [selectedCards]);
 
   const estimatedMinutes = useMemo(() => {
@@ -171,6 +180,9 @@ export const CommuteAudioStudio: React.FC = () => {
         cardIds: created.cardIds,
         cardCount: created.cardCount,
         createdAt: created.createdAt,
+        includeDirectMeaning: config.includeDirectMeaning,
+        includeDescription: config.includeDescription,
+        includeExample: config.includeExample,
         includeCollocations: config.includeCollocations,
         includeTips: config.includeTips,
         recallPauseSec: config.recallPauseSec,
@@ -209,6 +221,11 @@ export const CommuteAudioStudio: React.FC = () => {
         filter: record.filter ?? config.filter,
         cardCount: orderedCards.length,
         startIndex: record.startIndex ?? config.startIndex,
+        includeDirectMeaning:
+          record.includeDirectMeaning ?? config.includeDirectMeaning,
+        includeDescription:
+          record.includeDescription ?? config.includeDescription,
+        includeExample: record.includeExample ?? config.includeExample,
         includeCollocations:
           record.includeCollocations ?? config.includeCollocations,
         includeTips: record.includeTips ?? config.includeTips,
@@ -305,8 +322,7 @@ export const CommuteAudioStudio: React.FC = () => {
         selectedCards={selectedCards}
         reserveCount={reserveCount}
         excludedCount={excludedCardIds.size}
-        collocationsAvailable={collocationsAvailable}
-        tipsAvailable={tipsAvailable}
+        fieldAvailability={fieldAvailability}
         estimatedMinutes={estimatedMinutes}
         isGenerating={isGenerating}
         progress={progress}

@@ -2,7 +2,7 @@
 /**
  * Checksum-Aware Mac Pre-Generator for Commute Audio Neural MP3s (Manifest v2)
  * Generates 24kHz / 48kbps / Mono Microsoft Neural MP3s organized by flashcard ID:
- *   public/audio/commute/{cardId}/{word|meaning|example|collocations|tips}.mp3
+ *   public/audio/commute/{cardId}/{word|answer|meaning|example|collocations|tips}.mp3
  *   public/audio/commute/manifest.json  (stores 12-char SHA-256 checksum per cardId/field)
  *
  * Automatically skips clips whose checksum matches voice+rate+pitch+sanitizedText and file exists.
@@ -152,6 +152,35 @@ function sanitizeTextForVoice(text, voice) {
 
 const VERB_TRIPLE_PATTERN =
   /V1:\s*([^|]+?)\s*\|\s*V2:\s*([^|]+?)(?:\s*\|\s*V3:\s*([^|\n]+))?/i;
+
+function resolveDescriptionField(df) {
+  return (
+    df['Arti Utama / Definisi'] ||
+    df['Arti Utama'] ||
+    df['Arti'] ||
+    df['Penjelasan Lengkap'] ||
+    ''
+  );
+}
+
+/**
+ * Extract the concise direct Indonesian translation from card.answer (mirrors src/utils/commuteScriptBuilder.ts).
+ */
+function extractDirectAnswerRaw(rawAnswer) {
+  const firstContentLine =
+    rawAnswer
+      .split('\n')
+      .map((line) => line.trim())
+      .find((line) => line.length > 0 && !line.startsWith('#')) || rawAnswer;
+
+  const emDashIdx = firstContentLine.indexOf('—');
+  const concise =
+    emDashIdx >= 2
+      ? firstContentLine.slice(0, emDashIdx).trim()
+      : firstContentLine;
+
+  return concise.replace(/\s+\/\s+/g, ', ').trim();
+}
 
 function resolveTipsField(df) {
   if (df['Tips Mengingat']) return df['Tips Mengingat'];
@@ -489,26 +518,27 @@ async function main() {
     const verbMatch = rawAnswer.match(VERB_TRIPLE_PATTERN);
 
     let wordRaw = card.question;
+    let answerRaw = '';
     let meaningRaw = '';
+    const descFieldRaw = resolveDescriptionField(df);
+
     if (verbMatch) {
       const forms = [verbMatch[1], verbMatch[2], verbMatch[3]]
         .filter(Boolean)
         .map((f) => stripMarkdown(f).trim())
         .filter(Boolean);
       wordRaw = forms.join('. ') + '.';
-      meaningRaw = card.question;
+      answerRaw = card.question;
+      meaningRaw = descFieldRaw || card.question;
     } else {
       const firstContentLine =
         rawAnswer
           .split('\n')
           .map((line) => line.trim())
           .find((line) => line.length > 0 && !line.startsWith('#')) || rawAnswer;
-      meaningRaw =
-        df['Arti Utama / Definisi'] ||
-        df['Arti Utama'] ||
-        df['Arti'] ||
-        df['Penjelasan Lengkap'] ||
-        firstContentLine;
+      answerRaw = extractDirectAnswerRaw(rawAnswer);
+      // Keep legacy fallback to firstContentLine so existing meaning.mp3 clips stay 100% checksum-compatible
+      meaningRaw = descFieldRaw || firstContentLine;
     }
 
     const exampleVoice = args.accent === 'us' ? EN_COHOST_VOICE : enVoice;
@@ -516,6 +546,7 @@ async function main() {
 
     const fieldDefs = [
       { field: 'word', rawText: wordRaw, voice: enVoice, prosody: PROSODY.EN_HOST },
+      { field: 'answer', rawText: answerRaw, voice: ID_VOICE, prosody: PROSODY.ID_HOST },
       { field: 'meaning', rawText: meaningRaw, voice: ID_VOICE, prosody: PROSODY.ID_HOST },
       { field: 'example', rawText: resolveExampleField(df), voice: exampleVoice, prosody: exampleProsody },
       { field: 'collocations', rawText: df['Common Collocations'] || df['Kolokasi Emas IELTS'] || '', voice: enVoice, prosody: PROSODY.EN_COLLOCATIONS },
@@ -533,7 +564,12 @@ async function main() {
         if (chunks.length === 0) continue;
         pauseMs = COLLOCATION_PAUSE_MS;
         checksumInput = `${COLLOCATION_FORMAT_VERSION}|pause=${pauseMs}|${chunks.join('||')}`;
-      } else if (def.field === 'meaning' || def.field === 'example' || def.field === 'tips') {
+      } else if (
+        def.field === 'answer' ||
+        def.field === 'meaning' ||
+        def.field === 'example' ||
+        def.field === 'tips'
+      ) {
         sanitized = sanitizeTextForVoice(def.rawText, def.voice);
         if (!sanitized) continue;
         chunks = splitIntoNaturalClauses(sanitized);
