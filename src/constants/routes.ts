@@ -17,6 +17,7 @@ export const APP_ROUTES = {
   REBUTTAL: '/rebuttal',
   CAMBRIDGE_TESTS: '/cambridge-tests',
   COMMUTE: '/commute',
+  COMMUTE_DOWNLOADS: '/commute/downloads',
   AUDIOBOOKS: '/audiobooks',
 } as const;
 

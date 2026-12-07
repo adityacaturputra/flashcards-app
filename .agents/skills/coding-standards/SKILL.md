@@ -32,3 +32,7 @@ description: >-
    - Gunakan satu kontrak deterministik (mis. `?source=local` via `API_ENDPOINTS` & `resolveDataSource`) — dilarang membuat rantai fallback spekulatif.
 6. **Git Commit Policy**:
    - **DILARANG auto-commit** kode aplikasi (`src/app/`, `src/components/`, `src/hooks/`, `src/services/`, `src/utils/`). Biarkan unstaged untuk ditinjau user.
+
+## CSS & Mobile Gotchas (Compounded)
+- **Unlayered `button` rule in `src/app/globals.css`**: `globals.css` declares unlayered `button { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; text-align: center; }`. In Tailwind CSS v4, unlayered rules override utility classes like `flex-col`, `text-left`, `items-start`, or `whitespace-normal` on `<button>` elements. For card-like or multi-row `<button>` components, set explicit inline `style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'left', whiteSpace: 'normal' }}`.
+- **Mobile `h1` override (`<= 480px`)**: `globals.css` enforces `@media (max-width: 480px) { h1 { font-size: 1.25rem !important; } }`. For compact sticky headers on 390–393px phones (e.g. iPhone 16) that share a row with action buttons + `DataSourceToggle`, use `!text-[15px] sm:!text-lg` and concise mobile labels (`sm:hidden` / `hidden sm:inline`) to prevent mid-word truncation.

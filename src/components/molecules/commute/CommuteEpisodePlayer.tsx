@@ -10,6 +10,7 @@ import {
   FaRepeat,
   FaDownload,
   FaHeadphones,
+  FaCircleCheck,
 } from 'react-icons/fa6';
 import {
   COMMUTE_PHASE_LABELS,
@@ -74,6 +75,14 @@ export const CommuteEpisodePlayer: React.FC<CommuteEpisodePlayerProps> = ({
   softSync,
 }) => {
   const totalSec = duration || episode.totalDurationSec;
+  const totalClipSources = episode.audioSources
+    ? episode.audioSources.offlineCache +
+      episode.audioSources.staticDirect +
+      episode.audioSources.staticProxy +
+      episode.audioSources.edgeTts +
+      episode.audioSources.googleFallback
+    : 0;
+  const offlineClipCount = episode.audioSources?.offlineCache ?? 0;
 
   return (
     <section
@@ -113,6 +122,14 @@ export const CommuteEpisodePlayer: React.FC<CommuteEpisodePlayerProps> = ({
                 }}
               >
                 {COMMUTE_PHASE_LABELS[activeChapter.phase]}
+              </span>
+            )}
+            {offlineClipCount > 0 && totalClipSources > 0 && (
+              <span className='inline-flex items-center gap-1 rounded-full bg-sky-500/10 text-sky-700 dark:text-sky-300 px-2.5 py-0.5 text-[11px] font-semibold'>
+                <FaCircleCheck className='h-2.5 w-2.5' />
+                {offlineClipCount === totalClipSources
+                  ? '100% Offline Cache'
+                  : `${offlineClipCount}/${totalClipSources} Offline`}
               </span>
             )}
           </div>

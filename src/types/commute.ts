@@ -81,6 +81,7 @@ export interface CommuteChapterMarker {
 }
 
 export interface CommuteAudioSourceSummary {
+  offlineCache: number;
   staticDirect: number;
   staticProxy: number;
   edgeTts: number;

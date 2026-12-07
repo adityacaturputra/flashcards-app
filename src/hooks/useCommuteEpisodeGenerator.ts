@@ -3,7 +3,6 @@ import { useState, useRef, useCallback, useEffect, useMemo } from 'react';
 import { Flashcard } from '@/types/flashcard';
 import { AccentPreference } from '@/types/phonemic';
 import {
-  COMMUTE_AUDIO_BASE_PATH,
   COMMUTE_AUDIO_FIELD,
   COMMUTE_MODE_META,
   CommuteAudioField,
@@ -27,7 +26,12 @@ import {
   stitchEpisodeMp3,
   stripId3Tags,
 } from '@/utils/mp3Stitcher';
-import { loadCommuteManifest } from '@/utils/neuralAudioCache';
+import {
+  loadCommuteManifest,
+  resolveStaticClipHash,
+} from '@/utils/neuralAudioCache';
+import { readOfflineClipBytes } from '@/utils/commuteOfflineStore';
+import { fetchStaticClipFromNetwork } from '@/utils/commuteClipFetcher';
 
 const CONCURRENCY_LIMIT = 4;
 const STATIC_DIRECT_MAX_ATTEMPTS = 3;
@@ -49,7 +53,6 @@ interface ClipFetchTask {
   cardId: string;
   field: CommuteAudioField;
   staticVersion: string | null;
-  staticUrl: string | null;
   fallbackCacheKey: string;
   voice: string;
   rate: string;
@@ -57,105 +60,41 @@ interface ClipFetchTask {
   text: string;
 }
 
-function isExternalAudioBase(): boolean {
-  return (
-    COMMUTE_AUDIO_BASE_PATH.startsWith('https://') ||
-    COMMUTE_AUDIO_BASE_PATH.startsWith('http://')
-  );
-}
-
-function waitAbortable(ms: number, signal: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new DOMException('Aborted', 'AbortError'));
-      return;
-    }
-    const timer = setTimeout(() => {
-      signal.removeEventListener('abort', onAbort);
-      resolve();
-    }, ms);
-    const onAbort = () => {
-      clearTimeout(timer);
-      reject(new DOMException('Aborted', 'AbortError'));
-    };
-    signal.addEventListener('abort', onAbort, { once: true });
-  });
-}
-
-function resolveStaticVersionFromManifest(
-  manifestData: CommuteAudioManifest | null,
-  cardId: string,
-  field: CommuteAudioField
-): string | null {
-  const entry = manifestData?.cards?.[cardId];
-  if (!entry) return null;
-  if (Array.isArray(entry)) {
-    return entry.includes(field) ? '1' : null;
-  }
-  return entry[field] ?? null;
-}
-
-async function fetchUrlBytesWithRetry(
-  url: string,
-  maxAttempts: number,
-  signal: AbortSignal
-): Promise<Uint8Array | null> {
-  for (let attempt = 0; attempt < maxAttempts; attempt++) {
-    if (signal.aborted) {
-      throw new DOMException('Aborted', 'AbortError');
-    }
-    try {
-      const response = await fetch(url, { signal });
-      if (response.ok) {
-        const bytes = new Uint8Array(await response.arrayBuffer());
-        if (bytes.byteLength > 0) return bytes;
-      } else if (response.status === 404) {
-        return null;
-      }
-    } catch (err) {
-      if ((err as Error)?.name === 'AbortError' || signal.aborted) {
-        throw err;
-      }
-      // Transient TLS/CORS/network error (e.g. ISP hiccup on *.r2.dev) -> retry
-    }
-    if (attempt < maxAttempts - 1) {
-      await waitAbortable(220 * (attempt + 1), signal);
-    }
-  }
-  return null;
-}
-
-async function fetchStaticClipResilient(
+async function fetchStaticClipOfflineFirst(
   task: ClipFetchTask,
   signal: AbortSignal
 ): Promise<CachedClipEntry | null> {
-  if (!task.staticUrl) return null;
-
-  // 1. Direct CDN fetch with exponential retry
-  const directBytes = await fetchUrlBytesWithRetry(
-    task.staticUrl,
-    STATIC_DIRECT_MAX_ATTEMPTS,
-    signal
+  // 0. Always inspect local CacheStorage first (works even with zero Smartfren signal)
+  const offlineClip = await readOfflineClipBytes(
+    task.cardId,
+    task.field,
+    task.staticVersion
   );
-  if (directBytes) {
-    return { bytes: directBytes, source: 'staticDirect' };
+  if (signal.aborted) {
+    throw new DOMException('Aborted', 'AbortError');
+  }
+  if (offlineClip?.matchedHash) {
+    return { bytes: offlineClip.bytes, source: 'offlineCache' };
   }
 
-  // 2. Same-origin Next.js proxy fallback when direct R2 CDN fails from browser
-  if (isExternalAudioBase()) {
-    const proxyUrl = API_ENDPOINTS.COMMUTE_CLIP(
-      task.cardId,
-      task.field,
-      task.staticVersion ?? undefined
-    );
-    const proxyBytes = await fetchUrlBytesWithRetry(
-      proxyUrl,
-      STATIC_PROXY_MAX_ATTEMPTS,
-      signal
-    );
-    if (proxyBytes) {
-      return { bytes: proxyBytes, source: 'staticProxy' };
+  // 1 & 2. Fetch fresh clip from direct R2 CDN -> same-origin proxy when online
+  if (task.staticVersion && navigator.onLine !== false) {
+    const networkClip = await fetchStaticClipFromNetwork({
+      cardId: task.cardId,
+      field: task.field,
+      staticVersion: task.staticVersion,
+      directMaxAttempts: STATIC_DIRECT_MAX_ATTEMPTS,
+      proxyMaxAttempts: STATIC_PROXY_MAX_ATTEMPTS,
+      signal,
+    });
+    if (networkClip) {
+      return { bytes: networkClip.bytes, source: networkClip.source };
     }
+  }
+
+  // 3. Graceful offline fallback: reuse stale local Neural clip if network failed
+  if (offlineClip) {
+    return { bytes: offlineClip.bytes, source: 'offlineCache' };
   }
 
   return null;
@@ -326,7 +265,7 @@ export function useCommuteEpisodeGenerator() {
 
         for (const seg of segments) {
           const profile = resolveCommuteVoiceProfile(seg.lang, accent, seg.field);
-          const staticVersion = resolveStaticVersionFromManifest(
+          const staticVersion = resolveStaticClipHash(
             activeManifest,
             seg.cardId,
             seg.field
@@ -341,9 +280,6 @@ export function useCommuteEpisodeGenerator() {
               cardId: seg.cardId,
               field: seg.field,
               staticVersion,
-              staticUrl: staticVersion
-                ? `${COMMUTE_AUDIO_BASE_PATH}/${seg.cardId}/${seg.field}.mp3?v=${staticVersion}`
-                : null,
               fallbackCacheKey,
               voice: profile.voice,
               rate: profile.rate,
@@ -365,10 +301,10 @@ export function useCommuteEpisodeGenerator() {
             const currentIdx = cursor++;
             const [cacheKey, task] = queue[currentIdx];
 
-            // 1. Try static pre-generated Neural MP3 first (direct R2 + retry + same-origin proxy)
-            let entry = await fetchStaticClipResilient(task, controller.signal);
+            // 1. Offline CacheStorage first -> Direct R2 CDN -> Same-origin proxy
+            let entry = await fetchStaticClipOfflineFirst(task, controller.signal);
 
-            // 2. Fallback to dynamic /api/commute/tts ONLY when card has no static MP3
+            // 2. Fallback to dynamic /api/commute/tts ONLY when no offline/static MP3 exists
             if (!entry) {
               entry =
                 task.field === COMMUTE_AUDIO_FIELD.COLLOCATIONS
@@ -404,6 +340,7 @@ export function useCommuteEpisodeGenerator() {
         }
 
         const audioSources: CommuteAudioSourceSummary = {
+          offlineCache: 0,
           staticDirect: 0,
           staticProxy: 0,
           edgeTts: 0,
@@ -413,7 +350,7 @@ export function useCommuteEpisodeGenerator() {
 
         const stitched = stitchEpisodeMp3(segments, (seg) => {
           const profile = resolveCommuteVoiceProfile(seg.lang, accent, seg.field);
-          const staticVersion = resolveStaticVersionFromManifest(
+          const staticVersion = resolveStaticClipHash(
             activeManifest,
             seg.cardId,
             seg.field

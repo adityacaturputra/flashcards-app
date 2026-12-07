@@ -17,6 +17,12 @@ import { FLASHCARD_FIELD } from '@/types/flashcard';
 import { ACCENT_PREFERENCE, AccentPreference } from '@/types/phonemic';
 import { resolveCommuteVoiceProfile } from '@/utils/commuteVoices';
 import { stripMarkdownForTTS } from '@/utils/speechSynthesis';
+import {
+  getOfflineManifest,
+  readOfflineClipBlob,
+  saveOfflineManifest,
+} from '@/utils/commuteOfflineStore';
+import { isExternalCommuteAudioBase } from '@/utils/commuteClipFetcher';
 
 const MAX_DYNAMIC_BLOB_CACHE = 40;
 const MANIFEST_DIRECT_RETRIES = 2;
@@ -24,18 +30,25 @@ const MANIFEST_DIRECT_RETRIES = 2;
 let cachedManifest: CommuteAudioManifest | null = null;
 let manifestPromise: Promise<CommuteAudioManifest | null> | null = null;
 let activeAudio: HTMLAudioElement | null = null;
+let activeTempObjectUrl: string | null = null;
 let activeAbortController: AbortController | null = null;
 let playbackToken = 0;
 
-function isExternalCommuteAudioBase(): boolean {
-  return (
-    COMMUTE_AUDIO_BASE_PATH.startsWith('https://') ||
-    COMMUTE_AUDIO_BASE_PATH.startsWith('http://')
-  );
+function revokeActiveTempObjectUrl(): void {
+  if (activeTempObjectUrl) {
+    URL.revokeObjectURL(activeTempObjectUrl);
+    activeTempObjectUrl = null;
+  }
 }
 
-async function fetchManifestJson(url: string): Promise<CommuteAudioManifest | null> {
-  const res = await fetch(url);
+async function fetchManifestJson(
+  url: string,
+  bypassHttpCache = false
+): Promise<CommuteAudioManifest | null> {
+  const res = await fetch(
+    url,
+    bypassHttpCache ? { cache: 'no-store' } : undefined
+  );
   if (!res.ok) return null;
   const data = (await res.json()) as CommuteAudioManifest;
   return data?.cards ? data : null;
@@ -56,42 +69,78 @@ export interface DynamicNeuralTtsParams extends NeuralPlayCallbacks {
   commuteField?: CommuteAudioField | null;
 }
 
+export interface LoadManifestOptions {
+  forceRefresh?: boolean;
+}
+
 /**
- * Lazy-load manifest.json once per browser session with direct CDN retries
- * and automatic same-origin proxy fallback (never permanently caches a failed null load).
+ * Lazy-load manifest.json once per browser session with direct CDN retries,
+ * same-origin proxy fallback, and IndexedDB offline snapshot fallback.
  */
-export function loadCommuteManifest(): Promise<CommuteAudioManifest | null> {
+export function loadCommuteManifest(
+  options?: LoadManifestOptions
+): Promise<CommuteAudioManifest | null> {
   if (typeof window === 'undefined') return Promise.resolve(null);
-  if (cachedManifest) return Promise.resolve(cachedManifest);
+
+  const forceRefresh = options?.forceRefresh === true;
+  if (!forceRefresh && cachedManifest) {
+    return Promise.resolve(cachedManifest);
+  }
+
+  if (forceRefresh) {
+    manifestPromise = null;
+  }
 
   if (!manifestPromise) {
     manifestPromise = (async () => {
-      for (let attempt = 0; attempt < MANIFEST_DIRECT_RETRIES; attempt++) {
-        try {
-          const data = await fetchManifestJson(COMMUTE_AUDIO_MANIFEST_URL);
-          if (data) {
-            cachedManifest = data;
-            return data;
+      const online = navigator.onLine !== false;
+
+      if (online) {
+        const directUrl = forceRefresh
+          ? `${COMMUTE_AUDIO_MANIFEST_URL}${
+              COMMUTE_AUDIO_MANIFEST_URL.includes('?') ? '&' : '?'
+            }t=${Date.now()}`
+          : COMMUTE_AUDIO_MANIFEST_URL;
+
+        for (let attempt = 0; attempt < MANIFEST_DIRECT_RETRIES; attempt++) {
+          try {
+            const data = await fetchManifestJson(directUrl, forceRefresh);
+            if (data) {
+              cachedManifest = data;
+              void saveOfflineManifest(data);
+              return data;
+            }
+          } catch {
+            // Retry direct CDN fetch on transient network/TLS hiccup
           }
-        } catch {
-          // Retry direct CDN fetch on transient network/TLS hiccup
+          if (attempt < MANIFEST_DIRECT_RETRIES - 1) {
+            await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+          }
         }
-        if (attempt < MANIFEST_DIRECT_RETRIES - 1) {
-          await new Promise((r) => setTimeout(r, 250 * (attempt + 1)));
+
+        // Same-origin proxy fallback when external R2 CDN fails from client browser
+        if (isExternalCommuteAudioBase()) {
+          try {
+            const proxied = await fetchManifestJson(
+              API_ENDPOINTS.COMMUTE_MANIFEST(),
+              forceRefresh
+            );
+            if (proxied) {
+              cachedManifest = proxied;
+              void saveOfflineManifest(proxied);
+              return proxied;
+            }
+          } catch {
+            // Fall through to offline snapshot below
+          }
         }
       }
 
-      // Same-origin proxy fallback when external R2 CDN fails from client browser
-      if (isExternalCommuteAudioBase()) {
-        try {
-          const proxied = await fetchManifestJson(API_ENDPOINTS.COMMUTE_MANIFEST());
-          if (proxied) {
-            cachedManifest = proxied;
-            return proxied;
-          }
-        } catch {
-          // Allow future retries by clearing manifestPromise below
-        }
+      // Offline fallback: read last saved manifest snapshot from IndexedDB
+      const offlineSnapshot = await getOfflineManifest();
+      if (offlineSnapshot) {
+        cachedManifest = offlineSnapshot;
+        return offlineSnapshot;
       }
 
       return null;
@@ -105,6 +154,23 @@ export function loadCommuteManifest(): Promise<CommuteAudioManifest | null> {
 }
 
 /**
+ * Resolve the static content hash/version for (cardId, field) from manifest.json.
+ */
+export function resolveStaticClipHash(
+  manifest: CommuteAudioManifest | null,
+  cardId: string,
+  field: CommuteAudioField
+): string | null {
+  const entry = manifest?.cards?.[cardId];
+  if (!entry) return null;
+  if (Array.isArray(entry)) {
+    return entry.includes(field) ? '1' : null;
+  }
+  const hash = entry[field];
+  return typeof hash === 'string' && hash.length > 0 ? hash : null;
+}
+
+/**
  * Check if a static pre-generated Neural MP3 exists for (cardId, field) in manifest.json.
  */
 export function hasStaticNeuralClip(
@@ -112,12 +178,7 @@ export function hasStaticNeuralClip(
   cardId: string,
   field: CommuteAudioField
 ): boolean {
-  const entry = manifest?.cards?.[cardId];
-  if (!entry) return false;
-  if (Array.isArray(entry)) {
-    return entry.includes(field);
-  }
-  return typeof entry[field] === 'string' && entry[field].length > 0;
+  return resolveStaticClipHash(manifest, cardId, field) !== null;
 }
 
 /**
@@ -201,6 +262,7 @@ export function stopNeuralAudio(): void {
     activeAudio.currentTime = 0;
     activeAudio = null;
   }
+  revokeActiveTempObjectUrl();
 }
 
 export function getNeuralPlaybackToken(): number {
@@ -377,21 +439,74 @@ export async function tryPlayNeuralSpeech({
   const token = getNeuralPlaybackToken();
   const commuteField = resolveCommuteFieldFromUiField(uiField);
 
-  // 1. Static pre-generated Neural MP3 (instant, broadcast-mastered, zero API call)
+  // 1. Offline CacheStorage -> Static pre-generated Neural MP3 (zero network when cached!)
   if (cardId && commuteField && accent === ACCENT_PREFERENCE.US) {
     const manifest = await loadCommuteManifest();
     if (token !== playbackToken) return true; // Cancelled by user; do not trigger Web Speech fallback
-    if (hasStaticNeuralClip(manifest, cardId, commuteField)) {
-      const staticUrl = getStaticNeuralClipUrl(cardId, commuteField);
-      const started = await playAudioUrl(staticUrl, token, { onStart, onEnd, onError });
+
+    const expectedHash = resolveStaticClipHash(manifest, cardId, commuteField);
+    const offlineClip = await readOfflineClipBlob(
+      cardId,
+      commuteField,
+      expectedHash
+    );
+    if (token !== playbackToken) return true;
+
+    const playOfflineBlob = async (blob: Blob): Promise<boolean> => {
+      revokeActiveTempObjectUrl();
+      const objectUrl = URL.createObjectURL(blob);
+      activeTempObjectUrl = objectUrl;
+      const started = await playAudioUrl(objectUrl, token, {
+        onStart,
+        onEnd: () => {
+          if (activeTempObjectUrl === objectUrl) {
+            revokeActiveTempObjectUrl();
+          }
+          onEnd?.();
+        },
+        onError,
+      });
+      if (!started && activeTempObjectUrl === objectUrl) {
+        revokeActiveTempObjectUrl();
+      }
+      return started;
+    };
+
+    // 1a. Exact-hash local offline clip hit (instant, works with zero signal)
+    if (offlineClip?.matchedHash) {
+      const started = await playOfflineBlob(offlineClip.blob);
+      if (started || token !== playbackToken) return true;
+    }
+
+    // 1b. Online direct CDN + same-origin proxy when not cached or stale
+    if (expectedHash && navigator.onLine !== false) {
+      const staticUrl = `${getStaticNeuralClipUrl(cardId, commuteField)}?v=${expectedHash}`;
+      const started = await playAudioUrl(staticUrl, token, {
+        onStart,
+        onEnd,
+        onError,
+      });
       if (started || token !== playbackToken) return true;
 
-      // 1b. Same-origin proxy fallback if direct R2 CDN playback failed (e.g. ISP TLS error)
       if (isExternalCommuteAudioBase()) {
-        const proxyUrl = API_ENDPOINTS.COMMUTE_CLIP(cardId, commuteField);
-        const proxyStarted = await playAudioUrl(proxyUrl, token, { onStart, onEnd, onError });
+        const proxyUrl = API_ENDPOINTS.COMMUTE_CLIP(
+          cardId,
+          commuteField,
+          expectedHash
+        );
+        const proxyStarted = await playAudioUrl(proxyUrl, token, {
+          onStart,
+          onEnd,
+          onError,
+        });
         if (proxyStarted || token !== playbackToken) return true;
       }
+    }
+
+    // 1c. Graceful offline fallback: if network failed/offline, play stale local Neural MP3
+    if (offlineClip && !offlineClip.matchedHash) {
+      const staleStarted = await playOfflineBlob(offlineClip.blob);
+      if (staleStarted || token !== playbackToken) return true;
     }
   }
 
