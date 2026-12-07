@@ -3429,6 +3429,87 @@ Penguji sering menyisipkan tahapan opsional yang tidak termasuk dalam alur utama
       'section-4',
     ],
   },
+  {
+    id: 'narrative-storytelling-4-stage-template',
+    module: 'IELTS Preparation',
+    title: '4-Stage Narrative Storytelling Template (Unforgettable Event / IELTS Speaking Part 2)',
+    question:
+      'Describe an unforgettable event or emergency you once experienced. (How to structure a natural 1–2 minute story using 4 high-impact sentence templates?)',
+    correction:
+      'Hook & Setting (Past Continuous + Simple Past) -> Contrast & Build-up (enough to make + O + V1) -> Climax & Spontaneous Action (right in the middle of ... when ..., had no choice but to + V1) -> Takeaway (Looking back on it now...)',
+    remarks: `### 🎯 Core Formula: 4-Stage Narrative Arc (Alur Cerita 4 Tahap)
+
+Saat menghadapi **IELTS Speaking Part 2** (*Long Turn 1–2 menit*) atau pertanyaan wawancara beasiswa tentang pengalaman tak terlupakan, jangan bercerita datar hanya dengan rangkaian *Simple Past Tense*. Gunakan **4 template kalimat berstruktur dramatis** ini agar *Coherence & Cohesion*, *Lexical Resource*, dan *Grammatical Range* langsung naik ke level Band 7+:
+
+$$\\mathbf{\\text{1. Hook \\& Setting}} \\;\\rightarrow\\; \\mathbf{\\text{2. Contrast \\& Build-up}} \\;\\rightarrow\\; \\mathbf{\\text{3. Climax \\& Action}} \\;\\rightarrow\\; \\mathbf{\\text{4. Takeaway \\& Reflection}}$$
+
+\`\`\`mermaid
+flowchart LR
+    S1["1. Hook & Setting<br>Past Continuous + Simple Past"] --> S2["2. Contrast & Build-up<br>wasn't... but enough to make + O + V1"]
+    S2 --> S3["3. Climax & Action<br>right in the middle of... when..."]
+    S3 --> S4["4. Takeaway<br>Looking back on it now..."]
+\`\`\`
+
+---
+
+### 🧩 Bedah 4 Template Kalimat & Struktur Gramatikanya
+
+| Tahap | Template Kalimat Siap Pakai | Fokus Grammar & Lexical Booster |
+| :--- | :--- | :--- |
+| **1. The Hook & Setting** | *"A few years ago, when I was living in [City], something completely unforgettable happened..."* | **Background + Interruption**: \`when + Past Continuous (was living)\` + \`Simple Past (happened)\` langsung membangun latar waktu & tempat. |
+| **2. The Contrast & Build-up** | *"It wasn't initially catastrophic, but it was dramatic enough to make people **scramble out** and panic..."* | **Contrast + Causative \`make\`**: \`Adjective + enough + to + V1\`, lalu \`make + Object + Bare Infinitive (V1)\`. |
+| **3. The Climax & Spontaneous Action** | *"I was right in the middle of [Action/Presentation] when the incident occurred, so I had no choice but to [Spontaneous reaction]!"* | **Peak Tension**: \`right in the middle of + Noun/V-ing\` + \`had no choice but to + V1\` (menunjukkan reaksi darurat tanpa alternatif). |
+| **4. The Takeaway / Lingering Memory** | *"Looking back on it now, it always brings a smile to my face, and my peers still tease me about it from time to time."* | **Participle Clause + Idioms**: \`Looking back on it now\` (refleksi masa kini), \`brings a smile to my face\`, \`from time to time\`. |
+
+---
+
+### ⚠️ Grammar Precision Check: \`make people scramble out\` vs \`scrambled out\`
+
+Perhatikan jebakan halus pada Template #2! Dalam transkrip percakapan lisan cepat, penutur kadang tidak sengaja memakai *V2* setelah \`make\`, padahal secara tata bahasa formal & IELTS, **Causative \`make\` WAJIB diikuti Bare Infinitive (V1)**:
+
+$$\\mathbf{\\text{make}} + \\mathbf{\\text{Object (people)}} + \\mathbf{\\text{V1 (scramble out and panic)}}$$
+
+| Versi | Kalimat | Analisis |
+| :--- | :--- | :--- |
+| ✅ **Tepat (IELTS Band 7+)** | *"...dramatic enough to make people **scramble out** and **panic**."* | Setelah causative \`make + people\`, kedua kata kerja paralel wajib berbentuk dasar (**V1**): \`scramble out\` & \`panic\`. |
+| ❌ **Kurang Tepat (Spoken Slip)** | *"...dramatic enough to make people **scrambled out** and panic."* | \`scrambled\` (V2) melanggar aturan causative \`make + O + V1\` dan tidak paralel dengan \`panic\` (V1). |
+
+---
+
+### 🔄 Pola Variasi & Modifikasi untuk Topik Lain
+
+Template ini fleksibel untuk berbagai *cue card* IELTS Speaking Part 2 (kejadian lucu, mati listrik, keterlambatan, krisis proyek):
+* **Hook**: *"Back in [Year], while I was working in [City/Company], an unexpected incident took place..."*
+* **Contrast**: *"At first it didn't seem serious, but it turned out to be chaotic enough to make everyone drop what they were doing..."*
+* **Climax**: *"I was right in the middle of deploying a release when the power went out, so I had no choice but to switch to my hotspot!"*
+* **Takeaway**: *"Looking back on it now, it was a blessing in disguise, and my teammates still joke about it from time to time."*
+
+---
+
+### 💡 Quick Memory Tip
+
+> [!TIP]
+> **Hafalkan Akronim H–C–C–T (Hook → Contrast → Climax → Takeaway):**
+> 1. **Hook** → *when I was [V-ing], something unforgettable happened...*
+> 2. **Contrast** → *wasn't [X], but [Adj] enough to make people [V1]...* (Ingat: **V1**, bukan V2!)
+> 3. **Climax** → *right in the middle of [X] when..., so I had no choice but to [V1]!*
+> 4. **Takeaway** → *Looking back on it now, it always brings a smile to my face...*
+`,
+    source: 'Englishvit - Next Level English',
+    chapter: 'Modul 6 · Bab 1: Telling Your Unforgettable Story in Your Life',
+    createdAt: '2026-12-07',
+    tags: [
+      'ielts',
+      'ielts-speaking',
+      'speaking-part-2',
+      'storytelling',
+      'narrative-template',
+      'unforgettable-story',
+      'causative-make',
+      'past-continuous',
+      'next-level-english',
+    ],
+  },
 ];
 
 /**
