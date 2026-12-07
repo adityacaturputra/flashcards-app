@@ -1178,10 +1178,24 @@ Kata benda tersebut **HANYA** memakai akhiran \`-s\` jika posisinya berdiri send
   {
     id: 'gerund-be-used-to-vs-used-to-verb',
     module: 'Gerunds & Verb Patterns',
-    title: 'used to + V1 vs. be used to + V-ing vs. get used to + V-ing',
+    title: 'The "Used To" Trinity: used to + V1 vs. be used to + V-ing vs. get used to + V-ing',
     question: '“I’m used to wake up early, so I have no problem getting here at 7 a.m.” (13. Misusing used to)',
     correction: '“I’m used to wake up...” -> “I’m used to waking up early...”',
     remarks: `Jawaban yang benar dan baku adalah **"I’m used to waking up early, so I have no problem getting here at 7 a.m."**
+
+---
+
+### ⚡ Ringkasan Cepat: The "Used To" Trinity
+
+1. **\`Used To + Verb 1\`**: Dulu biasa, sekarang **sudah tidak lagi** (*past habit / state*).
+2. **\`Be Used To + Gerund (V-ing) / Noun\`**: Sudah **terbiasa / santai** melakukannya karena merupakan rutinitas wajar (*accustomed state*).
+3. **\`Get Used To + Gerund (V-ing) / Noun\`**: Sedang dalam **proses membiasakan diri** terhadap lingkungan, iklim, rasa, atau kondisi baru (*adaptation process*).
+
+\`\`\`mermaid
+graph LR
+    A["Hal Baru / Asing<br>(Cuaca dingin, kota baru)"] -->|PROSES ADAPTASI| B["get used to + V-ing / Noun"]
+    B -->|SUDAH LUMRAH| C["be used to + V-ing / Noun"]
+\`\`\`
 
 ---
 
@@ -1189,67 +1203,69 @@ Kata benda tersebut **HANYA** memakai akhiran \`-s\` jika posisinya berdiri send
 
 Di dalam kalimat ini terdapat kata kerja bantu to-be **\`am ('m)\`** sebelum kata *used to*.
 
-Dalam tata bahasa Inggris, ketika kata *used to* didahului oleh to-be (**\`be used to\`**), frasa tersebut bermakna *"sudah terbiasa dengan..."*. Kata **\`to\`** pada frasa ini berfungsi sebagai **kata depan (*preposition*)**, BUKAN bagian dari *to-infinitive*.
+Dalam tata bahasa Inggris, ketika kata *used to* didahului oleh to-be (**\`be used to\`**) atau **\`get used to\`**, frasa tersebut bermakna *"terbiasa dengan..."*. Kata **\`to\`** pada frasa ini berfungsi sebagai **kata depan (*preposition*)**, BUKAN bagian dari *to-infinitive*.
 
-Oleh karena itu, setiap kata kerja yang mengikutinya **WAJIB berbentuk Gerund (\`V-ing\`)**:
+Oleh karena itu, setiap kata kerja yang mengikutinya **WAJIB berbentuk Gerund (\`V-ing\`)** atau kata benda (*Noun*):
 
 - ❌ **SALAH:** *“I'm used to **wake up** early...”*
 - ✅ **BENAR:** *“I'm used to **waking up** early, so I have no problem getting here at 7 a.m.”*
 
 ---
 
-### 2. Tiga (3) Pola Berbeda "USED TO" dalam Bahasa Inggris
+### 2. Bedah 3 Pola Berbeda "USED TO" dalam Bahasa Inggris
 
-Banyak pembelajar terkecoh karena kata *used to* memiliki 3 pola yang maknanya sangat berbeda:
-
-#### A. Pola 1: \`used to + V1\` (Kebiasaan Masa Lalu yang Sudah Berhenti)
-Digunakan untuk menceritakan kebiasaan atau fakta masa lalu yang **sekarang sudah tidak dilakukan / tidak berlaku lagi (*past habit / no longer true*)**:
+#### A. Pola 1: \`used to + V1\` (Kebiasaan / Status Masa Lalu yang Sudah Berhenti)
+Digunakan untuk menceritakan kebiasaan atau fakta masa lalu yang **sekarang sudah tidak dilakukan / tidak berlaku lagi (*past habit / no longer true*)**. Semua subjek (*I, You, We, They, He, She, It*) memakai bentuk sama: \`used to\`.
 
 $$\\mathbf{\\text{Subject}} + \\mathbf{\\text{used to}} + \\mathbf{\\text{Base Verb (V1)}}$$
 
-- *“I **used to wake up** late when I was a student.”* *(Dulu waktu kuliah saya biasa bangun siang, tapi sekarang tidak lagi).*
-- *“He **used to smoke**, but he quit five years ago.”*
-- *“They **used to live** in London.”*
+$$\\mathbf{\\text{Subject}} + \\mathbf{\\text{used to be}} + \\mathbf{\\text{Noun / Adjective}}$$
 
-#### B. Pola 2: \`be used to + V-ing / Noun\` (Sudah Terbiasa Saat Ini / Accustomed To)
-Digunakan untuk menyatakan bahwa kita **sudah terbiasa dan merasa familiar dengan suatu kondisi (*accustomed to*)**, sehingga hal tersebut bukan lagi masalah:
+- *“I **used to wake up** late when I was a student.”* *(Dulu waktu kuliah biasa bangun siang, sekarang tidak lagi).*
+- *“He **used to smoke**, but he quit five years ago.”*
+- *“She **used to be** my happiness.”* *(Kalimat nominal menggunakan \`used to be\` — dulu pernah, sekarang tidak).*
+
+#### B. Pola 2: \`be used to + V-ing / Noun\` (Sudah Terbiasa / Accustomed State)
+Digunakan untuk menyatakan bahwa sesuatu **sudah lumrah, santai, dan tidak asing lagi** (*accustomed to*), baik di masa kini (\`am/is/are\`) maupun di masa lampau (\`was/were\`):
 
 $$\\mathbf{\\text{Subject}} + \\mathbf{\\text{to-be (am/is/are/was/were)}} + \\mathbf{\\text{used to}} + \\mathbf{\\text{V-ing / Noun}}$$
 
-- *“I **am used to waking up** early.”* *(Saya sudah terbiasa bangun pagi).*
+- *“I **am used to waking up** early.”* *(Sudah terbiasa bangun pagi, rutinitas wajar).*
 - *“She **is used to working** in a fast-paced startup.”*
-- *“He **is used to the cold weather** here.”* *(Diikuti kata benda).*
+- *“He **is used to the cold weather** here.”* *(Diikuti kata benda / Noun).*
+- *“When I lived in the village, I **was used to playing** kites.”* *(Adaptasi di masa lampau memakai \`was\`).*
 
-#### C. Pola 3: \`get used to + V-ing / Noun\` (Proses Beradaptasi / Becoming Accustomed To)
-Digunakan untuk menyatakan **proses adaptasi menuju terbiasa (*becoming accustomed to*)**:
+#### C. Pola 3: \`get used to + V-ing / Noun\` (Proses Beradaptasi / Adaptation Process)
+Digunakan untuk menyatakan **proses peralihan dari asing menuju terbiasa (*becoming accustomed to*)**. Sangat fleksibel di berbagai tense (*Present, Past, Future, Modal*):
 
-$$\\mathbf{\\text{Subject}} + \\mathbf{\\text{get / gets / got / getting used to}} + \\mathbf{\\text{V-ing / Noun}}$$
+$$\\mathbf{\\text{Subject}} + \\mathbf{\\text{get / got / will get / is getting}} + \\mathbf{\\text{used to}} + \\mathbf{\\text{V-ing / Noun}}$$
 
-- *“I am slowly **getting used to living** alone.”* *(Saya perlahan mulai terbiasa hidup sendiri).*
-- *“Don't worry, you will **get used to the new workflow** soon.”*
+- **Present Adaptation:** *“I am slowly **getting used to living** alone.”* *(Perlahan mulai terbiasa hidup sendiri).*
+- **Future Reassurance:** *“Don't worry! You **will get used to** the new workflow soon.”* *(Tenang saja, lama-kelamaan bakal terbiasa).*
+- **Effort / Intention:** *“I will try to **get used to eating** sweet food in Yogyakarta.”*
 
 ---
 
-### 3. Tabel Rangkuman 3 Pola "Used To"
+### 3. Master Comparison Matrix (3 Pola "Used To")
 
-| Pola Grammar | Arti / Fungsi | Bentuk Kata Kerja | Contoh Kalimat Benar |
-| :--- | :--- | :--- | :--- |
-| **used to + V1** | Dulu pernah / kebiasaan masa lalu | **V1 polos (Base)** | *I **used to wake** up late.* (Sekarang tidak). |
-| **be used to + V-ing** | Sudah terbiasa saat ini | **V-ing (Gerund)** / Noun | *I **am used to waking** up early.* (Bukan masalah). |
-| **get used to + V-ing** | Proses mulai terbiasa | **V-ing (Gerund)** / Noun | *I am **getting used to waking** up early.* |
+| Pola Grammar | Arti / Fungsi | Fokus Waktu | Kata Kerja Pengikut | Contoh Kalimat Benar |
+| :--- | :--- | :--- | :--- | :--- |
+| **used to + V1** | Dulu biasa (sekarang berhenti) | Masa lalu (*Past only*) | **V1 polos (Base)** | *I **used to wake** up late.* |
+| **be used to + V-ing** | Sudah terbiasa / rutinitas wajar | Present / Past (\`be\`) | **V-ing (Gerund)** / Noun | *I **am used to waking** up early.* |
+| **get used to + V-ing** | Proses membiasakan diri | Present, Past, Future | **V-ing (Gerund)** / Noun | *You **will get used to waking** up early.* |
 
 ---
 
 > [!TIP]
-> **Kunci Ingatan Cepat:**
-> - **TANPA to-be** (*used to*) → Diikuti **V1 polos** (*I used to live...* = Dulu pernah).
-> - **ADA to-be** (*am/is/are + used to*) → Diikuti **V-ing** (*I am used to living...* = Sudah terbiasa).
-> - **ADA get** (*get used to*) → Diikuti **V-ing** (*getting used to living...* = Mulai terbiasa).
+> **Kunci Ingatan Cepat (The "Used To" Trinity):**
+> - **TANPA to-be / get** (\`used to\`) → Diikuti **V1 polos** (*Dulu biasa, sekarang sudah tidak lagi*).
+> - **ADA to-be** (\`am/is/are/was/were + used to\`) → Diikuti **V-ing / Noun** (*Kondisi: sudah terbiasa / santai*).
+> - **ADA get** (\`get/got/getting/will get + used to\`) → Diikuti **V-ing / Noun** (*Proses: sedang/akan beradaptasi*).
 `,
-    source: 'Englishvit - English Pro Class',
-    chapter: 'Chapter 11: You are About to be Promoted',
+    source: 'Englishvit - English Pro Class & Next Level English',
+    chapter: 'Chapter 11: You are About to be Promoted · Modul 6 Bab 2: The "Used To" Trinity',
     createdAt: '2026-09-02',
-    tags: ['used-to', 'be-used-to', 'get-used-to', 'gerunds', 'verb-patterns', 'common-errors', 'englishvit'],
+    tags: ['used-to', 'be-used-to', 'get-used-to', 'gerunds', 'verb-patterns', 'common-errors', 'englishvit', 'next-level-english'],
   },
   {
     id: 'causative-verbs-make-let-have-bare-infinitive',
