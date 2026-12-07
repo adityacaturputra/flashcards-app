@@ -1,5 +1,51 @@
 [
   {
+    "_id": "6b164ee6212b8db337784cd2",
+    "question": "Ruin",
+    "answer": "### Definisi & Makna\n**Menghancurkan, merusak parah, atau membuat sesuatu gagal total** (barang, rencana, reputasi, keuangan, suasana). Sebagai noun: **reruntuhan** atau **kehancuran**.\n\n> *\"To damage or spoil something so badly that it loses all its value, or to cause someone to lose all their money or status.\"*",
+    "progression": "new",
+    "nextReviewDate": "2026-12-07T06:15:02.746Z",
+    "categories": [
+      "6886ee8e75b4418c47a47d9b",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Part of Speech": "Transitive Regular Verb; Noun",
+      "Pronunciation (IPA)": "/ˈruː.ɪn/ (US & UK) — Tekanan pada suku kata pertama \"RU\"!",
+      "Verbs (Kata Kerja)": "ruin (V1/Base), ruins (3rd person), ruined (V2/Past), ruined (V3/Participle), ruining (-ing/Gerund)",
+      "Nouns (Kata Benda)": "ruin (singular: kehancuran/reruntuhan), ruins (plural: puing-puing), ruination (kehancuran total)",
+      "Adjectives (Kata Sifat)": "ruined, ruinous (menghancurkan/merugikan besar)",
+      "Adverbs (Kata Keterangan)": "ruinously",
+      "Kolokasi Emas IELTS": "• ruin a reputation / career\n• financially ruined\n• ruin the environment\n• in ruins\n• ruinous consequences",
+      "Contoh Kalimat": "1. One careless comment can ruin years of careful work.\n2. The ancient temple lay in ruins after the earthquake.",
+      "Transformasi Kalimat: Bahasa Sehari-hari vs IELTS Band 8+": "❌ **Bahasa Sehari-hari (Band 5.0–6.0)**:\nToo much pollution is really bad for nature.\n\n✅ **Academic IELTS Writing Task 2 (Band 8.0+)**:\nUnchecked industrial pollution threatens to ruin fragile ecosystems beyond repair.",
+      "Tips Mengingat": "\"Ruin\" terdengar seperti \"ru-in\" = \"rumah in(i) hancur\". Ingat frasa \"in ruins\" (hancur lebur) dan kata *ruination*."
+    }
+  },
+  {
+    "_id": "6b164ee6212b8db337784cd3",
+    "question": "Scrambled out",
+    "answer": "### Definisi & Makna\n**Bergegas keluar dengan terburu-buru dan agak kacau**, biasanya sambil merangkak/memanjat atau berebut (dari mobil, lubang, air, atau tempat sempit/berbahaya).\n\n> *\"To climb or move out of a place quickly and awkwardly, often using hands and feet, because of urgency or danger.\"*",
+    "progression": "new",
+    "nextReviewDate": "2026-12-07T06:15:02.746Z",
+    "categories": [
+      "6901a0010000000000000007",
+      "6901a0010000000000000008"
+    ],
+    "dynamicFields": {
+      "Part of Speech": "Phrasal Verb (scramble out) — bentuk V2/V3: scrambled out",
+      "Pronunciation (IPA)": "/ˈskræm.bəld aʊt/ — Tekanan pada \"SCRAM\"!",
+      "Verbs (Kata Kerja)": "scramble out (V1/Base), scrambles out (3rd person), scrambled out (V2/Past), scrambled out (V3/Participle), scrambling out (-ing/Gerund)",
+      "Nouns (Kata Benda)": "scramble (perebutan/pendakian cepat), scrambler",
+      "Adjectives (Kata Sifat)": "scrambled (teracak/diacak)",
+      "Adverbs (Kata Keterangan)": "—",
+      "Common Collocations": "• scramble out of the car / water / bed\n• scramble out of the wreckage\n• scramble out of the way\n• scramble to safety",
+      "Contoh Kalimat": "1. The passengers scrambled out of the burning bus just in time.\n2. She scrambled out of bed when she realised she had overslept.",
+      "Perbedaan dengan Escape": "**Escape** = lolos dari bahaya/kurungan (hasil). **Scramble out** = cara keluarnya: terburu-buru, canggung, memakai tangan dan kaki.",
+      "Tips Mengingat": "Bayangkan telur *scrambled* (diaduk berantakan): gerakan keluar yang kacau dan tidak rapi = scrambled out."
+    }
+  },
+  {
     "_id": "6b1164a2049492ea772c2170",
     "question": "Omit",
     "answer": "### Definisi & Makna\n**Menghilangkan, melewatkan, atau tidak menyertakan** sesuatu (baik secara sengaja maupun tidak sengaja), atau gagal melakukan sesuatu yang seharusnya dilakukan.\n\n> *\"To leave out or exclude (someone or something), either intentionally or forgetfully.\"*",
