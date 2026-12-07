@@ -1,5 +1,29 @@
 [
   {
+    "_id": "6b16533fde8975e231b64792",
+    "question": "Hid",
+    "answer": "### Definisi & Makna\n**Bersembunyi** atau **menyembunyikan** (bentuk lampau / V2 tak beraturan dari kata kerja ***hide***).\n\n> *\"Past tense (V2) of hide: to put or keep oneself or something out of sight.\"*",
+    "progression": "new",
+    "nextReviewDate": "2026-12-07T06:33:35.923Z",
+    "categories": [
+      "68863c76d911399cd3fb3a4c",
+      "6901a0010000000000000007"
+    ],
+    "dynamicFields": {
+      "Part of Speech": "Irregular Verb (V2 / Past Simple of \"hide\")",
+      "Pronunciation (IPA)": "/hɪd/ (US & UK) — Vokal pendek /ɪ/ seperti \"did\" atau \"kid\" (bukan /haɪd/!).",
+      "Verbs (Kata Kerja)": "hide (V1/Base), hides (3rd person), hid (V2/Past), hidden (V3/Participle), hiding (-ing/Gerund)",
+      "Nouns (Kata Benda)": "hiding (persembunyian), hideout / hideaway (tempat persembunyian)",
+      "Adjectives (Kata Sifat)": "hidden (tersembunyi)",
+      "Adverbs (Kata Keterangan)": "—",
+      "Pergeseran Penekanan Nada (Stress Shift)": "HIDE (/haɪd/) ➔ HID (/hɪd/) ➔ HID-den (/ˈhɪd.ən/)",
+      "Common Collocations": "• hid under the table / bed\n• hid behind the door / tree\n• hid in the shadows\n• hid the truth / evidence\n• hid from sight",
+      "Contoh Kalimat": "1. The frightened cat hid under the table during the thunderstorm.\n2. She hid her disappointment behind a polite smile.",
+      "Perbedaan dengan Hide & Hidden": "**Hide** (V1, /haɪd/) = sekarang/dasar. **Hid** (V2, /hɪd/) = lampau sederhana (*She hid under the table*). **Hidden** (V3, /ˈhɪd.ən/) = dipakai dengan *have/has/had/be* (*She has hidden the keys*).",
+      "Tips Mengingat": "Pola ireguler: **hide → hid → hidden** (mirip *bite → bit → bitten*). Bunyinya berubah dari panjang (/haɪd/) jadi pendek (/hɪd/) begitu huruf \"e\" di belakangnya hilang!"
+    }
+  },
+  {
     "_id": "6b164ee6212b8db337784cd2",
     "question": "Ruin",
     "answer": "### Definisi & Makna\n**Menghancurkan, merusak parah, atau membuat sesuatu gagal total** (barang, rencana, reputasi, keuangan, suasana). Sebagai noun: **reruntuhan** atau **kehancuran**.\n\n> *\"To damage or spoil something so badly that it loses all its value, or to cause someone to lose all their money or status.\"*",
