@@ -85,6 +85,11 @@ export interface CommuteAudioSegment {
   isChapterStart?: boolean;
 }
 
+export interface CommuteCollocationPair {
+  en: string;
+  id: string;
+}
+
 export interface CommuteChapterMarker {
   index: number;
   cardId: string;
@@ -92,6 +97,21 @@ export interface CommuteChapterMarker {
   phase: CommuteSegmentPhase;
   startTimeSec: number;
   endTimeSec: number;
+}
+
+export interface CommuteSubtitleCue {
+  index: number;
+  chapterIndex: number;
+  cardId: string;
+  cardQuestion: string;
+  field: CommuteAudioField;
+  phase: CommuteSegmentPhase;
+  text: string;
+  startTimeSec: number;
+  speechEndTimeSec: number;
+  endTimeSec: number;
+  isRecallPrompt?: boolean;
+  isRecallVerification?: boolean;
 }
 
 export interface CommuteAudioSourceSummary {
@@ -110,6 +130,7 @@ export interface CommuteEpisode {
   blobUrl: string;
   totalDurationSec: number;
   chapters: CommuteChapterMarker[];
+  cues: CommuteSubtitleCue[];
   cardIds: string[];
   cardCount: number;
   createdAt: string;

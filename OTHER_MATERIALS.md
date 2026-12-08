@@ -26,6 +26,7 @@ Setiap materi pembelajaran dari platform eksternal disusun dengan hierarki hiera
 
 ```text
 other-english-materials/
+├── BOOKMARKS.md                          # SSOT progres belajar: bookmark aktif + riwayat status selesai
 └── <provider>/                           # Contoh: englishvit/
     └── <course-slug>/                    # Contoh: scholarship-preparation-pack/
         ├── README.md                     # Ringkasan silabus dan progres kursus

@@ -76,32 +76,65 @@ export function parseWordFamilyItems(text: string): WordFamilyItem[] {
 export interface CollocationItem {
   raw: string;
   cleanText: string;
+  enText: string;
+  idMeaning: string;
+}
+
+const TRAILING_COLLOCATION_MEANING_RE = /^(.*?)\s*\(([^()]+)\)\s*[.!?]?$/;
+
+function splitTopLevelCollocations(text: string): string[] {
+  const chunks: string[] = [];
+  let current = '';
+  let depth = 0;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '(') {
+      depth += 1;
+      current += ch;
+    } else if (ch === ')') {
+      depth = Math.max(0, depth - 1);
+      current += ch;
+    } else if (depth === 0 && (ch === '\n' || ch === '•' || ch === ';' || ch === ',')) {
+      if (current.trim()) chunks.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
 }
 
 /**
- * Parse bullet-pointed collocations into individual interactive items
+ * Parse bullet-pointed or comma-separated collocations into individual interactive items,
+ * separating the English phrase (`enText`) from an optional trailing Indonesian meaning (`idMeaning`).
  */
 export function parseCollocationItems(text: string): CollocationItem[] {
   if (!text) return [];
 
-  const lines = text
-    .split('\n')
-    .map((l) => l.trim())
-    .filter((l) => l.length > 0);
+  return splitTopLevelCollocations(text)
+    .map((chunk) => {
+      const cleanText = chunk
+        .replace(/^[\s•*+\-–—]+/, '')
+        .replace(/^\d+[.)]\s*/, '')
+        .replace(/[`*]/g, '')
+        .trim();
 
-  return lines.map((line) => {
-    // Strip leading bullets (•, -, *, 1., etc.)
-    const cleanText = line
-      .replace(/^[\s•*+-]+/, '')
-      .replace(/^\d+\.\s*/, '')
-      .replace(/[`*]/g, '')
-      .trim();
+      if (!cleanText) return null;
 
-    return {
-      raw: line,
-      cleanText: cleanText.length > 0 ? cleanText : line,
-    };
-  });
+      const match = cleanText.match(TRAILING_COLLOCATION_MEANING_RE);
+      const enText = match && match[1].trim() ? match[1].trim() : cleanText;
+      const idMeaning = match && match[2].trim() ? match[2].trim() : '';
+
+      return {
+        raw: chunk,
+        cleanText,
+        enText,
+        idMeaning,
+      };
+    })
+    .filter((item): item is CollocationItem => item !== null);
 }
 
 export interface SentenceTransformation {

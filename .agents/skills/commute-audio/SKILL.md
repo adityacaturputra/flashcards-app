@@ -13,7 +13,7 @@ Follow the full operational guide in [COMMUTE_AUDIO_WORKFLOW.md](references/COMM
 
 ## 1. Natural Tri-Voice Duet & Pacing Contract (`natural-v3`)
 - **EN Vocab (`word.mp3`)**: `en-US-BrianNeural` (`rate: -14%`, `pitch: +0Hz`)
-- **EN Collocations (`collocations.mp3`)**: `en-US-BrianNeural` (`rate: -16%`, `pitch: +0Hz`), **split per frasa** + akhiran titik `.` (intonasi turun tenang) + **jeda `950ms` antar-frasa**.
+- **EN+ID Bilingual Collocations (`collocations.mp3`, `collocations-v4-bilingual`)**: Setiap frasa `english phrase (arti singkat Indonesia)` dipisah otomatis → EN (`en-US-BrianNeural`, `rate: -16%`) → jeda `450ms` → ID (`id-ID-ArdiNeural`, `rate: -12%`) → jeda `950ms` antar-frasa. Jika frasa tanpa `(arti)`, jatuh ke EN-only (`collocations-v3`).
 - **ID Direct Meaning, Description & Tips (`answer.mp3`, `meaning.mp3`, `tips.mp3`)**: `id-ID-ArdiNeural` (`rate: -12%`, `pitch: +0Hz`), **clause chunking** + **jeda napas `550ms`**.
   - **`answer.mp3` (Arti Langsung)** mengekstrak terjemahan singkat langsung dari `card.answer` (atau `card.question` untuk kartu V1/V2/V3 terbalik) — diputar pertama di Intro/Podcast & dipakai untuk verifikasi cepat di fase Active Recall / Spiral Review.
   - **`meaning.mp3` (Deskripsi / Definisi)** menyimpan `dynamicFields["Arti Utama / Definisi"]` (non-breaking terhadap klip R2 yang sudah ada).
@@ -59,6 +59,7 @@ npm run commute:generate -- --ids=<cardId1> --no-master
 
 ## 4. Verification & Hygiene
 - **TLS & Network Resilience**: `package.json` runs `node --use-system-ca scripts/generate-commute-audio.mjs` (prevents `UNABLE_TO_VERIFY_LEAF_SIGNATURE` on macOS/Node 24+), with 5x exponential retry backoff on transient `ENOTFOUND`/WebSocket drops, graceful `SIGINT`/`SIGTERM` manifest checkpointing, and up to 2 automatic recovery passes for failed clips.
+- **Bilingual Collocations Throughput (`collocations-v4-bilingual`)**: `synthesizeBilingualCollocationsToFile` mensintesis pasangan EN+ID per kartu secara paralel (`Promise.all`) sambil menjaga urutan frame & checksum identik — gunakan `--concurrency=6` (~85 klip/menit, `0` error) agar tidak terkena throttling WebSocket Edge TTS.
 - Always verify `Failed=0`, `Mastering=ON` (when `ffmpeg` installed), exact frame alignment (`bytes % 144 === 0`), and folder size (`du -sh public/audio/commute`, target ~180–220 MB total).
 - Never auto-commit application code (`src/` or `scripts/`); generated audio assets & `manifest.json` may be committed when requested.
   - **Sejak commit `ab5042bd`** `public/audio/commute/` sudah *gitignored* dan di-host di Cloudflare R2 — **jangan** commit ulang 868 MB aset; upload lewat R2 saja.

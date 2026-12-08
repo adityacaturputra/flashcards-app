@@ -53,7 +53,7 @@ export const CommuteContentChecklist: React.FC<
 
   return (
     <div className='space-y-2.5 pt-1'>
-      <div className='flex flex-col sm:flex-row sm:items-center sm:justify-between gap-0.5 sm:gap-2'>
+      <div className='flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5'>
         <label className='text-xs font-bold uppercase tracking-wider text-muted-foreground'>
           4. Konten yang Dibacakan
         </label>

@@ -15,10 +15,11 @@ import { API_ENDPOINTS } from '@/constants/endpoints';
 import { TTS_PROVIDER } from '@/services/tts/types';
 import {
   buildCommuteScript,
-  splitCollocationPhrases,
+  parseCollocationPairs,
 } from '@/utils/commuteScriptBuilder';
 import {
   COLLOCATION_PAUSE_MS,
+  INDONESIAN_HOST_VOICE,
   resolveCommuteVoiceProfile,
 } from '@/utils/commuteVoices';
 import {
@@ -126,44 +127,77 @@ async function fetchDynamicTtsClip(
   };
 }
 
+const COLLOCATION_MEANING_PAUSE_MS = 450;
+
 async function fetchDynamicCollocationsClip(
   task: ClipFetchTask,
   signal: AbortSignal
 ): Promise<CachedClipEntry> {
-  const phrases = splitCollocationPhrases(task.text);
-  if (phrases.length <= 1) {
+  const pairs = parseCollocationPairs(task.text);
+  if (pairs.length === 0) {
     return fetchDynamicTtsClip(
       task.voice,
       task.rate,
       task.pitch,
-      phrases[0] ?? task.text,
+      task.text,
+      signal
+    );
+  }
+  if (pairs.length === 1 && !pairs[0].id) {
+    return fetchDynamicTtsClip(
+      task.voice,
+      task.rate,
+      task.pitch,
+      pairs[0].en,
       signal
     );
   }
 
-  const silence = createSilentMp3Bytes(COLLOCATION_PAUSE_MS);
+  const interPhraseSilence = createSilentMp3Bytes(COLLOCATION_PAUSE_MS);
+  const meaningSilence = createSilentMp3Bytes(COLLOCATION_MEANING_PAUSE_MS);
   const parts: Uint8Array[] = [];
   let totalBytes = 0;
   let usedGoogle = false;
 
-  for (let i = 0; i < phrases.length; i++) {
-    const fetched = await fetchDynamicTtsClip(
+  for (let i = 0; i < pairs.length; i++) {
+    const pair = pairs[i];
+    const enClip = await fetchDynamicTtsClip(
       task.voice,
       task.rate,
       task.pitch,
-      phrases[i],
+      pair.en,
       signal
     );
-    if (fetched.source === 'googleFallback') {
+    if (enClip.source === 'googleFallback') {
       usedGoogle = true;
     }
-    const cleanClip = stripId3Tags(fetched.bytes);
-    parts.push(cleanClip);
-    totalBytes += cleanClip.length;
+    const cleanEn = stripId3Tags(enClip.bytes);
+    parts.push(cleanEn);
+    totalBytes += cleanEn.length;
 
-    if (i < phrases.length - 1 && silence.length > 0) {
-      parts.push(silence);
-      totalBytes += silence.length;
+    if (pair.id) {
+      if (meaningSilence.length > 0) {
+        parts.push(meaningSilence);
+        totalBytes += meaningSilence.length;
+      }
+      const idClip = await fetchDynamicTtsClip(
+        INDONESIAN_HOST_VOICE,
+        '-12%',
+        '+0Hz',
+        pair.id,
+        signal
+      );
+      if (idClip.source === 'googleFallback') {
+        usedGoogle = true;
+      }
+      const cleanId = stripId3Tags(idClip.bytes);
+      parts.push(cleanId);
+      totalBytes += cleanId.length;
+    }
+
+    if (i < pairs.length - 1 && interPhraseSilence.length > 0) {
+      parts.push(interPhraseSilence);
+      totalBytes += interPhraseSilence.length;
     }
   }
 
@@ -388,6 +422,7 @@ export function useCommuteEpisodeGenerator() {
           blobUrl: stitched.blobUrl,
           totalDurationSec: stitched.totalDurationSec,
           chapters: stitched.chapters,
+          cues: stitched.cues,
           cardIds: cards.map((c) => c._id ?? c.question),
           cardCount: cards.length,
           createdAt: nowIso,

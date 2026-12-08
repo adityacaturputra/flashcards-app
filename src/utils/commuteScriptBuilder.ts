@@ -13,6 +13,7 @@ import {
   CommuteAudioField,
   CommuteAudioSegment,
   CommuteCardFilter,
+  CommuteCollocationPair,
   CommuteConfig,
   CommuteSegmentPhase,
 } from '@/types/commute';
@@ -31,13 +32,44 @@ export interface CardNarrationFields {
 }
 
 /**
- * Split raw collocations text into clean individual phrases with terminal punctuation
- * so Neural TTS uses a calm falling intonation per phrase instead of rushed list prosody.
+ * Split raw collocations text on top-level delimiters (\n, •, ;, ,) while ignoring
+ * commas/semicolons inside parentheses so `phrase (arti satu, arti dua)` stays intact.
  */
-export function splitCollocationPhrases(rawText: string): string[] {
+function splitTopLevelCollocationChunks(rawText: string): string[] {
   if (!rawText) return [];
-  return rawText
-    .split(/[\n•;,]+/)
+  const chunks: string[] = [];
+  let current = '';
+  let depth = 0;
+
+  for (let i = 0; i < rawText.length; i++) {
+    const ch = rawText[i];
+    if (ch === '(') {
+      depth += 1;
+      current += ch;
+    } else if (ch === ')') {
+      depth = Math.max(0, depth - 1);
+      current += ch;
+    } else if (depth === 0 && (ch === '\n' || ch === '•' || ch === ';' || ch === ',')) {
+      if (current.trim()) chunks.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
+}
+
+const TRAILING_MEANING_PATTERN = /^(.*?)\s*\(([^()]+)\)\s*[.!?]?$/;
+
+/**
+ * Parse collocations into structured `{ en, id }` pairs.
+ * Supports both EN-only entries (`deep loneliness`) and bilingual entries
+ * (`in full swing (sedang berlangsung meriah)`).
+ */
+export function parseCollocationPairs(rawText: string): CommuteCollocationPair[] {
+  if (!rawText) return [];
+  return splitTopLevelCollocationChunks(rawText)
     .map((chunk) =>
       chunk
         .replace(/^[\s*•\-–—]+/, '')
@@ -46,7 +78,33 @@ export function splitCollocationPhrases(rawText: string): string[] {
     )
     .map((chunk) => stripMarkdownForTTS(chunk).trim())
     .filter(Boolean)
-    .map((phrase) => (/[.!?]$/.test(phrase) ? phrase : `${phrase}.`));
+    .map((cleaned) => {
+      const match = cleaned.match(TRAILING_MEANING_PATTERN);
+      if (match && match[1].trim().length > 0 && match[2].trim().length > 0) {
+        const enRaw = match[1].trim();
+        const idRaw = sanitizeIndonesianForTTS(
+          match[2].trim().replace(/\s+\/\s+/g, ', ')
+        );
+        return {
+          en: /[.!?]$/.test(enRaw) ? enRaw : `${enRaw}.`,
+          id: idRaw,
+        };
+      }
+      return {
+        en: /[.!?]$/.test(cleaned) ? cleaned : `${cleaned}.`,
+        id: '',
+      };
+    });
+}
+
+/**
+ * Split raw collocations text into clean individual phrases with terminal punctuation
+ * so Neural TTS uses a calm falling intonation per phrase instead of rushed list prosody.
+ */
+export function splitCollocationPhrases(rawText: string): string[] {
+  return parseCollocationPairs(rawText).map((pair) =>
+    pair.id ? `${pair.en.replace(/\.$/, '')} (${pair.id})` : pair.en
+  );
 }
 
 const VERB_TRIPLE_PATTERN =

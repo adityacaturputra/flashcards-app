@@ -202,16 +202,23 @@ export const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
                       : 'border-border/70 bg-secondary/40 hover:bg-secondary/70 text-foreground'
                   }`}
                 >
-                  <span className='font-medium leading-relaxed'>{col.cleanText}</span>
+                  <div className='min-w-0 flex-1'>
+                    <div className='font-medium leading-relaxed'>{col.enText}</div>
+                    {col.idMeaning && (
+                      <div className='text-[11px] text-muted-foreground leading-snug mt-0.5'>
+                        {col.idMeaning}
+                      </div>
+                    )}
+                  </div>
                   <div className='flex items-center gap-1.5 shrink-0'>
                     <button
                       type='button'
-                      onClick={(e) => onPlaySpeech(colId, col.cleanText, e)}
+                      onClick={(e) => onPlaySpeech(colId, col.enText, e)}
                       className={`p-1 rounded transition-colors ${
                         playing ? 'text-primary' : 'text-muted-foreground hover:text-primary'
                       }`}
-                      title={`Dengarkan "${col.cleanText}"`}
-                      aria-label={`Dengarkan "${col.cleanText}"`}
+                      title={`Dengarkan "${col.enText}"`}
+                      aria-label={`Dengarkan "${col.enText}"`}
                     >
                       <FaVolumeHigh className={`h-3 w-3 ${playing ? 'animate-pulse' : ''}`} />
                     </button>
@@ -219,11 +226,11 @@ export const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
                       type='button'
                       onClick={(e) => {
                         e.stopPropagation();
-                        onSearch(col.cleanText);
+                        onSearch(col.enText);
                       }}
                       className='p-1 rounded text-muted-foreground hover:text-primary transition-colors'
-                      title={`Cari "${col.cleanText}"`}
-                      aria-label={`Cari "${col.cleanText}"`}
+                      title={`Cari "${col.enText}"`}
+                      aria-label={`Cari "${col.enText}"`}
                     >
                       <FaMagnifyingGlass className='h-3 w-3' />
                     </button>

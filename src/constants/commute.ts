@@ -34,6 +34,23 @@ export const COMMUTE_AUDIO_FIELD = {
 export type CommuteAudioField =
   (typeof COMMUTE_AUDIO_FIELD)[keyof typeof COMMUTE_AUDIO_FIELD];
 
+export const COMMUTE_AUDIO_FIELD_LABELS: Record<CommuteAudioField, string> = {
+  [COMMUTE_AUDIO_FIELD.WORD]: 'Kata Inggris',
+  [COMMUTE_AUDIO_FIELD.ANSWER]: 'Arti Langsung',
+  [COMMUTE_AUDIO_FIELD.MEANING]: 'Deskripsi',
+  [COMMUTE_AUDIO_FIELD.EXAMPLE]: 'Contoh Kalimat',
+  [COMMUTE_AUDIO_FIELD.COLLOCATIONS]: 'Collocations',
+  [COMMUTE_AUDIO_FIELD.TIPS]: 'Tips Mengingat',
+};
+
+export const COMMUTE_PLAYER_TAB = {
+  SUBTITLE: 'subtitle',
+  CHAPTERS: 'chapters',
+} as const;
+
+export type CommutePlayerTab =
+  (typeof COMMUTE_PLAYER_TAB)[keyof typeof COMMUTE_PLAYER_TAB];
+
 export const COMMUTE_AUDIO_BASE_PATH =
   process.env.NEXT_PUBLIC_COMMUTE_AUDIO_BASE_URL?.replace(/\/+$/, '') ||
   '/audio/commute';

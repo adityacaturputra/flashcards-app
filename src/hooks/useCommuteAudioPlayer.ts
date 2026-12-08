@@ -184,6 +184,23 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
       ? episode.chapters[activeChapterIndex]
       : null;
 
+  const activeCueIndex = useMemo(() => {
+    if (!episode || episode.cues.length === 0) return -1;
+    for (let i = episode.cues.length - 1; i >= 0; i--) {
+      if (currentTime >= episode.cues[i].startTimeSec - 0.12) {
+        return i;
+      }
+    }
+    return 0;
+  }, [episode, currentTime]);
+
+  const activeCue =
+    episode && activeCueIndex >= 0 ? episode.cues[activeCueIndex] : null;
+
+  const isInRecallThinkingPause = Boolean(
+    activeCue?.isRecallPrompt && currentTime >= activeCue.speechEndTimeSec - 0.05
+  );
+
   const play = useCallback(() => {
     const audio = audioRef.current;
     if (!audio || !episode) return;
@@ -245,11 +262,11 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     [seek, currentTime]
   );
 
-  const jumpToChapter = useCallback(
-    (index: number) => {
+  const jumpToTime = useCallback(
+    (timeSec: number) => {
       const audio = audioRef.current;
-      if (!episode || !episode.chapters[index]) return;
-      seek(episode.chapters[index].startTimeSec);
+      if (!episode) return;
+      seek(timeSec);
       if (audio && audio.paused) {
         ensureIosAudioSession();
         applyAudioPlaybackSettings(
@@ -264,6 +281,14 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
       }
     },
     [episode, seek, ensureIosAudioSession]
+  );
+
+  const jumpToChapter = useCallback(
+    (index: number) => {
+      if (!episode || !episode.chapters[index]) return;
+      jumpToTime(episode.chapters[index].startTimeSec);
+    },
+    [episode, jumpToTime]
   );
 
   const setPlaybackSpeed = useCallback((speed: CommutePlaybackSpeed) => {
@@ -408,11 +433,15 @@ export function useCommuteAudioPlayer(episode: CommuteEpisode | null) {
     isLooping,
     activeChapterIndex,
     activeChapter,
+    activeCueIndex,
+    activeCue,
+    isInRecallThinkingPause,
     savedProgress,
     showResumePrompt,
     togglePlay,
     seek,
     skip,
+    jumpToTime,
     jumpToChapter,
     setPlaybackSpeed,
     toggleLoop,

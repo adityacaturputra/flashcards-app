@@ -8,7 +8,20 @@
  *   4) Prepending a valid Xing VBR header + 100-entry TOC seek table when bitrates vary
  *      so Chrome & Safari seeking (+10s, scrubber, chapter jump) and duration stay 100% accurate.
  */
-import { CommuteAudioSegment, CommuteChapterMarker } from '@/types/commute';
+import {
+  COMMUTE_AUDIO_FIELD,
+  COMMUTE_SEGMENT_PHASE,
+  CommuteAudioSegment,
+  CommuteChapterMarker,
+  CommuteSegmentPhase,
+  CommuteSubtitleCue,
+} from '@/types/commute';
+
+const RECALL_PHASES = new Set<CommuteSegmentPhase>([
+  COMMUTE_SEGMENT_PHASE.ACTIVE_RECALL,
+  COMMUTE_SEGMENT_PHASE.SPIRAL_REVIEW,
+  COMMUTE_SEGMENT_PHASE.FINAL_SWEEP,
+]);
 
 // Canonical Edge Neural format: MPEG-2 Layer III, 24kHz, 48kbps, Mono, No CRC, No Padding
 const CANONICAL_FRAME_BYTES = 144;
@@ -455,6 +468,7 @@ export interface StitchedEpisodeResult {
   blobUrl: string;
   totalDurationSec: number;
   chapters: CommuteChapterMarker[];
+  cues: CommuteSubtitleCue[];
 }
 
 /**
@@ -493,6 +507,7 @@ export function stitchEpisodeMp3(
   const parts: Uint8Array[] = [];
   const allFrameSizes: number[] = [];
   const chapters: CommuteChapterMarker[] = [];
+  const cues: CommuteSubtitleCue[] = [];
   let cursorSec = 0;
   let totalAudioBytes = 0;
 
@@ -505,7 +520,9 @@ export function stitchEpisodeMp3(
     const silenceDurationSec = silenceFrameCount * silenceFormat.frameDurationSec;
 
     const segmentStartSec = cursorSec;
+    const speechEndSec = segmentStartSec + parsed.durationSec;
     const segmentDurationSec = parsed.durationSec + silenceDurationSec;
+    const segmentEndSec = segmentStartSec + segmentDurationSec;
 
     if (segment.isChapterStart) {
       if (chapters.length > 0) {
@@ -517,7 +534,42 @@ export function stitchEpisodeMp3(
         cardQuestion: segment.cardQuestion,
         phase: segment.phase,
         startTimeSec: segmentStartSec,
-        endTimeSec: segmentStartSec + segmentDurationSec,
+        endTimeSec: segmentEndSec,
+      });
+    }
+
+    const chapterIndex = Math.max(0, chapters.length - 1);
+    const isRecallPhase = RECALL_PHASES.has(segment.phase);
+    const isRecallPrompt =
+      isRecallPhase && segment.field === COMMUTE_AUDIO_FIELD.WORD;
+    const isRecallVerification =
+      isRecallPhase && segment.field !== COMMUTE_AUDIO_FIELD.WORD;
+
+    // Merge consecutive duplicate WORD cues (e.g. Intro 2x word pronunciation) into one clean subtitle line
+    const prevCue = cues.length > 0 ? cues[cues.length - 1] : null;
+    if (
+      prevCue &&
+      prevCue.chapterIndex === chapterIndex &&
+      prevCue.field === COMMUTE_AUDIO_FIELD.WORD &&
+      segment.field === COMMUTE_AUDIO_FIELD.WORD &&
+      prevCue.text === segment.text
+    ) {
+      prevCue.speechEndTimeSec = speechEndSec;
+      prevCue.endTimeSec = segmentEndSec;
+    } else {
+      cues.push({
+        index: cues.length,
+        chapterIndex,
+        cardId: segment.cardId,
+        cardQuestion: segment.cardQuestion,
+        field: segment.field,
+        phase: segment.phase,
+        text: segment.text,
+        startTimeSec: segmentStartSec,
+        speechEndTimeSec: speechEndSec,
+        endTimeSec: segmentEndSec,
+        isRecallPrompt,
+        isRecallVerification,
       });
     }
 
@@ -540,6 +592,9 @@ export function stitchEpisodeMp3(
 
   if (chapters.length > 0) {
     chapters[chapters.length - 1].endTimeSec = cursorSec;
+  }
+  if (cues.length > 0) {
+    cues[cues.length - 1].endTimeSec = cursorSec;
   }
 
   // Prepend Xing/Info TOC header when bitrates vary or format differs from canonical 48kbps CBR
@@ -579,5 +634,6 @@ export function stitchEpisodeMp3(
     blobUrl,
     totalDurationSec: cursorSec,
     chapters,
+    cues,
   };
 }

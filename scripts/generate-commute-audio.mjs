@@ -48,9 +48,11 @@ const PROSODY = {
 };
 
 const COLLOCATION_PAUSE_MS = 950;
+const COLLOCATION_MEANING_PAUSE_MS = 450;
 const CLAUSE_PAUSE_MS = 550;
 const NATURAL_AUDIO_VERSION = 'natural-v3';
 const COLLOCATION_FORMAT_VERSION = 'collocations-v3';
+const COLLOCATION_BILINGUAL_VERSION = 'collocations-v4-bilingual';
 
 // FFmpeg Studio Broadcast Mastering chain (AUDIOBOOK_RULES.md Section 2B)
 const BROADCAST_MASTER_FILTER = [
@@ -203,19 +205,69 @@ function resolveExampleField(df) {
   return '';
 }
 
-function splitCollocationPhrases(rawText, voice) {
+function splitTopLevelCollocationChunks(rawText) {
   if (!rawText) return [];
-  return String(rawText)
-    .split(/[\n•;,]+/)
+  const str = String(rawText);
+  const chunks = [];
+  let current = '';
+  let depth = 0;
+
+  for (let i = 0; i < str.length; i++) {
+    const ch = str[i];
+    if (ch === '(') {
+      depth += 1;
+      current += ch;
+    } else if (ch === ')') {
+      depth = Math.max(0, depth - 1);
+      current += ch;
+    } else if (depth === 0 && (ch === '\n' || ch === '•' || ch === ';' || ch === ',')) {
+      if (current.trim()) chunks.push(current.trim());
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim()) chunks.push(current.trim());
+  return chunks;
+}
+
+const TRAILING_MEANING_PATTERN = /^(.*?)\s*\(([^()]+)\)\s*[.!?]?$/;
+
+function parseCollocationItems(rawText, enVoice) {
+  if (!rawText) return [];
+  return splitTopLevelCollocationChunks(rawText)
     .map((chunk) =>
       chunk
         .replace(/^[\s*•\-–—]+/, '')
         .replace(/^\d+[.)]\s+/, '')
         .trim()
     )
-    .map((chunk) => sanitizeTextForVoice(chunk, voice))
     .filter(Boolean)
-    .map((phrase) => (/[.!?]$/.test(phrase) ? phrase : `${phrase}.`));
+    .map((chunk) => {
+      const stripped = stripMarkdown(chunk).trim();
+      const match = stripped.match(TRAILING_MEANING_PATTERN);
+      if (match && match[1].trim() && match[2].trim()) {
+        const enClean = sanitizeTextForVoice(match[1].trim(), enVoice);
+        const idClean = sanitizeTextForVoice(
+          match[2].trim().replace(/\s+\/\s+/g, ', '),
+          ID_VOICE
+        );
+        return {
+          en: enClean ? (/[.!?]$/.test(enClean) ? enClean : `${enClean}.`) : '',
+          id: idClean,
+        };
+      }
+      const enClean = sanitizeTextForVoice(chunk, enVoice);
+      return {
+        en: enClean ? (/[.!?]$/.test(enClean) ? enClean : `${enClean}.`) : '',
+        id: '',
+      };
+    })
+    .filter((item) => Boolean(item.en));
+}
+
+function splitCollocationPhrases(rawText, voice) {
+  return parseCollocationItems(rawText, voice).map((item) => item.en);
 }
 
 /**
@@ -431,6 +483,41 @@ async function synthesizeChunkedToFile(chunks, voice, prosody, pauseMs, useMaste
   await finalizeAndWriteMp3(merged, useMaster, outPath);
 }
 
+async function synthesizeBilingualCollocationsToFile(items, enVoice, enProsody, useMaster, outPath) {
+  const interPhraseSilence = createSilentMp3Buffer(COLLOCATION_PAUSE_MS);
+  const meaningSilence = createSilentMp3Buffer(COLLOCATION_MEANING_PAUSE_MS);
+
+  // Synthesize EN + ID pairs in parallel per card (~4-6x faster) while preserving exact output order
+  const synthesized = await Promise.all(
+    items.map(async (item) => {
+      const [enBuf, idBuf] = await Promise.all([
+        synthesizeToBuffer(item.en, enVoice, enProsody),
+        item.id ? synthesizeToBuffer(item.id, ID_VOICE, PROSODY.ID_HOST) : Promise.resolve(null),
+      ]);
+      return { enBuf, idBuf };
+    })
+  );
+
+  const parts = [];
+  for (let i = 0; i < synthesized.length; i++) {
+    const { enBuf, idBuf } = synthesized[i];
+    parts.push(stripId3Tags(enBuf));
+
+    if (idBuf) {
+      if (meaningSilence.length > 0) parts.push(meaningSilence);
+      parts.push(stripId3Tags(idBuf));
+    }
+
+    if (i < synthesized.length - 1 && interPhraseSilence.length > 0) {
+      parts.push(interPhraseSilence);
+    }
+  }
+
+  const merged = Buffer.concat(parts);
+  if (merged.length === 0) throw new Error('Empty bilingual collocations audio buffer');
+  await finalizeAndWriteMp3(merged, useMaster, outPath);
+}
+
 async function fileExists(filePath) {
   try {
     const stat = await fs.stat(filePath);
@@ -556,14 +643,24 @@ async function main() {
     for (const def of fieldDefs) {
       let sanitized = '';
       let chunks = null;
+      let collocationItems = null;
       let pauseMs = 0;
       let checksumInput = '';
 
       if (def.field === 'collocations') {
-        chunks = splitCollocationPhrases(def.rawText, def.voice);
-        if (chunks.length === 0) continue;
+        const parsedItems = parseCollocationItems(def.rawText, def.voice);
+        if (parsedItems.length === 0) continue;
+        const hasBilingual = parsedItems.some((item) => Boolean(item.id));
         pauseMs = COLLOCATION_PAUSE_MS;
-        checksumInput = `${COLLOCATION_FORMAT_VERSION}|pause=${pauseMs}|${chunks.join('||')}`;
+        if (hasBilingual) {
+          collocationItems = parsedItems;
+          checksumInput = `${COLLOCATION_BILINGUAL_VERSION}|id=${ID_VOICE}|pause=${pauseMs}|mp=${COLLOCATION_MEANING_PAUSE_MS}|${parsedItems
+            .map((item) => `${item.en}=>${item.id}`)
+            .join('||')}`;
+        } else {
+          chunks = parsedItems.map((item) => item.en);
+          checksumInput = `${COLLOCATION_FORMAT_VERSION}|pause=${pauseMs}|${chunks.join('||')}`;
+        }
       } else if (
         def.field === 'answer' ||
         def.field === 'meaning' ||
@@ -595,6 +692,7 @@ async function main() {
         field: def.field,
         sanitizedText: sanitized,
         chunks,
+        collocationItems,
         pauseMs,
         voice: def.voice,
         prosody: def.prosody,
@@ -639,7 +737,15 @@ async function main() {
         const idx = cursor++;
         const task = passTasks[idx];
         try {
-          if (task.chunks?.length) {
+          if (task.collocationItems?.length) {
+            await synthesizeBilingualCollocationsToFile(
+              task.collocationItems,
+              task.voice,
+              task.prosody,
+              useMaster,
+              task.outPath
+            );
+          } else if (task.chunks?.length) {
             await synthesizeChunkedToFile(
               task.chunks,
               task.voice,

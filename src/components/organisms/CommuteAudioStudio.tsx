@@ -32,9 +32,9 @@ import { useCommuteEpisodeGenerator } from '@/hooks/useCommuteEpisodeGenerator';
 import { useCommuteAudioPlayer } from '@/hooks/useCommuteAudioPlayer';
 import { useCommuteSoftSync } from '@/hooks/useCommuteSoftSync';
 import CommuteHistoryBanner from '@/components/molecules/commute/CommuteHistoryBanner';
-import CommuteEpisodePlayer from '@/components/molecules/commute/CommuteEpisodePlayer';
+import CommuteMiniPlayerBar from '@/components/molecules/commute/CommuteMiniPlayerBar';
+import CommuteNowPlayingSheet from '@/components/molecules/commute/CommuteNowPlayingSheet';
 import CommuteSessionConfigurator from '@/components/molecules/commute/CommuteSessionConfigurator';
-import CommuteTranscriptTimeline from '@/components/molecules/commute/CommuteTranscriptTimeline';
 
 export const CommuteAudioStudio: React.FC = () => {
   const {
@@ -47,6 +47,7 @@ export const CommuteAudioStudio: React.FC = () => {
   const { accent } = useAccentContext();
   const [config, setConfig] = useState<CommuteConfig>(DEFAULT_COMMUTE_CONFIG);
   const [excludedCardIds, setExcludedCardIds] = useState<Set<string>>(() => new Set());
+  const [isPlayerExpanded, setIsPlayerExpanded] = useState(false);
 
   useEffect(() => {
     setConfig(loadCommuteConfig());
@@ -62,6 +63,13 @@ export const CommuteAudioStudio: React.FC = () => {
     cancelGeneration,
   } = useCommuteEpisodeGenerator();
   const player = useCommuteAudioPlayer(episode);
+
+  // Auto-open the full Now Playing sheet whenever a newly generated episode is ready
+  useEffect(() => {
+    if (episode?.id) {
+      setIsPlayerExpanded(true);
+    }
+  }, [episode?.id]);
   const softSync = useCommuteSoftSync({
     episode,
     currentTime: player.currentTime,
@@ -273,7 +281,18 @@ export const CommuteAudioStudio: React.FC = () => {
   }
 
   return (
-    <div className='space-y-5'>
+    <div className={`space-y-5 ${episode && !isPlayerExpanded ? 'pb-24' : ''}`}>
+      {/* Permanently mounted <audio> so minimizing/expanding never interrupts iOS background playback */}
+      {episode && (
+        <audio
+          ref={player.audioRef}
+          src={episode.blobUrl}
+          preload='auto'
+          playsInline
+          className='hidden'
+        />
+      )}
+
       {/* 1-Tap Continue Session & Ride-Home Quick Recall Banner */}
       {latestSession && (
         <CommuteHistoryBanner
@@ -286,34 +305,7 @@ export const CommuteAudioStudio: React.FC = () => {
         />
       )}
 
-      {/* Primary Action Top: Active Audio Player (mount-friendly controls) */}
-      {episode && (
-        <CommuteEpisodePlayer
-          episode={episode}
-          audioRef={player.audioRef}
-          isPlaying={player.isPlaying}
-          currentTime={player.currentTime}
-          duration={player.duration}
-          playbackSpeed={player.playbackSpeed}
-          isLooping={player.isLooping}
-          activeChapter={player.activeChapter}
-          activeChapterIndex={player.activeChapterIndex}
-          savedProgress={player.savedProgress}
-          showResumePrompt={player.showResumePrompt}
-          onTogglePlay={player.togglePlay}
-          onSeek={player.seek}
-          onSkip={player.skip}
-          onJumpToChapter={player.jumpToChapter}
-          onSetPlaybackSpeed={player.setPlaybackSpeed}
-          onToggleLoop={player.toggleLoop}
-          onDownloadMp3={player.downloadEpisodeMp3}
-          softSync={softSync}
-          onResume={player.resumeFromSaved}
-          onRestart={player.restartFromBeginning}
-        />
-      )}
-
-      {/* Session Builder / Configurator */}
+      {/* Session Builder / Configurator (always uncluttered at top) */}
       <CommuteSessionConfigurator
         config={config}
         categories={categories}
@@ -334,12 +326,48 @@ export const CommuteAudioStudio: React.FC = () => {
         onCancel={cancelGeneration}
       />
 
-      {/* Reference Bottom: Interactive Chapter Timeline */}
-      {episode && (
-        <CommuteTranscriptTimeline
-          chapters={episode.chapters}
+      {/* Full-Screen / Modal Now Playing Sheet with Live Subtitles & Chapters */}
+      {episode && isPlayerExpanded && (
+        <CommuteNowPlayingSheet
+          episode={episode}
+          isPlaying={player.isPlaying}
+          currentTime={player.currentTime}
+          duration={player.duration}
+          playbackSpeed={player.playbackSpeed}
+          isLooping={player.isLooping}
+          activeChapter={player.activeChapter}
           activeChapterIndex={player.activeChapterIndex}
-          onSelectChapter={player.jumpToChapter}
+          activeCueIndex={player.activeCueIndex}
+          isInRecallThinkingPause={player.isInRecallThinkingPause}
+          savedProgress={player.savedProgress}
+          showResumePrompt={player.showResumePrompt}
+          softSync={softSync}
+          onMinimize={() => setIsPlayerExpanded(false)}
+          onTogglePlay={player.togglePlay}
+          onSeek={player.seek}
+          onSkip={player.skip}
+          onJumpToTime={player.jumpToTime}
+          onJumpToChapter={player.jumpToChapter}
+          onSetPlaybackSpeed={player.setPlaybackSpeed}
+          onToggleLoop={player.toggleLoop}
+          onDownloadMp3={player.downloadEpisodeMp3}
+          onResume={player.resumeFromSaved}
+          onRestart={player.restartFromBeginning}
+        />
+      )}
+
+      {/* Persistent Floating Mini-Player Bar when minimized */}
+      {episode && !isPlayerExpanded && (
+        <CommuteMiniPlayerBar
+          episode={episode}
+          isPlaying={player.isPlaying}
+          currentTime={player.currentTime}
+          duration={player.duration}
+          activeChapter={player.activeChapter}
+          activeCue={player.activeCue}
+          isInRecallThinkingPause={player.isInRecallThinkingPause}
+          onTogglePlay={player.togglePlay}
+          onExpand={() => setIsPlayerExpanded(true)}
         />
       )}
     </div>
