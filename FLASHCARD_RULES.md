@@ -76,7 +76,7 @@ Analyse
 | `Adjectives (Kata Sifat)` | Adjektiva turunan | `analytic, analytical, unanalysed` |
 | `Adverbs (Kata Keterangan)` | Adverbia turunan | `analytically` |
 | `Pergeseran Penekanan Nada (Stress Shift)` | Transisi nada antar rumpun | `a-na-lyse (/ˈæn.əl.aɪz/) ➔ a-NA-ly-sis (/əˈnæl.ə.sɪs/) ➔ a-na-LY-ti-cal (/ˌæn.əlˈɪt.ɪ.kəl/)` |
-| `Kolokasi Emas IELTS` | Bullet points kolokasi | `• conduct / carry out an in-depth analysis of\n• critical analysis\n• statistical analysis\n• financial analyst` |
+| `Kolokasi Emas IELTS` / `Common Collocations` | Bullet points atau comma-separated kolokasi **bilingual** (`frasa Inggris (arti singkat Indonesia)`) tanpa koma/tanda kurung tambahan di dalam kurung | `• conduct an in-depth analysis of (melakukan analisis mendalam terhadap)\n• critical analysis (analisis kritis)\n• statistical analysis (analisis statistik)\n• financial analyst (analis keuangan)` |
 | `Transformasi Kalimat: Bahasa Sehari-hari vs IELTS Band 8+` | Perbandingan kalimat kontras | `❌ **Bahasa Sehari-hari (Band 5.0–6.0)**:\nWe looked at the numbers carefully to see what they mean.\n\n✅ **Academic IELTS Writing Task 2 (Band 8.0+)**:\nResearchers conducted a comprehensive statistical analysis to discern underlying behavioural trends.` |
 | `Tips Mengingat` | Mnemonik & etimologi | `Akar Yunani 'analusis' (mengurai/membedah). Lawan dari sintetis (menyatukan).` |
 
