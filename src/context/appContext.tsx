@@ -15,7 +15,17 @@ import { BulkFlashcardReviewUpdate } from '@/services/dataProviders/types';
 import useDataSource from '@/hooks/useDataSource';
 import useFlashcards from '@/hooks/useFlashcards';
 import { useFlashcardCategories } from '@/hooks/useFlashcardCategories';
-import { useOfflineUpdateQueue, PendingUpdate } from '@/hooks/useOfflineUpdateQueue';
+import {
+  useOfflineUpdateQueue,
+  PendingUpdate,
+} from '@/hooks/useOfflineUpdateQueue';
+import {
+  APP_BUILD_VERSION,
+  isDeckCacheUsable,
+  patchDeckCacheFlashcards,
+  readDeckCache,
+  writeDeckCache,
+} from '@/utils/deckCacheStore';
 
 type AppContextType = {
   flashcards: Flashcard[];
@@ -26,16 +36,16 @@ type AppContextType = {
   applyBulkFlashcardPatches: (updates: BulkFlashcardReviewUpdate[]) => void;
   deleteFlashcard: (id: string) => Promise<void>;
   loading: boolean;
+  isRefreshing: boolean;
+  lastSyncedAt: number | null;
   loadingAction: boolean;
   categories: FlashcardCategory[];
   loadingCategories: boolean;
-  // Data Source Toggle & Info
   dataSource: DataSource;
   setDataSource: (source: DataSource) => void;
   toggleDataSource: () => void;
   isLocal: boolean;
   isMongo: boolean;
-  // Offline queue
   pendingUpdates: PendingUpdate[];
   isProcessingQueue: boolean;
   retryQueue: () => void;
@@ -56,25 +66,40 @@ export const useAppContext = () => {
 export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [flashcards, setFlashcards] = useState<Flashcard[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState<number | null>(null);
   const [loadingAction, setLoadingAction] = useState<boolean>(false);
-  
-  const { loadFlashcards, addFlashcard: apiAddFlashcard, updateFlashcard: apiUpdateFlashcard, deleteFlashcard: apiDeleteFlashcard } =
-    useFlashcards(setFlashcards, setLoadingAction);
+
+  const {
+    loadFlashcards,
+    addFlashcard: apiAddFlashcard,
+    updateFlashcard: apiUpdateFlashcard,
+    deleteFlashcard: apiDeleteFlashcard,
+  } = useFlashcards(setFlashcards, setLoadingAction);
+
   const {
     categories,
     loading: loadingCategories,
     loadCategories,
-  } = useFlashcardCategories();
-  
+    hydrateCategories,
+  } = useFlashcardCategories({ autoLoad: false });
+
   const loadFlashcardsRef = useRef(loadFlashcards);
   const loadCategoriesRef = useRef(loadCategories);
+  const hydrateCategoriesRef = useRef(hydrateCategories);
+  const flashcardsRef = useRef(flashcards);
+  const categoriesRef = useRef(categories);
+  const hydratedSourceRef = useRef<DataSource | null>(null);
+  const skipNextCacheWriteRef = useRef(false);
 
   useEffect(() => {
     loadFlashcardsRef.current = loadFlashcards;
     loadCategoriesRef.current = loadCategories;
-  }, [loadFlashcards, loadCategories]);
+    hydrateCategoriesRef.current = hydrateCategories;
+    flashcardsRef.current = flashcards;
+    categoriesRef.current = categories;
+  }, [loadFlashcards, loadCategories, hydrateCategories, flashcards, categories]);
 
-  // Dedicated useDataSource hook (wait for localStorage hydration to avoid Local -> MongoDB race)
   const {
     dataSource,
     setDataSource,
@@ -84,10 +109,12 @@ export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
     isHydrated,
   } = useDataSource();
 
-  // Offline queue setup - wrapper function for API updates
-  const performUpdate = useCallback(async (id: string, flashcard: Partial<Flashcard>) => {
-    return apiUpdateFlashcard(id, flashcard, dataSource);
-  }, [apiUpdateFlashcard, dataSource]);
+  const performUpdate = useCallback(
+    async (id: string, flashcard: Partial<Flashcard>) => {
+      return apiUpdateFlashcard(id, flashcard, dataSource);
+    },
+    [apiUpdateFlashcard, dataSource],
+  );
 
   const {
     pendingUpdates,
@@ -98,36 +125,101 @@ export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
     processQueue,
   } = useOfflineUpdateQueue(performUpdate);
 
-  // Single authoritative data load on hydrated mount & whenever dataSource changes (abort-safe)
+  // Cache-first boot: load from IndexedDB without hitting MongoDB on Home Screen reopen.
+  // Only fetches from API on first-ever load (cache miss) or Local build update.
   useEffect(() => {
     if (!isHydrated) return;
     const controller = new AbortController();
+    hydratedSourceRef.current = null;
 
     const initData = async () => {
+      const cached = await readDeckCache(dataSource);
+      if (controller.signal.aborted) return;
+
+      if (isDeckCacheUsable(cached, dataSource)) {
+        skipNextCacheWriteRef.current = true;
+        setFlashcards(cached.flashcards);
+        hydrateCategoriesRef.current(cached.categories);
+        setLastSyncedAt(cached.savedAt);
+        hydratedSourceRef.current = dataSource;
+        setLoading(false);
+        return;
+      }
+
       setLoading(true);
-      await Promise.all([
+      const [fetchedCards, fetchedCategories] = await Promise.all([
         loadFlashcardsRef.current(dataSource, controller.signal),
         loadCategoriesRef.current(dataSource, controller.signal),
       ]);
-      if (!controller.signal.aborted) {
-        setLoading(false);
+      if (controller.signal.aborted) return;
+
+      if (fetchedCards && fetchedCards.length > 0) {
+        const now = Date.now();
+        skipNextCacheWriteRef.current = true;
+        setLastSyncedAt(now);
+        void writeDeckCache({
+          source: dataSource,
+          flashcards: fetchedCards,
+          categories: fetchedCategories ?? [],
+          savedAt: now,
+          buildVersion: APP_BUILD_VERSION,
+        });
       }
+      hydratedSourceRef.current = dataSource;
+      setLoading(false);
     };
 
-    initData();
+    void initData();
     return () => {
       controller.abort();
     };
   }, [dataSource, isHydrated]);
 
-  const handleRefetchFlashCards = async () => {
-    setLoading(true);
-    await Promise.all([
-      loadFlashcardsRef.current(dataSource),
-      loadCategoriesRef.current(dataSource),
-    ]);
-    setLoading(false);
-  };
+  // Keep IndexedDB snapshot fresh after local edits, reviews, adds, or deletes
+  useEffect(() => {
+    if (hydratedSourceRef.current !== dataSource || flashcards.length === 0) {
+      return;
+    }
+    if (skipNextCacheWriteRef.current) {
+      skipNextCacheWriteRef.current = false;
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      void patchDeckCacheFlashcards(
+        dataSource,
+        flashcardsRef.current,
+        categoriesRef.current,
+      );
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [flashcards, dataSource]);
+
+  const handleRefetchFlashCards = useCallback(async () => {
+    const isCold = flashcardsRef.current.length === 0;
+    setIsRefreshing(true);
+    if (isCold) setLoading(true);
+    try {
+      const [fetchedCards, fetchedCategories] = await Promise.all([
+        loadFlashcardsRef.current(dataSource),
+        loadCategoriesRef.current(dataSource),
+      ]);
+      if (fetchedCards !== undefined) {
+        const now = Date.now();
+        skipNextCacheWriteRef.current = true;
+        setLastSyncedAt(now);
+        await writeDeckCache({
+          source: dataSource,
+          flashcards: fetchedCards,
+          categories: fetchedCategories ?? categoriesRef.current,
+          savedAt: now,
+          buildVersion: APP_BUILD_VERSION,
+        });
+      }
+    } finally {
+      setIsRefreshing(false);
+      setLoading(false);
+    }
+  }, [dataSource]);
 
   const addFlashcard = useCallback(
     async (flashcard: Flashcard) => {
@@ -161,17 +253,19 @@ export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
     [],
   );
 
-  // Wrap updateFlashcard to try direct update first, then queue if it fails
-  const updateFlashcard = useCallback(async (id: string, updates: Partial<Flashcard>) => {
-    try {
-      await apiUpdateFlashcard(id, updates, dataSource);
-    } catch (error) {
-      console.log('Update failed, adding to queue:', error);
-      const flashcard = flashcards.find((f) => f._id === id);
-      const question = flashcard?.question || 'Unknown Card';
-      queueUpdate(id, question, updates);
-    }
-  }, [apiUpdateFlashcard, dataSource, queueUpdate, flashcards]);
+  const updateFlashcard = useCallback(
+    async (id: string, updates: Partial<Flashcard>) => {
+      try {
+        await apiUpdateFlashcard(id, updates, dataSource);
+      } catch (error) {
+        console.log('Update failed, adding to queue:', error);
+        const flashcard = flashcards.find((f) => f._id === id);
+        const question = flashcard?.question || 'Unknown Card';
+        queueUpdate(id, question, updates);
+      }
+    },
+    [apiUpdateFlashcard, dataSource, queueUpdate, flashcards],
+  );
 
   return (
     <AppContext.Provider
@@ -184,6 +278,8 @@ export const AppProvider: React.FC<PropsWithChildren> = ({ children }) => {
         applyBulkFlashcardPatches,
         deleteFlashcard,
         loading,
+        isRefreshing,
+        lastSyncedAt,
         loadingAction,
         categories,
         loadingCategories,

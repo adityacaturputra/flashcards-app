@@ -29,7 +29,7 @@ const useFlashcards = (
         return undefined;
       }
       console.error(error);
-      return [];
+      return undefined;
     }
   };
 

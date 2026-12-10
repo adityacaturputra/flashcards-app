@@ -35,8 +35,14 @@ const FlashcardList: React.FC<FlashcardListProps> = ({
   onExitReviewMode,
   handleOpenCategoryModal,
 }) => {
-  const { handleRefetchFlashCards, categories, loadingCategories, dataSource } =
-    useAppContext();
+  const {
+    handleRefetchFlashCards,
+    isRefreshing,
+    lastSyncedAt,
+    categories,
+    loadingCategories,
+    dataSource,
+  } = useAppContext();
   const { openModal } = useSearchTemplateContext();
 
   const [showQuestionAsAnswer, setShowQuestionAsAnswer] = useState(false);
@@ -209,6 +215,8 @@ const FlashcardList: React.FC<FlashcardListProps> = ({
           showQuestionAsAnswer={showQuestionAsAnswer}
           onToggleReverseQA={() => setShowQuestionAsAnswer(!showQuestionAsAnswer)}
           onRefresh={handleRefetchFlashCards}
+          isRefreshing={isRefreshing}
+          lastSyncedAt={lastSyncedAt}
           sortOption={sortOption}
           onSortChange={setSortOption}
           totalCount={totalCount}

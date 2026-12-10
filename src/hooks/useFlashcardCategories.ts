@@ -1,16 +1,24 @@
 // src/hooks/useFlashcardCategories.ts
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { FlashcardCategory } from '@/types/flashcard';
 import { DataSource } from '@/types/dataSource';
 import { DEFAULT_DATA_SOURCE } from '@/constants/dataSource';
 import { API_ENDPOINTS } from '@/constants/endpoints';
 
+type UseFlashcardCategoriesOptions = {
+  autoLoad?: boolean;
+};
+
 type UseFlashcardCategoriesReturnType = {
   categories: FlashcardCategory[];
   loading: boolean;
   loadingAction: boolean;
-  loadCategories: (source?: DataSource, signal?: AbortSignal) => Promise<void>;
+  loadCategories: (
+    source?: DataSource,
+    signal?: AbortSignal,
+  ) => Promise<FlashcardCategory[] | undefined>;
+  hydrateCategories: (items: FlashcardCategory[]) => void;
   addCategory: (
     category: FlashcardCategory,
     source?: DataSource,
@@ -25,10 +33,17 @@ type UseFlashcardCategoriesReturnType = {
 
 const STORAGE_KEY = 'flashcardCategories';
 
-export const useFlashcardCategories = (): UseFlashcardCategoriesReturnType => {
+export const useFlashcardCategories = (
+  options?: UseFlashcardCategoriesOptions,
+): UseFlashcardCategoriesReturnType => {
+  const autoLoad = options?.autoLoad ?? true;
   const [categories, setCategories] = useState<FlashcardCategory[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [loadingAction, setLoadingAction] = useState<boolean>(false);
+
+  const hydrateCategories = useCallback((items: FlashcardCategory[]) => {
+    setCategories(items);
+  }, []);
 
   // Save to localStorage whenever categories change
   useEffect(() => {
@@ -55,11 +70,13 @@ export const useFlashcardCategories = (): UseFlashcardCategoriesReturnType => {
 
       // store latest in localStorage
       localStorage.setItem(STORAGE_KEY, JSON.stringify(categoriesData));
+      return categoriesData;
     } catch (error) {
       if ((error as Error)?.name === 'AbortError' || signal?.aborted) {
-        return;
+        return undefined;
       }
       console.error(error);
+      return undefined;
     } finally {
       if (!signal?.aborted) {
         setLoading(false);
@@ -159,6 +176,7 @@ export const useFlashcardCategories = (): UseFlashcardCategoriesReturnType => {
   };
 
   useEffect(() => {
+    if (!autoLoad) return;
     // Load from localStorage first (fast render)
     const stored = localStorage.getItem(STORAGE_KEY);
     if (stored) {
@@ -170,13 +188,14 @@ export const useFlashcardCategories = (): UseFlashcardCategoriesReturnType => {
     } else {
       loadCategories();
     }
-  }, []);
+  }, [autoLoad]);
 
   return {
     categories,
     loading,
     loadingAction,
     loadCategories,
+    hydrateCategories,
     addCategory,
     updateCategory,
     deleteCategory,

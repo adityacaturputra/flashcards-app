@@ -27,6 +27,8 @@ export interface FlashcardFilterControlsProps {
   showQuestionAsAnswer: boolean;
   onToggleReverseQA: () => void;
   onRefresh: () => void;
+  isRefreshing?: boolean;
+  lastSyncedAt?: number | null;
   sortOption: FlashcardSortOption;
   onSortChange: (option: FlashcardSortOption) => void;
   totalCount: number;
@@ -48,6 +50,8 @@ export const FlashcardFilterControls: React.FC<FlashcardFilterControlsProps> = (
   showQuestionAsAnswer,
   onToggleReverseQA,
   onRefresh,
+  isRefreshing = false,
+  lastSyncedAt = null,
   sortOption,
   onSortChange,
   totalCount,
@@ -239,17 +243,24 @@ export const FlashcardFilterControls: React.FC<FlashcardFilterControlsProps> = (
             </motion.button>
 
             <motion.button
-              className='rounded-lg p-3 transition-all duration-200 hover:shadow-md focus:ring-2 focus:ring-offset-2 focus:outline-none'
+              className='rounded-lg p-3 transition-all duration-200 hover:shadow-md focus:ring-2 focus:ring-offset-2 focus:outline-none disabled:opacity-60'
               style={{
                 background: 'var(--secondary)',
                 color: 'var(--secondary-foreground)',
               }}
               onClick={onRefresh}
-              title='Refresh Flashcards'
-              whileHover={{ scale: 1.05, rotate: 180 }}
+              disabled={isRefreshing}
+              title={
+                lastSyncedAt
+                  ? `Refresh Flashcards (terakhir sync: ${new Date(lastSyncedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })})`
+                  : 'Refresh Flashcards'
+              }
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              <HiRefresh className='h-5 w-5' />
+              <HiRefresh
+                className={`h-5 w-5 ${isRefreshing ? 'animate-spin' : ''}`}
+              />
             </motion.button>
           </div>
         </div>
