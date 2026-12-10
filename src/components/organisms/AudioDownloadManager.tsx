@@ -13,6 +13,7 @@ import SyncStatusSummaryGrid from '@/components/molecules/downloads/SyncStatusSu
 import SmartPackGrid from '@/components/molecules/downloads/SmartPackGrid';
 import CategoryDownloadList from '@/components/molecules/downloads/CategoryDownloadList';
 import ClipDiffInspector from '@/components/molecules/downloads/ClipDiffInspector';
+import DangerResetCard from '@/components/molecules/downloads/DangerResetCard';
 
 export const AudioDownloadManager: React.FC = () => {
   const { flashcards, categories, loading: loadingDeck } = useAppContext();
@@ -100,10 +101,7 @@ export const AudioDownloadManager: React.FC = () => {
         localClipCount={manager.diff.totalLocalClips}
         totalRemoteClips={manager.diff.totalRemoteClips}
         manifestGeneratedAt={manager.manifest?.generatedAt}
-        isDeleting={manager.isDeleting}
-        isJobActive={manager.isJobActive}
         onRequestPersistence={() => void manager.requestPersistence()}
-        onClearAll={handleClearAll}
       />
 
       {/* 4-Status Diff Summary (Up to Date, Need Update, Need Delete, Need Download) */}
@@ -145,6 +143,15 @@ export const AudioDownloadManager: React.FC = () => {
           void manager.startDownload(items, label)
         }
         onDeleteClips={(keys) => void manager.deleteClipsByKeys(keys)}
+      />
+
+      {/* Collapsed Danger Zone (prevents accidental tap while scrolling) */}
+      <DangerResetCard
+        localClipCount={manager.diff.totalLocalClips}
+        localAudioBytes={manager.diff.localTotalBytes}
+        isDeleting={manager.isDeleting}
+        isJobActive={manager.isJobActive}
+        onClearAll={handleClearAll}
       />
     </div>
   );

@@ -138,7 +138,7 @@ export const ActiveDownloadBanner: React.FC<ActiveDownloadBannerProps> = ({
         </div>
       </div>
 
-      {/* Progress track */}
+      {/* Progress track (fixed-height rows to prevent mobile wrap jitter) */}
       <div className='space-y-1.5'>
         <div
           className='h-2.5 w-full overflow-hidden rounded-full'
@@ -151,23 +151,24 @@ export const ActiveDownloadBanner: React.FC<ActiveDownloadBannerProps> = ({
             style={{ width: `${pct}%` }}
           />
         </div>
-        <div className='flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums'>
-          <span>
-            <strong className='text-foreground'>{pct}%</strong> ·{' '}
-            {job.completed.toLocaleString('id-ID')} /{' '}
-            {job.total.toLocaleString('id-ID')} klip ·{' '}
-            {formatBytes(job.bytesDownloaded)}
-          </span>
-          {job.failedCount > 0 ? (
-            <span className='font-semibold text-amber-600 dark:text-amber-400'>
-              {job.failedCount} gagal (bisa di-retry)
+        <div className='space-y-1'>
+          <div className='flex items-center justify-between gap-2 text-xs text-muted-foreground tabular-nums'>
+            <span className='truncate'>
+              <strong className='text-foreground'>{pct}%</strong> ·{' '}
+              {job.completed.toLocaleString('id-ID')} /{' '}
+              {job.total.toLocaleString('id-ID')} klip ·{' '}
+              {formatBytes(job.bytesDownloaded)}
             </span>
-          ) : (
-            job.currentClipLabel && (
-              <span className='truncate max-w-[200px]'>
-                {job.currentClipLabel}
+            {job.failedCount > 0 && (
+              <span className='shrink-0 font-semibold text-amber-600 dark:text-amber-400'>
+                {job.failedCount} gagal
               </span>
-            )
+            )}
+          </div>
+          {(isRunning || isPaused) && (
+            <p className='h-4 leading-4 text-[11px] font-mono text-muted-foreground truncate'>
+              {job.currentClipLabel || '\u00A0'}
+            </p>
           )}
         </div>
       </div>

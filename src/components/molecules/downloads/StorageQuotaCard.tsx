@@ -2,8 +2,8 @@
 import React from 'react';
 import {
   FaHardDrive,
+  FaLock,
   FaShieldHalved,
-  FaTrashCan,
   FaTriangleExclamation,
 } from 'react-icons/fa6';
 import { StorageQuotaInfo } from '@/types/audioDownloads';
@@ -15,10 +15,7 @@ interface StorageQuotaCardProps {
   localClipCount: number;
   totalRemoteClips: number;
   manifestGeneratedAt?: string;
-  isDeleting: boolean;
-  isJobActive: boolean;
   onRequestPersistence: () => void;
-  onClearAll: () => void;
 }
 
 export const StorageQuotaCard: React.FC<StorageQuotaCardProps> = ({
@@ -27,10 +24,7 @@ export const StorageQuotaCard: React.FC<StorageQuotaCardProps> = ({
   localClipCount,
   totalRemoteClips,
   manifestGeneratedAt,
-  isDeleting,
-  isJobActive,
   onRequestPersistence,
-  onClearAll,
 }) => {
   const coveragePct =
     totalRemoteClips > 0
@@ -58,7 +52,7 @@ export const StorageQuotaCard: React.FC<StorageQuotaCardProps> = ({
             <h2 className='text-sm sm:text-base font-bold text-foreground'>
               Penyimpanan Audio Offline (CacheStorage + IndexedDB)
             </h2>
-            <p className='text-xs text-muted-foreground mt-0.5'>
+            <p className='text-xs text-muted-foreground mt-0.5 tabular-nums'>
               {localClipCount.toLocaleString('id-ID')} /{' '}
               {totalRemoteClips.toLocaleString('id-ID')} klip tersimpan (
               {coveragePct}%) ·{' '}
@@ -69,31 +63,31 @@ export const StorageQuotaCard: React.FC<StorageQuotaCardProps> = ({
           </div>
         </div>
 
-        <div className='flex items-center gap-2'>
-          {storageInfo.persisted === false && (
-            <button
-              type='button'
-              onClick={onRequestPersistence}
-              className='min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold text-foreground hover:opacity-80 transition-opacity'
-              style={{
-                background: 'var(--secondary)',
-                borderColor: 'var(--border)',
-              }}
+        <div className='flex items-center gap-2 shrink-0'>
+          {storageInfo.persisted ? (
+            <span
+              className='inline-flex items-center gap-1.5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-3 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300'
+              title='Storage terkunci — browser tidak akan otomatis menghapus audio offline saat ruang perangkat penuh'
             >
-              <FaShieldHalved className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
-              <span>Kunci Storage</span>
-            </button>
-          )}
-          {localClipCount > 0 && (
-            <button
-              type='button'
-              disabled={isDeleting || isJobActive}
-              onClick={onClearAll}
-              className='min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:opacity-85 transition-opacity disabled:opacity-40'
-            >
-              <FaTrashCan className='h-3 w-3' />
-              <span>Hapus Semua</span>
-            </button>
+              <FaLock className='h-3 w-3' />
+              <span>Storage Terkunci</span>
+            </span>
+          ) : (
+            storageInfo.persisted === false && (
+              <button
+                type='button'
+                onClick={onRequestPersistence}
+                title='Minta izin Persistent Storage agar browser/iOS tidak otomatis menghapus audio offline'
+                className='min-h-[40px] inline-flex items-center gap-1.5 rounded-xl border px-3 text-xs font-semibold text-foreground hover:opacity-80 transition-opacity'
+                style={{
+                  background: 'var(--secondary)',
+                  borderColor: 'var(--border)',
+                }}
+              >
+                <FaShieldHalved className='h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400' />
+                <span>Kunci Storage</span>
+              </button>
+            )
           )}
         </div>
       </div>
@@ -109,7 +103,7 @@ export const StorageQuotaCard: React.FC<StorageQuotaCardProps> = ({
             style={{ width: `${coveragePct}%` }}
           />
         </div>
-        <div className='flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground'>
+        <div className='flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted-foreground tabular-nums'>
           <span>
             {storageInfo.quotaBytes > 0
               ? `Terpakai browser: ${formatBytes(storageInfo.usageBytes)} dari kuota ${formatBytes(storageInfo.quotaBytes)} (${quotaPct}%)`
@@ -118,7 +112,7 @@ export const StorageQuotaCard: React.FC<StorageQuotaCardProps> = ({
           <span className='inline-flex items-center gap-1.5'>
             {storageInfo.persisted ? (
               <span className='text-emerald-600 dark:text-emerald-400 font-semibold'>
-                Persistent Active
+                Persistent Active · Aman dari hapus otomatis
               </span>
             ) : (
               <span>Mode Best-Effort</span>
