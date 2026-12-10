@@ -1,57 +1,55 @@
 {
-  "name": "Flashcards App - Smart Learning Platform",
+  "name": "English Flashcards",
   "short_name": "Flashcards",
-  "description": "Create, study, and master flashcards with AI-powered generation, spaced repetition, and smart review sessions.",
+  "description": "Master English vocabulary, IELTS, grammar mapping, and commute audio with smart spaced-repetition flashcards.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#3b82f6",
+  "background_color": "#fafafa",
+  "theme_color": "#2563eb",
   "orientation": "portrait-primary",
   "scope": "/",
   "lang": "en",
   "categories": ["education", "productivity"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "maskable any"
+      "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable any"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/screenshot-desktop.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide"
+      "purpose": "any"
     },
     {
-      "src": "/screenshot-mobile.png",
-      "sizes": "390x844",
+      "src": "/icon-512.png?v=2",
+      "sizes": "512x512",
       "type": "image/png",
-      "form_factor": "narrow"
+      "purpose": "maskable"
     }
   ],
   "shortcuts": [
     {
       "name": "Add Flashcard",
-      "short_name": "Add",
+      "short_name": "Add Card",
       "description": "Create a new flashcard",
       "url": "/add-flashcard",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "icons": [{ "src": "/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
     },
     {
-      "name": "Review Session",
-      "short_name": "Review",
-      "description": "Start a review session",
-      "url": "/review",
-      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+      "name": "Commute Audio",
+      "short_name": "Commute",
+      "description": "Listen to hands-free neural audio flashcards",
+      "url": "/commute",
+      "icons": [{ "src": "/icon-192.png?v=2", "sizes": "192x192", "type": "image/png" }]
     }
   ]
 }

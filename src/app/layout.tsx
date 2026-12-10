@@ -1,41 +1,87 @@
 // app/layout.tsx
 import React from 'react';
+import type { Metadata, Viewport } from 'next';
 import { AppProvider } from '../context/appContext';
 import { ThemeProvider } from '@/context/themeContext';
 import { SearchTemplateProvider } from '@/context/searchTemplateContext';
 import { AccentProvider } from '@/context/accentContext';
 import './globals.css';
 
-export const metadata = {
-  title: 'Flashcards App - Smart Learning Platform',
-  description:
-    'Create, study, and master flashcards with AI-powered generation, spaced repetition, and smart review sessions. Perfect for students and professionals.',
-  keywords:
-    'flashcards, learning, study, education, spaced repetition, AI, memory, quiz',
-  authors: [{ name: 'Flashcards App' }],
-  creator: 'Flashcards App',
-  publisher: 'Flashcards App',
+const APP_URL =
+  process.env.NEXT_PUBLIC_APP_URL ?? 'https://flashcards-app-rouge.vercel.app';
+const APP_TITLE = 'English Flashcards';
+const APP_SHORT_NAME = 'Flashcards';
+const APP_DESCRIPTION =
+  'Master English vocabulary, IELTS, grammar mapping, and commute audio with smart spaced-repetition flashcards.';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#fafafa' },
+    { media: '(prefers-color-scheme: dark)', color: '#0f172a' },
+  ],
+};
+
+export const metadata: Metadata = {
+  applicationName: APP_SHORT_NAME,
+  title: {
+    default: APP_TITLE,
+    template: `%s · ${APP_SHORT_NAME}`,
+  },
+  description: APP_DESCRIPTION,
+  keywords: [
+    'flashcards',
+    'english',
+    'ielts',
+    'vocabulary',
+    'spaced repetition',
+    'commute audio',
+    'study',
+  ],
+  authors: [{ name: APP_TITLE }],
+  creator: APP_TITLE,
+  publisher: APP_TITLE,
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://flashcards-app.vercel.app'),
+  metadataBase: new URL(APP_URL),
   alternates: {
     canonical: '/',
   },
+  manifest: '/manifest.json',
+  appleWebApp: {
+    capable: true,
+    title: APP_SHORT_NAME,
+    statusBarStyle: 'default',
+  },
+  icons: {
+    icon: [
+      { url: '/favicon.ico?v=2', sizes: 'any' },
+      { url: '/icon.svg?v=2', type: 'image/svg+xml' },
+      { url: '/icon-192.png?v=2', sizes: '192x192', type: 'image/png' },
+      { url: '/icon-512.png?v=2', sizes: '512x512', type: 'image/png' },
+    ],
+    apple: [
+      { url: '/apple-touch-icon.png?v=2', sizes: '180x180', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico?v=2',
+  },
   openGraph: {
-    title: 'Flashcards App - Smart Learning Platform',
-    description:
-      'Create, study, and master flashcards with AI-powered generation, spaced repetition, and smart review sessions.',
-    url: 'https://flashcards-app.vercel.app',
-    siteName: 'Flashcards App',
+    title: APP_TITLE,
+    description: APP_DESCRIPTION,
+    url: APP_URL,
+    siteName: APP_SHORT_NAME,
     images: [
       {
-        url: '/og-image.png',
+        url: '/og-image.png?v=2',
         width: 1200,
         height: 630,
-        alt: 'Flashcards App - Smart Learning Platform',
+        alt: APP_TITLE,
       },
     ],
     locale: 'en_US',
@@ -43,10 +89,9 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Flashcards App - Smart Learning Platform',
-    description:
-      'Create, study, and master flashcards with AI-powered generation, spaced repetition, and smart review sessions.',
-    images: ['/og-image.png'],
+    title: APP_TITLE,
+    description: APP_DESCRIPTION,
+    images: ['/og-image.png?v=2'],
   },
   robots: {
     index: true,
@@ -59,9 +104,6 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  verification: {
-    google: 'your-google-verification-code',
-  },
 };
 
 export default function RootLayout({
@@ -72,16 +114,7 @@ export default function RootLayout({
   return (
     <html lang='en' className='scroll-smooth'>
       <head>
-        <meta
-          name='viewport'
-          content='width=device-width, initial-scale=1, maximum-scale=5'
-        />
-        <meta name='theme-color' content='#3b82f6' />
         <meta name='color-scheme' content='light dark' />
-        <link rel='icon' href='/favicon.ico' sizes='any' />
-        <link rel='icon' href='/icon.svg' type='image/svg+xml' />
-        <link rel='apple-touch-icon' href='/apple-touch-icon.png' />
-        <link rel='manifest' href='/manifest.json' />
         <link rel='preconnect' href='https://fonts.googleapis.com' />
         <link
           rel='preconnect'
@@ -101,10 +134,9 @@ export default function RootLayout({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'WebApplication',
-              name: 'Flashcards App',
-              description:
-                'Smart learning platform with AI-powered flashcard generation and spaced repetition',
-              url: 'https://flashcards-app.vercel.app',
+              name: APP_TITLE,
+              description: APP_DESCRIPTION,
+              url: APP_URL,
               applicationCategory: 'EducationalApplication',
               operatingSystem: 'Web Browser',
               offers: {
@@ -114,7 +146,7 @@ export default function RootLayout({
               },
               author: {
                 '@type': 'Organization',
-                name: 'Flashcards App',
+                name: APP_TITLE,
               },
             }),
           }}
